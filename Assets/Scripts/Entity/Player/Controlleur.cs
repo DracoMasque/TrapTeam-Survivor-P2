@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using TMPro;
@@ -75,6 +76,8 @@ public class Controlleur : MonoBehaviour
     
     
     private SpriteRenderer playerSprite;
+    private Animator playerAnimator;
+    
     void Awake()
     {
         instance = this;
@@ -88,6 +91,7 @@ public class Controlleur : MonoBehaviour
         currentHealth = health;
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         playerSprite = GetComponent<SpriteRenderer>();
+        playerAnimator = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -95,15 +99,26 @@ public class Controlleur : MonoBehaviour
     {
         if (gameManager.paused)
         {
+            playerAnimator.SetBool(0, false);
             rb.linearVelocity = new Vector2(0, 0);
             return;
         }
         transform.Translate(moveInput.normalized * (speed * Time.deltaTime));
         healthSlider.value = currentHealth/health;
         healthText.text = currentHealth + "/" + health;
-
+        
+        if (Math.Abs(moveInput.x) > 0 || Math.Abs(moveInput.y) > 0)
+        {
+            playerAnimator.SetBool("Walking", true);
+        }
+        else if (moveInput == Vector2.zero)
+        {
+            playerAnimator.SetBool("Walking", false);
+        }
+        
         if (currentHealth <= 0)
         {
+            playerAnimator.SetBool("Walking", false);
             endGameScreen.SetActive(true);
             gameManager.paused = true;
         }
