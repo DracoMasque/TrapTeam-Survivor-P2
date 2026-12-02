@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class Magic : MonoBehaviour
 {
@@ -48,7 +49,21 @@ public class Magic : MonoBehaviour
         print("Thunder");
         if (target.CompareTag("Player"))
         {
-            Controlleur.instance.currentHealth -= damage;
+            bool negate = false;
+            foreach (Equipement e in PlayerEquiment.instance.equipements)
+            {
+                if (e.GetComponent<AilesGorgone>() && e.GetComponent<AilesGorgone>().negateChance <= Random.Range(0, 101))
+                {
+                    e.EquipementAction();
+                    negate = true;
+                    break;
+                }
+            }
+            if (!negate)
+            {
+                Controlleur.instance.currentHealth -=
+                    Mathf.Round(damage * (1 - (Controlleur.instance.defense / 100)));
+            }
         }
         else if (target.CompareTag("Enemy"))
         {

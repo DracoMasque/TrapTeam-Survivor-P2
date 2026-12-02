@@ -7,7 +7,6 @@ public class EnemyMage : EnemyPrefab
     [SerializeField] private float spawnRange = 2;
     public override void Attack()
     {
-        bool negate = false;
         if (timer.finished && IsClose())
         {
             animator.SetBool("Attacking", true);
@@ -17,19 +16,7 @@ public class EnemyMage : EnemyPrefab
             }
             else
             {
-                foreach (Equipement e in PlayerEquiment.instance.equipements)
-                {
-                    if (e.GetComponent<AilesGorgone>() && e.GetComponent<AilesGorgone>().negateChance <= Random.Range(0, 101))
-                    {
-                        e.EquipementAction();
-                        negate = true;
-                        break;
-                    }
-                }
-                if (!negate)
-                {
-                    ThrowMagic(player);
-                } 
+                
             }
             
             timer.Play();
@@ -38,7 +25,7 @@ public class EnemyMage : EnemyPrefab
 
     private void ThrowMagic(GameObject target)
     {
-        var d = Mathf.Round((attack * (1 + (damage / 100))) * (1 - (Controlleur.instance.defense / 100)));
+        var d = Mathf.Round((attack * (1 + (damage / 100))));
         GameObject newArrow = Instantiate(magic.gameObject, GetMagicPos(), transform.rotation);
         newArrow.GetComponent<Magic>().Init(target, d, magicCooldown);
     }

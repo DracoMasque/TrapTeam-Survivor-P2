@@ -32,10 +32,11 @@ public class EnemyPrefab : MonoBehaviour
     [Header("Prefabs")] 
     private RandomDrop _randomDrop;
     [SerializeField] GameObject xpPrefab;
-    [SerializeField] private ElementWeakScriptable elements;
+    [SerializeField] protected ElementWeakScriptable elements;
     public Etat etat;
     [HideInInspector] public GameObject closestEnemy;
     protected DetectEnemy detectEnemy;
+    protected DetectBoss detectBoss;
     
     protected GameObject player;
     protected Controlleur playerControlleur;
@@ -113,20 +114,30 @@ public class EnemyPrefab : MonoBehaviour
             }
             else
             {
-               foreach (Equipement e in PlayerEquiment.instance.equipements)
-               {
-                   if (e.GetComponent<AilesGorgone>() && e.GetComponent<AilesGorgone>().negateChance <= Random.Range(0, 101))
-                   {
-                       e.EquipementAction();
-                       negate = true;
-                       break;
-                   }
-               }
-               if (!negate)
-               {
-                   playerControlleur.currentHealth -=
-                       Mathf.Round((attack * (1 + (damage / 100))) * (1 - (Controlleur.instance.defense / 100)));
-               } 
+                Boss closestBoss = GetClosestBoss();
+                if (Vector2.Distance(transform.position, closestBoss.transform.position) < 
+                    Vector2.Distance(transform.position, player.transform.position))
+                {
+                    closestBoss.TakeDamage((attack * (1 + (damage / 100))), elements.elements);
+                }
+                else
+                {
+                  foreach (Equipement e in PlayerEquiment.instance.equipements)
+                  {
+                      if (e.GetComponent<AilesGorgone>() && e.GetComponent<AilesGorgone>().negateChance <= Random.Range(0, 101))
+                      {
+                          e.EquipementAction();
+                          negate = true;
+                          break;
+                      }
+                  }
+                  if (!negate)
+                  {
+                      playerControlleur.currentHealth -=
+                          Mathf.Round((attack * (1 + (damage / 100))) * (1 - (Controlleur.instance.defense / 100)));
+                  }  
+                }
+                 
             }
             
             timer.Play();
@@ -150,16 +161,32 @@ public class EnemyPrefab : MonoBehaviour
         }
         else
         {
-            if (Vector2.Distance(transform.position, player.transform.position) <= range)
+            if (Vector2.Distance(transform.position, player.transform.position) <= range || 
+                Vector2.Distance(transform.position, GetClosestBoss().transform.position) <= range)
             {
                 result = true;
             }
         }
         return result;
     }
-    void GetClosestEnemy()
+    
+    protected Boss GetClosestBoss()
     {
-        
+        Boss closest = null;
+        if (detectBoss.bosses.Count > 0)
+        {
+            closest = detectBoss.bosses[0];
+            for (int i = 1; i < detectBoss.bosses.Count; i++)
+            {
+                if (Vector2.Distance(transform.position, detectBoss.bosses[i].transform.position) <
+                    Vector2.Distance(transform.position, closest.transform.position))
+                {
+                    closest = detectBoss.bosses[i];
+                }
+            }
+        }
+
+        return closest;
     }
     
     //====================DEATH====================//

@@ -8,7 +8,6 @@ public class EnemyArcher : EnemyPrefab
      
      public override void Attack()
      {
-          bool negate = false;
           if (timer.finished && IsClose())
           {
                animator.SetBool("Attacking", true);
@@ -18,19 +17,16 @@ public class EnemyArcher : EnemyPrefab
                }
                else
                {
-                    foreach (Equipement e in PlayerEquiment.instance.equipements)
+                    Boss closestBoss = GetClosestBoss();
+                    if (Vector2.Distance(transform.position, closestBoss.transform.position) < 
+                        Vector2.Distance(transform.position, player.transform.position))
                     {
-                         if (e.GetComponent<AilesGorgone>() && e.GetComponent<AilesGorgone>().negateChance <= Random.Range(0, 101))
-                         {
-                              e.EquipementAction();
-                              negate = true;
-                              break;
-                         }
+                         ThrowArrow(closestBoss.gameObject);
                     }
-                    if (!negate)
+                    else
                     {
-                         ThrowArrow(player);
-                    } 
+                        ThrowArrow(player); 
+                    }
                }
             
                timer.Play();
@@ -39,7 +35,7 @@ public class EnemyArcher : EnemyPrefab
 
      private void ThrowArrow(GameObject target)
      {
-          var d = Mathf.Round((attack * (1 + (damage / 100))) * (1 - (Controlleur.instance.defense / 100)));
+          var d = Mathf.Round((attack * (1 + (damage / 100))));
           GameObject newArrow = Instantiate(arrow.gameObject, transform.position, transform.rotation);
           newArrow.GetComponent<Arrow>().Init(target, d, arrowSpeed);
      }

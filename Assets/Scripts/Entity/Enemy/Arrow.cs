@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class Arrow : BasicBullet
 {
@@ -30,7 +31,21 @@ public class Arrow : BasicBullet
             print("uhm??? damage");
             if (collision.gameObject.CompareTag("Player"))
             {
-                collision.gameObject.GetComponent<Controlleur>().currentHealth -= damage;
+                bool negate = false;
+                foreach (Equipement e in PlayerEquiment.instance.equipements)
+                {
+                    if (e.GetComponent<AilesGorgone>() && e.GetComponent<AilesGorgone>().negateChance <= Random.Range(0, 101))
+                    {
+                        e.EquipementAction();
+                        negate = true;
+                        break;
+                    }
+                }
+                if (!negate)
+                {
+                    collision.gameObject.GetComponent<Controlleur>().currentHealth -=
+                                        Mathf.Round(damage * (1 - (Controlleur.instance.defense / 100)));
+                } 
             } 
             else if (collision.gameObject.CompareTag("Enemy"))
             {

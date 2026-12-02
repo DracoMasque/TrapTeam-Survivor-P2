@@ -244,6 +244,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cooldown
   autoStart: 1
+  _canStart: 0
   loop: 1
   maxCooldownTime: 2
   finished: 0
@@ -726,7 +727,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Room
   name: "Cimeti\xE8re de Mamouth"
   spawnChance: 0
-  elements: {fileID: 11400000, guid: 375b8e62fce628d4da846586f9777b3e, type: 2}
+  elements: {fileID: 11400000, guid: f445b5ec8bdbb23448b0acb6a3a8c644, type: 2}
   bonusElement: 1
   alreadyStrong: 0
   alreadyWeak: 0
