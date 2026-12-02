@@ -16,6 +16,18 @@ PrefabInstance:
       propertyPath: elements
       value: 
       objectReference: {fileID: 11400000, guid: bf3b2ef9c4e642e4bb24ad28f0392410, type: 2}
+    - target: {fileID: 8479579097288399008, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8479579097288399008, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
+      propertyPath: m_Color.g
+      value: 0.27843142
+      objectReference: {fileID: 0}
+    - target: {fileID: 8479579097288399008, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
+      propertyPath: m_Color.r
+      value: 0.859793
+      objectReference: {fileID: 0}
     - target: {fileID: 8539156930781365350, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.80079
@@ -58,7 +70,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8736723102690927581, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
       propertyPath: m_Name
-      value: SpiningBlade Variant 1
+      value: SpiningBladeMaudit
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
