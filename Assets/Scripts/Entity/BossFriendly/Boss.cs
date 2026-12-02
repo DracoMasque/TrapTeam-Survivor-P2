@@ -9,15 +9,18 @@ public abstract class Boss : MonoBehaviour
     public int attack;
     public ElementWeakScriptable elementBoss;
     public float speed;
+    public float distanceToPlayer;
+    
+    protected bool isAlive => currentHealth > 0;
+    protected Vector2 respawnPos;
     
     private SpriteRenderer spriteRenderer;
     protected GameObject player;
     protected Room bossRoom;
     
     private Rigidbody2D rb;
-    private Animator _animator;
     
-    private Animator animator;
+    protected Animator animator;
 
     public virtual void Start()
     {
@@ -27,7 +30,7 @@ public abstract class Boss : MonoBehaviour
         currentHealth = maxHealth;
         bossRoom = GetComponentInParent<Room>();
         elementBoss = bossRoom.elements;
-        _animator = GetComponent<Animator>();
+        respawnPos = transform.position;
     }
 
     public virtual void Update()
@@ -42,12 +45,24 @@ public abstract class Boss : MonoBehaviour
     
     private void Walk(Vector2 player_pos)
     {
-        transform.position = Vector2.MoveTowards(
-            transform.position, 
-            player_pos, 
-            (speed) * Time.deltaTime
-        );
-        spriteRenderer.flipX = (transform.position.x - player_pos.x > 0);
+        if (Vector2.Distance(player_pos, transform.position) >= distanceToPlayer)
+        {
+            transform.position = Vector2.MoveTowards(
+                transform.position,
+                player_pos,
+                (speed) * Time.deltaTime
+            );
+        }
+        else
+        {
+            
+        }
+        //spriteRenderer.flipX = (transform.position.x - player_pos.x > 0);
+    }
+    
+    private void AttackFinished()
+    {
+        animator.SetBool("Attacking", false);
     }
 
     public void TakeDamage(float damage, Elements element)
@@ -67,10 +82,20 @@ public abstract class Boss : MonoBehaviour
 
         if (currentHealth <= 0)
         {
-            gameObject.SetActive(false);
-            transform.position = Vector2.zero;
-            SendMessageUpwards("BossDied");
+            BossDie();
         }
+    }
+    
+    private void BossDie()
+    {
+        animator.SetBool("Dead", true);
+    }
+
+    private void BossDieFinished()
+    {
+        gameObject.SetActive(false);
+        transform.position = respawnPos;
+        SendMessageUpwards("BossDied");
     }
     
     public void Revive()

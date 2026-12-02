@@ -75,6 +75,11 @@ public class Controlleur : MonoBehaviour
     
     
     private SpriteRenderer playerSprite;
+    void Awake()
+    {
+        instance = this;
+    }
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -83,7 +88,6 @@ public class Controlleur : MonoBehaviour
         currentHealth = health;
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         playerSprite = GetComponent<SpriteRenderer>();
-        instance = this;
     }
 
     // Update is called once per frame
@@ -94,7 +98,7 @@ public class Controlleur : MonoBehaviour
             rb.linearVelocity = new Vector2(0, 0);
             return;
         }
-        rb.linearVelocity = moveInput.normalized * speed;
+        transform.Translate(moveInput.normalized * (speed * Time.deltaTime));
         healthSlider.value = currentHealth/health;
         healthText.text = currentHealth + "/" + health;
 
