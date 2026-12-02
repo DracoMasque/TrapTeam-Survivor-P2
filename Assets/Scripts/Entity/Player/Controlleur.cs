@@ -123,9 +123,10 @@ public class Controlleur : MonoBehaviour
     public void Move(InputAction.CallbackContext cxt)
     {
         moveInput = cxt.ReadValue<Vector2>();
-        playerSprite.flipX = moveInput.x >= 0;
-        print(playerAnimator.GetBool("Walking"));
-        
+        if (moveInput != Vector2.zero)
+        {
+            playerSprite.flipX = moveInput.x > 0;
+        }
     }
 
     public void Heal(float healAmount)
