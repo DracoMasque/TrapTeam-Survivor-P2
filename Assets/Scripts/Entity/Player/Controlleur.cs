@@ -77,6 +77,7 @@ public class Controlleur : MonoBehaviour
     
     private SpriteRenderer playerSprite;
     private Animator playerAnimator;
+    private static readonly int walking = Animator.StringToHash("Walking");
     
     void Start()
     {
@@ -94,7 +95,7 @@ public class Controlleur : MonoBehaviour
     {
         if (gameManager.paused)
         {
-            playerAnimator.SetBool(0, false);
+            playerAnimator.SetBool(walking, false);
             rb.linearVelocity = new Vector2(0, 0);
             return;
         }

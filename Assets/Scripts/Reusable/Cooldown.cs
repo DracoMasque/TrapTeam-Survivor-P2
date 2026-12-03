@@ -9,7 +9,7 @@ public class Cooldown : MonoBehaviour
     public bool _canStart = false;
     [SerializeField] public bool loop = true;
     [SerializeField] public float maxCooldownTime = 2f;
-    [HideInInspector] public bool finished = true;
+    public bool finished = false;
     //[HideInInspector]
     public float currentTime = 0f;
     
@@ -21,7 +21,7 @@ public class Cooldown : MonoBehaviour
         currentTime = maxCooldownTime;
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         _canStart = autoStart;
-        finished = true;
+        //finished = true;
     }
 
     public void Play()

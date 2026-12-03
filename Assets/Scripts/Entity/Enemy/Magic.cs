@@ -28,7 +28,7 @@ public class Magic : MonoBehaviour
         dottedCircle.Play();
     }
 
-    void OnTriggerEnter(Collider other)
+    void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag(target.tag))
         {
@@ -36,7 +36,7 @@ public class Magic : MonoBehaviour
         }
     }
 
-    void OnTriggerExit(Collider other)
+    void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag(target.tag))
         {
@@ -45,8 +45,7 @@ public class Magic : MonoBehaviour
     }
     void DoThunder()
     {
-        print("Thunder");
-        if (target.CompareTag("Player"))
+        if (target.CompareTag("Player") && targets.Count > 0)
         {
             Controlleur.instance.currentHealth -= damage;
         }

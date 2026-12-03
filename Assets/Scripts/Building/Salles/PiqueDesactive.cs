@@ -26,13 +26,16 @@ public class PiqueDesactive : MonoBehaviour
         GetComponentsInChildren<DegatPique>(degatPiques);
     }
     
+    bool played = false; //timer.finished ne devrait pas être true dès le début. et ne devient jamais true si Play() n'est jamais appelé :(
+    
     void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.CompareTag("Player"))
         {
             isPlayerHere = true;
-            if (cooldown.finished)
+            if (cooldown.finished || !played)
             {
+                played = true;
                 cooldown.Play();
                 SpikesWarning();
             }
@@ -40,8 +43,9 @@ public class PiqueDesactive : MonoBehaviour
 
         if (collision.CompareTag("Enemy"))
         {
-            if (cooldown.finished)
+            if (cooldown.finished || !played)
             {
+                played = true;
                 cooldown.Play();
                 SpikesWarning();
             }

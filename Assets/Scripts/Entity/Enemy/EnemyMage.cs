@@ -13,6 +13,7 @@ public class EnemyMage : EnemyPrefab
             animator.SetBool("Attacking", true);
             if (etat != null && etat.GetComponent<Confusion>())
             {
+                print("Mage attacking enemy");
                 ThrowMagic(closestEnemy);
             }
             else

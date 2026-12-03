@@ -14,6 +14,7 @@ public class EnemyArcher : EnemyPrefab
                animator.SetBool("Attacking", true);
                if (etat != null && etat.GetComponent<Confusion>())
                {
+                    print("Archer attacking enemy");
                     ThrowArrow(closestEnemy);
                }
                else
