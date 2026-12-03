@@ -627,7 +627,7 @@ GameObject:
   - component: {fileID: 6043656695423548372}
   - component: {fileID: 8818537139377552484}
   m_Layer: 0
-  m_Name: MamouthRoom
+  m_Name: MamouthRoomFeu
   m_TagString: Room
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

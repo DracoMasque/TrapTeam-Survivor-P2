@@ -2,7 +2,7 @@ using UnityEngine;
 
 public abstract class Boss : MonoBehaviour
 {
-    [SerializeField] private Cooldown timer;
+    [SerializeField] protected Cooldown timer;
     [Header("Stats")]
     [SerializeField] float maxHealth = 10;
     public float currentHealth;
@@ -10,6 +10,7 @@ public abstract class Boss : MonoBehaviour
     public ElementWeakScriptable elementBoss;
     public float speed;
     public float distanceToPlayer;
+    [HideInInspector] public float bonusElement;
     
     protected bool isAlive => currentHealth > 0;
     protected Vector2 respawnPos;
@@ -29,6 +30,7 @@ public abstract class Boss : MonoBehaviour
         animator = GetComponent<Animator>();
         currentHealth = maxHealth;
         bossRoom = GetComponentInParent<Room>();
+        bonusElement = bossRoom.bonusElement;
         elementBoss = bossRoom.elements;
         respawnPos = transform.position;
     }
@@ -103,4 +105,5 @@ public abstract class Boss : MonoBehaviour
         currentHealth = maxHealth * bossRoom.bonusElement;
         gameObject.SetActive(true);
     }
+    
 }
