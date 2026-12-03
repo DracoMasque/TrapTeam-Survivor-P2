@@ -52,6 +52,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7114001959528650405, guid: a1aef59359d22aa41b21f62eb374ce37, type: 3}
+      propertyPath: m_Color.b
+      value: 0.64705884
+      objectReference: {fileID: 0}
+    - target: {fileID: 7114001959528650405, guid: a1aef59359d22aa41b21f62eb374ce37, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7114001959528650405, guid: a1aef59359d22aa41b21f62eb374ce37, type: 3}
+      propertyPath: m_Color.r
+      value: 0.88235295
+      objectReference: {fileID: 0}
     - target: {fileID: 7937757120341470680, guid: a1aef59359d22aa41b21f62eb374ce37, type: 3}
       propertyPath: m_Name
       value: LanceFlameNature
