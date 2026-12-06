@@ -65,6 +65,7 @@ public class EnemyPrefab : MonoBehaviour
         _randomDrop = GetComponent<RandomDrop>();
         spriteRenderer = GetComponent<SpriteRenderer>();
         detectEnemy = GetComponent<DetectEnemy>();
+        detectBoss = GetComponent<DetectBoss>();
     }
     
     
@@ -162,8 +163,8 @@ public class EnemyPrefab : MonoBehaviour
         }
         else
         {
-            if (Vector2.Distance(transform.position, player.transform.position) <= range || 
-                Vector2.Distance(transform.position, GetClosestBoss().transform.position) <= range)
+            if (Vector2.Distance(transform.position, player.transform.position) <= range ||
+                (detectBoss.bosses.Count > 0 && Vector2.Distance(transform.position, GetClosestBoss().transform.position) <= range))
             {
                 result = true;
             }

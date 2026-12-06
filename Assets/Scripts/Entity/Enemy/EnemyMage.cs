@@ -17,7 +17,16 @@ public class EnemyMage : EnemyPrefab
             }
             else
             {
-                
+                Boss closestBoss = GetClosestBoss();
+                if (closestBoss != null && Vector2.Distance(transform.position, closestBoss.transform.position) < 
+                    Vector2.Distance(transform.position, player.transform.position))
+                {
+                    ThrowMagic(closestBoss.gameObject);
+                }
+                else
+                {
+                    ThrowMagic(player); 
+                }
             }
             
             timer.Play();

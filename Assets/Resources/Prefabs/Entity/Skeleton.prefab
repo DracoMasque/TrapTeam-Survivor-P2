@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 2832719447680723557}
   - component: {fileID: 6259474572097783938}
   - component: {fileID: 6329276486941051251}
+  - component: {fileID: 644625641935637992}
   m_Layer: 0
   m_Name: Skeleton
   m_TagString: Untagged
@@ -107,9 +108,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f205410d2771e274da4d05408c1cfb0e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LychsSkeleton
-  speed: 0
-  attaque: 0
-  range: 0
+  speed: 5
+  attaque: 5
+  range: 2
   animator: {fileID: 0}
 --- !u!95 &6259474572097783938
 Animator:
@@ -149,3 +150,16 @@ Animation:
   m_AnimatePhysics: 0
   m_UpdateMode: 0
   m_CullingType: 0
+--- !u!114 &644625641935637992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6823371349296596457}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7be1fecc320f7742b85511748d62f6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DetectEnemy
+  enemies: []

@@ -990,63 +990,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: addbfbf596c6afa45bf9c950225809c5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PointeurRecup
---- !u!1001 &751560558
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 919210782642933907, guid: d097435a5252f1d4295e1c321bf03d63, type: 3}
-      propertyPath: m_Name
-      value: BouleXP
-      objectReference: {fileID: 0}
-    - target: {fileID: 4220673983756312883, guid: d097435a5252f1d4295e1c321bf03d63, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -3.8540406
-      objectReference: {fileID: 0}
-    - target: {fileID: 4220673983756312883, guid: d097435a5252f1d4295e1c321bf03d63, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.23108056
-      objectReference: {fileID: 0}
-    - target: {fileID: 4220673983756312883, guid: d097435a5252f1d4295e1c321bf03d63, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4220673983756312883, guid: d097435a5252f1d4295e1c321bf03d63, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4220673983756312883, guid: d097435a5252f1d4295e1c321bf03d63, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4220673983756312883, guid: d097435a5252f1d4295e1c321bf03d63, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4220673983756312883, guid: d097435a5252f1d4295e1c321bf03d63, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4220673983756312883, guid: d097435a5252f1d4295e1c321bf03d63, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4220673983756312883, guid: d097435a5252f1d4295e1c321bf03d63, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4220673983756312883, guid: d097435a5252f1d4295e1c321bf03d63, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d097435a5252f1d4295e1c321bf03d63, type: 3}
 --- !u!4 &979290810 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 325469037418543030, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
@@ -1552,9 +1495,12 @@ PrefabInstance:
       propertyPath: 'armeList.Array.data[0]'
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 7862835102043177291, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 7862835102043177291, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
@@ -1892,10 +1838,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4219012184216432506, guid: 7440b238a1720cf47b7cf5a4f8624ac7, type: 3}
-      propertyPath: loop
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8539156930781365350, guid: 7440b238a1720cf47b7cf5a4f8624ac7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 7.4667015
@@ -2088,7 +2030,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1150661991008216829, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
       propertyPath: spawnRatioBase.Array.data[1].value
-      value: 70
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 1150661991008216829, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
       propertyPath: spawnRatioBase.Array.data[2].value
@@ -2269,7 +2211,6 @@ SceneRoots:
   - {fileID: 348653125}
   - {fileID: 1191838137}
   - {fileID: 463656810}
-  - {fileID: 751560558}
   - {fileID: 6204502937491839771}
   - {fileID: 1837132700}
   - {fileID: 4062117817246873900}

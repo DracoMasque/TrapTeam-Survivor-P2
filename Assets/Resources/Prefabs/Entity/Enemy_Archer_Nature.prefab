@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 506894051158575000}
   - component: {fileID: 337994873977494765}
   - component: {fileID: 3062345154623349187}
+  - component: {fileID: 4720179228775431268}
   m_Layer: 10
   m_Name: Enemy_Archer_Nature
   m_TagString: Enemy
@@ -289,6 +290,19 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4
+--- !u!114 &4720179228775431268
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4113786732323820682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 358ec93b794c5434fb826e022cd8c725, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DetectBoss
+  bosses: []
 --- !u!1 &5427738360091820982
 GameObject:
   m_ObjectHideFlags: 0

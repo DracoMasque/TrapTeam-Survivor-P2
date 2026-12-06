@@ -2,60 +2,49 @@ using UnityEngine;
 
 public class LychsSkeleton : MonoBehaviour
 {
-    [SerializeField] private float speed;
-    [SerializeField] private float attaque;
-    [SerializeField] private float range;
+    [SerializeField] private float speed = 5;
+    [SerializeField] private float attaque = 5;
+    [SerializeField] private float range = 2;
     Elements element;
-    float nbAttaqueMax;
-    int nbAttaqueRemaining;
-    private Lych _lych;
+    float nbAttaqueMax  = 1;
+    int nbAttaqueRemaining = 1;
+    [SerializeField] private Lych _lych;
     private DetectEnemy _detectEnemy;
-    private GameObject target;
+    private GameObject _target;
     private EnemyPrefab enemyTarget;
-    [SerializeField] private Animator animator;
+    private Animator animator;
 
     void Start()
     {
-        _detectEnemy = GetComponent<DetectEnemy>();
-        GetTarget();
-    }
-
-    void GetTarget()
-    {
-        target = _detectEnemy.enemies[0];
-
-        for (int i = 0; i < _detectEnemy.enemies.Count; i++)
-        {
-            if (Vector2.Distance(_detectEnemy.enemies[i].transform.position, transform.position) <
-                Vector2.Distance(target.transform.position, transform.position))
-            {
-                target = _detectEnemy.enemies[i];
-            }
-        }
-
-        enemyTarget = target.GetComponent<EnemyPrefab>();
+        animator = GetComponent<Animator>();
+        
     }
     
-    public void Init(Elements elements, float nbAttaqueMult, Lych lych)
+    public void Init(Elements elements, float nbAttaqueMult, GameObject lych, GameObject target)
     {
         element = elements;
         nbAttaqueMax *= nbAttaqueMult;
         nbAttaqueMax = Mathf.Ceil(nbAttaqueMax);
         nbAttaqueRemaining = Mathf.CeilToInt(nbAttaqueMax);
-        _lych = lych;
+        _lych = lych.GetComponent<Lych>();
+        _target = target;
+        enemyTarget = _target.GetComponent<EnemyPrefab>();
     }
 
     // Update is called once per frame
     void Update()
     {
         if (GameManager.instance.paused) return;
-        Walk();
-        Attack();
+        if (_target)
+        {
+            Walk();
+            Attack();
+        }
     }
     
     private void Walk()
     {
-        transform.position = Vector2.MoveTowards(transform.position, target.transform.position, 
+        transform.position = Vector2.MoveTowards(transform.position, _target.transform.position, 
             (speed) * Time.deltaTime);
         //spriteRenderer.flipX = (transform.position.x - player_pos.x > 0);
     }
@@ -82,7 +71,7 @@ public class LychsSkeleton : MonoBehaviour
 
     private bool IsClose()
     {
-        if (Vector2.Distance(target.transform.position, transform.position) <= range)
+        if (Vector2.Distance(_target.transform.position, transform.position) <= range)
         {
             return true;
         }

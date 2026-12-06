@@ -19,7 +19,7 @@ public class EnemyArcher : EnemyPrefab
                else
                {
                     Boss closestBoss = GetClosestBoss();
-                    if (Vector2.Distance(transform.position, closestBoss.transform.position) < 
+                    if (closestBoss != null && Vector2.Distance(transform.position, closestBoss.transform.position) < 
                         Vector2.Distance(transform.position, player.transform.position))
                     {
                          ThrowArrow(closestBoss.gameObject);
