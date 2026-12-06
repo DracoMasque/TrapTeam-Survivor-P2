@@ -16,6 +16,42 @@ PrefabInstance:
       propertyPath: elements
       value: 
       objectReference: {fileID: 11400000, guid: 1245e8dd7f6d7164d9994fba3f152685, type: 2}
+    - target: {fileID: 1037983675446312876, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
+      propertyPath: m_Color.b
+      value: 0.4669811
+      objectReference: {fileID: 0}
+    - target: {fileID: 1037983675446312876, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1037983675446312876, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
+      propertyPath: m_Color.r
+      value: 0.7512981
+      objectReference: {fileID: 0}
+    - target: {fileID: 7271293403660411568, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
+      propertyPath: m_Color.b
+      value: 0.4669811
+      objectReference: {fileID: 0}
+    - target: {fileID: 7271293403660411568, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7271293403660411568, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
+      propertyPath: m_Color.r
+      value: 0.7512981
+      objectReference: {fileID: 0}
+    - target: {fileID: 8479579097288399008, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
+      propertyPath: m_Color.b
+      value: 0.64705884
+      objectReference: {fileID: 0}
+    - target: {fileID: 8479579097288399008, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8479579097288399008, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
+      propertyPath: m_Color.r
+      value: 0.88235295
+      objectReference: {fileID: 0}
     - target: {fileID: 8539156930781365350, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.80079
@@ -58,7 +94,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8736723102690927581, guid: b62eb6308e25b8b479eae7d47d4233d7, type: 3}
       propertyPath: m_Name
-      value: SpiningBlade Variant 2
+      value: SpiningBladeNature
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

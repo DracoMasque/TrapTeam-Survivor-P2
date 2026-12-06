@@ -12,8 +12,8 @@ public class Cooldown : MonoBehaviour
     public bool finished = false;
     //[HideInInspector]
     public float currentTime = 0f;
-    [HideInInspector]
-    public delegate void FiringDelegate();
+    
+    [HideInInspector] public delegate void FiringDelegate();
     public FiringDelegate OnTimeout;
     
     private void Start()
@@ -21,6 +21,7 @@ public class Cooldown : MonoBehaviour
         currentTime = maxCooldownTime;
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         _canStart = autoStart;
+        //finished = true;
     }
 
     public void Play()

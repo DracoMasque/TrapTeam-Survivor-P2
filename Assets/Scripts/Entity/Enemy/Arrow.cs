@@ -28,7 +28,6 @@ public class Arrow : BasicBullet
     {
         if (collision.gameObject.CompareTag(target.tag))
         {
-            print("uhm??? damage");
             if (collision.gameObject.CompareTag("Player"))
             {
                 bool negate = false;

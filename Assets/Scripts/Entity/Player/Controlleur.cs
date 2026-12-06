@@ -77,6 +77,7 @@ public class Controlleur : MonoBehaviour
     
     private SpriteRenderer playerSprite;
     private Animator playerAnimator;
+    private static readonly int walking = Animator.StringToHash("Walking");
     
     void Awake()
     {
@@ -99,7 +100,7 @@ public class Controlleur : MonoBehaviour
     {
         if (gameManager.paused)
         {
-            playerAnimator.SetBool(0, false);
+            playerAnimator.SetBool(walking, false);
             rb.linearVelocity = new Vector2(0, 0);
             return;
         }
@@ -128,7 +129,10 @@ public class Controlleur : MonoBehaviour
     public void Move(InputAction.CallbackContext cxt)
     {
         moveInput = cxt.ReadValue<Vector2>();
-        playerSprite.flipX = moveInput.x >= 0;
+        if (moveInput != Vector2.zero)
+        {
+            playerSprite.flipX = moveInput.x > 0;
+        }
     }
 
     public void Heal(float healAmount)

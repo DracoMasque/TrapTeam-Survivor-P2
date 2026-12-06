@@ -12,6 +12,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: SpikesRoomNature
       objectReference: {fileID: 0}
+    - target: {fileID: 1856476456945887119, guid: 4af6c060295b92a4a977792c8f18445e, type: 3}
+      propertyPath: m_Color.b
+      value: 0.6462264
+      objectReference: {fileID: 0}
+    - target: {fileID: 1856476456945887119, guid: 4af6c060295b92a4a977792c8f18445e, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1856476456945887119, guid: 4af6c060295b92a4a977792c8f18445e, type: 3}
+      propertyPath: m_Color.r
+      value: 0.88164055
+      objectReference: {fileID: 0}
     - target: {fileID: 1940820813344717641, guid: 4af6c060295b92a4a977792c8f18445e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

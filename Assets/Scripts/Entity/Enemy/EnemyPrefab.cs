@@ -109,6 +109,7 @@ public class EnemyPrefab : MonoBehaviour
             animator.SetBool("Attacking", true);
             if (etat != null && etat.GetComponent<Confusion>())
             {
+                print("Prefab attacking enemy");
                 closestEnemy.GetComponent<EnemyPrefab>().TakeDamage(damage);
                 //currentHealth -= Mathf.Ceil((attack * (1 + (damage / 100))) * (1 - (Controlleur.instance.defense / 100)));
             }
@@ -244,6 +245,7 @@ public class EnemyPrefab : MonoBehaviour
         
         if (currentHealth <= 0)
         {
+            print("die from attack damage");
             Die();
         }
     }
@@ -270,6 +272,7 @@ public class EnemyPrefab : MonoBehaviour
             
             if (currentHealth <= 0)
             {
+                print("die from trap damage");
                 Die();
             }
         }
@@ -300,12 +303,14 @@ public class EnemyPrefab : MonoBehaviour
         
         if (currentHealth <= 0)
         {
+            print("die from propagation damage");
             Die();
         }
     }
     
     private void Die()
     {
+        print("dead enemy");
         animator.SetBool("Dead", true);
     }
     
