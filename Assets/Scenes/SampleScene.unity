@@ -223,12 +223,24 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1121649765903627761, guid: c57e8e23c63f1164b96d4eccaf04a5d3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1333852939}
+    - target: {fileID: 1121649765903627761, guid: c57e8e23c63f1164b96d4eccaf04a5d3, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: StopBuilding
+      objectReference: {fileID: 0}
     - target: {fileID: 1882735304016531377, guid: c57e8e23c63f1164b96d4eccaf04a5d3, type: 3}
       propertyPath: m_AnchorMax.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1882735304016531377, guid: c57e8e23c63f1164b96d4eccaf04a5d3, type: 3}
       propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2035625338114411093, guid: c57e8e23c63f1164b96d4eccaf04a5d3, type: 3}
+      propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4190089693351184988, guid: c57e8e23c63f1164b96d4eccaf04a5d3, type: 3}
@@ -259,6 +271,10 @@ PrefabInstance:
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8831518525425983322, guid: c57e8e23c63f1164b96d4eccaf04a5d3, type: 3}
+      propertyPath: building
+      value: 
+      objectReference: {fileID: 5757881280253571013}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1248,6 +1264,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0faa3c4efb2bf4946b1e5e97f44cdba2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBuilding
+--- !u!1 &1389109788 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4783324881031407766, guid: c57e8e23c63f1164b96d4eccaf04a5d3, type: 3}
+  m_PrefabInstance: {fileID: 132173407}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1397719374 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6078592356284752117, guid: 7219f65eba8c8244f9b95c2a31511995, type: 3}
@@ -1697,7 +1718,7 @@ PrefabInstance:
     - target: {fileID: 7043177997608987741, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
       propertyPath: UIBuildingChoice
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1389109788}
     - target: {fileID: 7043177997608987741, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
       propertyPath: numberMaterialText
       value: 
