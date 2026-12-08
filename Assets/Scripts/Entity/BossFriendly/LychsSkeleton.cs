@@ -6,7 +6,7 @@ public class LychsSkeleton : MonoBehaviour
     [SerializeField] private float attaque = 5;
     [SerializeField] private float range = 2;
     Elements element;
-    float nbAttaqueMax  = 1;
+    float nbAttaqueMax  = 3;
     int nbAttaqueRemaining = 1;
     [SerializeField] private Lych _lych;
     private DetectEnemy _detectEnemy;
@@ -29,6 +29,8 @@ public class LychsSkeleton : MonoBehaviour
         _lych = lych.GetComponent<Lych>();
         _target = target;
         enemyTarget = _target.GetComponent<EnemyPrefab>();
+        
+        print("nbAttaqueMax " +  nbAttaqueMax);
     }
 
     // Update is called once per frame
@@ -51,14 +53,14 @@ public class LychsSkeleton : MonoBehaviour
 
     private void Attack()
     {
+        
         if (nbAttaqueRemaining > 0 && IsClose())
         {
             animator.SetBool("Attack", true);
             enemyTarget.TakeDamageTrap(attaque, element, _lych.bonusElement);
             nbAttaqueRemaining--;
         }
-
-        if (nbAttaqueRemaining <= 0)
+        else if (nbAttaqueRemaining <= 0)
         {
             Die();
         }

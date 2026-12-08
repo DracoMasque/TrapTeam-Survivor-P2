@@ -246,7 +246,7 @@ MonoBehaviour:
   autoStart: 1
   _canStart: 0
   loop: 1
-  maxCooldownTime: 2
+  maxCooldownTime: 120
   finished: 0
   currentTime: 0
 --- !u!1 &5898904542879701246

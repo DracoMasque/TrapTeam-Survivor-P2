@@ -17,11 +17,11 @@ public class EnemyMage : EnemyPrefab
             }
             else
             {
-                Boss closestBoss = GetClosestBoss();
+                GameObject closestBoss = GetClosestBoss();
                 if (closestBoss != null && Vector2.Distance(transform.position, closestBoss.transform.position) < 
                     Vector2.Distance(transform.position, player.transform.position))
                 {
-                    ThrowMagic(closestBoss.gameObject);
+                    ThrowMagic(closestBoss);
                 }
                 else
                 {

@@ -229,7 +229,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossRoom
   timeToRespawn: {fileID: 6551180683418324744}
-  boss: {fileID: 0}
+  boss: {fileID: 2430045921465243055}
   worldSpaceKey: {fileID: 5898904542879701246}
 --- !u!114 &6551180683418324744
 MonoBehaviour:
@@ -246,7 +246,7 @@ MonoBehaviour:
   autoStart: 1
   _canStart: 0
   loop: 1
-  maxCooldownTime: 2
+  maxCooldownTime: 120
   finished: 0
   currentTime: 0
 --- !u!1 &5898904542879701246
@@ -725,7 +725,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8085077938ece974297eaf18abcad03f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Room
-  name: "Cimeti\xE8re de Mamouth"
+  name: "Salle du tr\xF4ne"
   spawnChance: 0
   elements: {fileID: 11400000, guid: f445b5ec8bdbb23448b0acb6a3a8c644, type: 2}
   bonusElement: 1
@@ -1089,68 +1089,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Lych
       objectReference: {fileID: 0}
-    - target: {fileID: 7683142381526204748, guid: 02ed8fd7d5e208146b67d22196d7619f, type: 3}
-      propertyPath: loop
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8184643162431503257, guid: 02ed8fd7d5e208146b67d22196d7619f, type: 3}
-      propertyPath: maxSkeletons
-      value: 3
-      objectReference: {fileID: 0}
-    - target: {fileID: 8184643162431503257, guid: 02ed8fd7d5e208146b67d22196d7619f, type: 3}
-      propertyPath: timeToSpawnSkeletons
-      value: 2
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3967757165523953068, guid: 02ed8fd7d5e208146b67d22196d7619f, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 6474316028156654093}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 02ed8fd7d5e208146b67d22196d7619f, type: 3}
---- !u!1 &7439030060420254618 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3967757165523953068, guid: 02ed8fd7d5e208146b67d22196d7619f, type: 3}
+--- !u!114 &2430045921465243055 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8184643162431503257, guid: 02ed8fd7d5e208146b67d22196d7619f, type: 3}
   m_PrefabInstance: {fileID: 5777256801252519478}
   m_PrefabAsset: {fileID: 0}
---- !u!70 &6474316028156654093
-CapsuleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7439030060420254618}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1, y: 1}
-  m_Direction: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc916ce29b1ec654194e66560d959d33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Lych
 --- !u!4 &9092461657048930322 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3315240620680771108, guid: 02ed8fd7d5e208146b67d22196d7619f, type: 3}

@@ -151,6 +151,7 @@ MonoBehaviour:
   elementBoss: {fileID: 0}
   speed: 5
   distanceToPlayer: 0
+  bonusElement: 0
   knockbackValue: 30
 --- !u!95 &6817489552000512335
 Animator:
@@ -531,7 +532,7 @@ ParticleSystem:
     boxThickness: {x: 0, y: 0, z: 0}
     radiusThickness: 1
     donutRadius: 0.2
-    m_Position: {x: -0.0000014328261, y: -18.837675, z: 0}
+    m_Position: {x: -0.00000126385, y: -1.8839293, z: 0}
     m_Rotation: {x: -0, y: 0, z: 0}
     m_Scale: {x: 1, y: 1, z: 1}
     placementMode: 0
@@ -576,7 +577,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 13.332584
+      value: 2.6123383
       mode: 0
       spread: 0
       speed:

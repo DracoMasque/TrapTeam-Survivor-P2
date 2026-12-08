@@ -27,13 +27,13 @@ public class Lych : Boss
     
     void SpawnSkeletons()
     {
-        if (_detectEnemy.enemies.Count < 0 && skeletons.Count < maxSkeletons * bonusElement)
+        print("enemy in list " + _detectEnemy.enemies.Count);
+        if (_detectEnemy.enemies.Count > 0 && skeletons.Count < maxSkeletons * bonusElement)
         {
             animator.SetBool("Summon", true);
         }
         else
         {
-            print("pas d'ennemy");
             timer.Play();
         }
     }

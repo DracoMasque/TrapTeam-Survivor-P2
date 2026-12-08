@@ -11,7 +11,6 @@ public class DetectEnemy : MonoBehaviour
     {
         if (collision.gameObject.CompareTag("Enemy") && !enemies.Contains(collision.gameObject))
         {
-            print(gameObject.name+" "+collision.gameObject.name);
             enemies.Add(collision.gameObject);
         }
     }

@@ -1,15 +1,28 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class BossRoom : MonoBehaviour
 {
     public Cooldown timeToRespawn;
     [SerializeField] private Boss boss;
-    private bool readyToRespawn;
+    private bool readyToRespawn = false;
+    bool playerIn = false;
     [SerializeField] private GameObject worldSpaceKey;
+    private InputAction spawnInput;
 
     void Start()
     {
         timeToRespawn.OnTimeout = RespawnBossReady;
+        spawnInput = InputSystem.actions["Construction"];
+    }
+
+    void Update()
+    {
+        if (playerIn && PlayerBuilding.instance.numberMaterial != PlayerBuilding.instance.requarieredMaterial &&
+            spawnInput.triggered)
+        {
+            RespawnBoss();
+        }
     }
 
     public void BossDied()
@@ -33,6 +46,7 @@ public class BossRoom : MonoBehaviour
         if (collision.CompareTag("Player") && readyToRespawn)
         {
             worldSpaceKey.SetActive(true);
+            playerIn = true;
         }
     }
 
@@ -41,6 +55,7 @@ public class BossRoom : MonoBehaviour
         if (collision.CompareTag("Player") && readyToRespawn)
         {
             worldSpaceKey.SetActive(false);
+            playerIn = false;
         }
     }
 }

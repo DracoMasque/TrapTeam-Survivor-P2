@@ -116,11 +116,12 @@ public class EnemyPrefab : MonoBehaviour
             }
             else
             {
-                Boss closestBoss = GetClosestBoss();
+                GameObject closestBoss = GetClosestBoss();
                 if (Vector2.Distance(transform.position, closestBoss.transform.position) < 
                     Vector2.Distance(transform.position, player.transform.position))
                 {
-                    closestBoss.TakeDamage((attack * (1 + (damage / 100))), elements.elements);
+                    
+                    closestBoss.GetComponent<Boss>().TakeDamage((attack * (1 + (damage / 100))), elements.elements);
                 }
                 else
                 {
@@ -172,9 +173,9 @@ public class EnemyPrefab : MonoBehaviour
         return result;
     }
     
-    protected Boss GetClosestBoss()
+    protected GameObject GetClosestBoss()
     {
-        Boss closest = null;
+        GameObject closest = null;
         if (detectBoss.bosses.Count > 0)
         {
             closest = detectBoss.bosses[0];

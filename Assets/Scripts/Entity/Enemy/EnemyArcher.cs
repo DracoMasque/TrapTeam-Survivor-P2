@@ -18,11 +18,11 @@ public class EnemyArcher : EnemyPrefab
                }
                else
                {
-                    Boss closestBoss = GetClosestBoss();
+                    GameObject closestBoss = GetClosestBoss();
                     if (closestBoss != null && Vector2.Distance(transform.position, closestBoss.transform.position) < 
                         Vector2.Distance(transform.position, player.transform.position))
                     {
-                         ThrowArrow(closestBoss.gameObject);
+                         ThrowArrow(closestBoss);
                     }
                     else
                     {
