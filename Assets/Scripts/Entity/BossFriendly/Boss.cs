@@ -43,6 +43,10 @@ public abstract class Boss : MonoBehaviour
         }
         
         Walk(player.transform.position);
+        if (!isAlive)
+        {
+            BossDie();
+        }
     }
     
     private void Walk(Vector2 player_pos)

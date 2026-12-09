@@ -5,13 +5,14 @@ using UnityEngine;
 public class HydreLaser : MonoBehaviour
 {
     private Cooldown damageInterval;
-    private List<EnemyPrefab> enemies;
+    private List<EnemyPrefab> enemies = new List<EnemyPrefab>();
     
     Hydre _hydre;
     float _damage;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        damageInterval = GetComponent<Cooldown>();
         damageInterval.OnTimeout = DoDamage;
     }
 

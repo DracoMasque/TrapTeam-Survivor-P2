@@ -117,7 +117,7 @@ public class EnemyPrefab : MonoBehaviour
             else
             {
                 GameObject closestBoss = GetClosestBoss();
-                if (Vector2.Distance(transform.position, closestBoss.transform.position) < 
+                if (closestBoss != null && Vector2.Distance(transform.position, closestBoss.transform.position) < 
                     Vector2.Distance(transform.position, player.transform.position))
                 {
                     

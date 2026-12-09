@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 7715238679647698110}
   - component: {fileID: 8215841197139427689}
   - component: {fileID: 7901781715637248349}
+  - component: {fileID: 4534999723061805550}
   m_Layer: 0
   m_Name: Laser
   m_TagString: Untagged
@@ -152,6 +153,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c38864c1f65092e4592418310e6969cc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HydreLaser
+--- !u!114 &4534999723061805550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 809207389856698567}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 388ca2f40e912864d97aa8678f5e36ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Cooldown
+  autoStart: 1
+  _canStart: 0
+  loop: 1
+  maxCooldownTime: 0.5
+  finished: 0
+  currentTime: 0
 --- !u!1 &1783569611730108509
 GameObject:
   m_ObjectHideFlags: 0

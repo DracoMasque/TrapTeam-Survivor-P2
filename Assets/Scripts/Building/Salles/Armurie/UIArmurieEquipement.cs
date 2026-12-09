@@ -13,7 +13,6 @@ public class UIArmurieEquipement : MonoBehaviour
     public GameObject UIChoiceEquipement;
     public LevelUPPanel UINewGear;
     
-    public GameObject activateButton;
     public GameObject cancelButton;
     private Armurie armurie;
     

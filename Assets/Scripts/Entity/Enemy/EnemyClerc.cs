@@ -17,25 +17,28 @@ public class EnemyClerc : EnemyPrefab
                animator.SetBool("Attacking", true);
                if (etat != null && etat.GetComponent<Confusion>())
                {
-                    //ThrowArrow(closestEnemy);
+                    Heal(player);
                }
                else
                {
-                    Heal(player);
-                   
+                   Heal();
                }
             
                timer.Play();
           }
      }
 
-     private void Heal(GameObject target)
+     private void Heal(GameObject target = null)
      {
           if (healDetection.enemies.Count <= 0) return;
+          if (target)
+          {
+               target.GetComponent<Controlleur>().Heal(attack);
+          }
 
           foreach (var ht in healDetection.enemies)
           {
-               ht.GetComponent<EnemyPrefab>().Heal(1);
+               ht.GetComponent<EnemyPrefab>().Heal(attack);
           }
      }
      

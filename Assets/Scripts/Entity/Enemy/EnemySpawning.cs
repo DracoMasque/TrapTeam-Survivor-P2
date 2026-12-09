@@ -66,19 +66,19 @@ public class EnemySpawning : MonoBehaviour
             return null;
         }
 
-        if (elementIndex > 0 && elementIndex < ElementManager.instance.spawnRatio[Elements.Feu])
+        if (elementIndex > 0 && elementIndex <= ElementManager.instance.spawnRatio[Elements.Feu])
         {
             element = Elements.Feu;
         }
-        else if (elementIndex > ElementManager.instance.spawnRatio[Elements.Feu] && elementIndex < ElementManager.instance.spawnRatio[Elements.Nature])
+        else if (elementIndex > ElementManager.instance.spawnRatio[Elements.Feu] && elementIndex <= ElementManager.instance.spawnRatio[Elements.Nature])
         {
             element = Elements.Nature;
         }
-        else if (elementIndex > ElementManager.instance.spawnRatio[Elements.Nature] && elementIndex < ElementManager.instance.spawnRatio[Elements.Maudit])
+        else if (elementIndex > ElementManager.instance.spawnRatio[Elements.Nature] && elementIndex <= ElementManager.instance.spawnRatio[Elements.Maudit])
         {
             element = Elements.Maudit;
         }
-        else if (elementIndex > ElementManager.instance.spawnRatio[Elements.Maudit] && elementIndex < ElementManager.instance.spawnRatio[Elements.Glace])
+        else if (elementIndex > ElementManager.instance.spawnRatio[Elements.Maudit] && elementIndex <= ElementManager.instance.spawnRatio[Elements.Glace])
         {
             element = Elements.Glace;
         }

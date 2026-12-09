@@ -50,6 +50,10 @@ public class Arrow : BasicBullet
             {
                 collision.gameObject.GetComponent<EnemyPrefab>().TakeDamage(damage);
             }
+            else if (collision.gameObject.CompareTag("Boss"))
+            {
+                collision.gameObject.GetComponent<Boss>().TakeDamage(damage, Elements.Nature);
+            }
             
             Destroy(gameObject);
         }

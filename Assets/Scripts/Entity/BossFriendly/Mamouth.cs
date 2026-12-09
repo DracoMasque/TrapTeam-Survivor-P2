@@ -40,7 +40,7 @@ public class Mamouth : Boss
     {
         if (isAlive && !GameManager.instance.paused)
         {
-            animator.SetBool("Attacking", true);
+            animator.SetBool("Attaking", true);
             particles.Play();
             if (enemies.Count > 0)
             {
@@ -56,7 +56,7 @@ public class Mamouth : Boss
 
     private void MamouthAttackFinished()
     {
-        animator.SetBool("Attacking", false);
+        animator.SetBool("Attaking", false);
     }
     
 }

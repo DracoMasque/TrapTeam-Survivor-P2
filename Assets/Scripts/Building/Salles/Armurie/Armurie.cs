@@ -7,13 +7,13 @@ public class Armurie : MonoBehaviour
     public Cooldown cooldown;
     private Collider2D _collider2D;
     private InputAction openArmurie;
+    [SerializeField] private GameObject worldSpaceKey;
 
     void Start()
     {
         cooldown = GetComponent<Cooldown>();
         cooldown.OnTimeout = ActiveArmurie;
         openArmurie = InputSystem.actions["Construction"];
-        
         _collider2D = GetComponent<Collider2D>();
     }
 
@@ -30,7 +30,7 @@ public class Armurie : MonoBehaviour
     {
         if (other.tag == "Player")
         {
-            UIArmurieEquipement.instance.activateButton.SetActive(true);
+            worldSpaceKey.SetActive(true);
             playerIn = true;
         }
     }
@@ -39,7 +39,7 @@ public class Armurie : MonoBehaviour
     {
         if (other.tag == "Player")
         {
-            UIArmurieEquipement.instance.activateButton.SetActive(false);
+            worldSpaceKey.SetActive(false);
             playerIn = false;
         }
     }
@@ -58,7 +58,7 @@ public class Armurie : MonoBehaviour
     {
         GameManager.instance.paused = true;
         UIArmurieEquipement.instance.cancelButton.SetActive(true);
-        UIArmurieEquipement.instance.activateButton.SetActive(false);
+        worldSpaceKey.SetActive(false);
         UIArmurieEquipement.instance.StartArmurie(this);
     }
 }

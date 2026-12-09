@@ -71,6 +71,10 @@ public class Magic : MonoBehaviour
                 t.GetComponent<EnemyPrefab>().TakeDamage(damage);
             }
         }
+        else if (target.CompareTag("Boss"))
+        {
+            target.GetComponent<Boss>().TakeDamage(damage, Elements.Maudit);
+        }
         Destroy(gameObject);
     }
 

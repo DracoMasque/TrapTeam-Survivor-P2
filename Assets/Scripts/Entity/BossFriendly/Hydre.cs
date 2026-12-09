@@ -5,7 +5,9 @@ public class Hydre : Boss
 {
     private DetectEnemy _enemy;
     [SerializeField] private GameObject[] lasers;
-    private List<GameObject> laserTarget = new List<GameObject>();
+    [SerializeField] private List<GameObject> laserTarget = new List<GameObject>();
+    
+    [HideInInspector] public List<GameObject> laserObject = new List<GameObject>();
     
     [SerializeField] GameObject laserPrefab;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -13,21 +15,31 @@ public class Hydre : Boss
     {
         base.Start();
         _enemy = GetComponent<DetectEnemy>();
+        timer.OnTimeout = HydreAttack;
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (GameManager.instance.paused)
+        {
+            return;
+        }
         base.Update();
-        
-        if (laserTarget.Count <= 0)
+        laserTarget.RemoveAll(l => !l);
+        if (laserTarget.Count < 3)
         {
             GetTarget();
         }
 
-        for (int i = 0; i < laserTarget.Count; i++)
+        if (laserTarget.Count > 0)
         {
-            lasers[i].transform.LookAt(laserTarget[i].transform.position);
+            for (int i = 0; i < laserTarget.Count; i++)
+            {
+                Vector3 targetDir = lasers[i].transform.position - laserTarget[i].transform.position;
+                float angle = Mathf.Atan2(targetDir.y, targetDir.x) * Mathf.Rad2Deg /*-180*/;
+                lasers[i].transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);
+            }
         }
     }
 
@@ -35,28 +47,44 @@ public class Hydre : Boss
     {
         if (_enemy.enemies.Count > 0)
         {
-            for (int i = 0; i < lasers.Length; i++)
+            int indexLaser = 0;
+            if (laserTarget.Count - 1 > 0)
             {
-                laserTarget.Add(_enemy.enemies[Random.Range(0, _enemy.enemies.Count + 1)]);
+                indexLaser = laserTarget.Count - 1;
+            }
+            
+            
+            for (int i = indexLaser; i < lasers.Length; i++)
+            {
+                int index = Random.Range(0, _enemy.enemies.Count);
+                laserTarget.Add(_enemy.enemies[index]);
             }
         }
     }
 
     void HydreAttack()
     {
-        foreach (GameObject l in lasers)
+        if (laserTarget.Count > 0)
         {
-            GameObject g = Instantiate(laserPrefab, l.transform.position, l.transform.rotation, l.transform);
-            g.GetComponent<HydreLaser>().Init(gameObject, attack);
+            animator.SetBool("Attack", true);
+            foreach (GameObject l in lasers)
+            {
+                GameObject g = Instantiate(laserPrefab, l.transform.position, l.transform.rotation, l.transform);
+                g.GetComponentInChildren<HydreLaser>().Init(gameObject, attack);
+                laserObject.Add(g);
+            }
         }
     }
 
     void HydreAttackFinished()
     {
-        foreach (GameObject l in lasers)
+        for (int i =0; i < laserObject.Count; i++)
         {
-            Destroy(l.transform.GetChild(1));
+            print(i);
+            Destroy(laserObject[i]);
         }
         laserTarget.Clear();
+        laserObject.Clear();
+        animator.SetBool("Attack", false);
     }
 }

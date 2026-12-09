@@ -18,7 +18,7 @@ public class EnemyMage : EnemyPrefab
             else
             {
                 GameObject closestBoss = GetClosestBoss();
-                if (closestBoss != null && Vector2.Distance(transform.position, closestBoss.transform.position) < 
+                if (closestBoss && Vector2.Distance(transform.position, closestBoss.transform.position) < 
                     Vector2.Distance(transform.position, player.transform.position))
                 {
                     ThrowMagic(closestBoss);
