@@ -12,8 +12,6 @@ using UnityEngine.UI;
 public class Controlleur : MonoBehaviour
 {
     public static Controlleur instance;
-
-    public GameObject endGameScreen;
     
     private GameManager gameManager;
     private Rigidbody2D rb;
@@ -121,7 +119,7 @@ public class Controlleur : MonoBehaviour
         if (currentHealth <= 0)
         {
             playerAnimator.SetBool("Walking", false);
-            endGameScreen.SetActive(true);
+            GameManager.instance.endGameScreen.SetActive(true);
             gameManager.paused = true;
         }
     }
@@ -131,7 +129,6 @@ public class Controlleur : MonoBehaviour
     {
         moveInput = cxt.ReadValue<Vector2>();
         if (moveInput != Vector2.zero) oldMoveInput = moveInput;
-        //print(moveInput.x);
         playerSprite.flipX = moveInput.x >= 0;
     }
 

@@ -13,9 +13,10 @@ public class GameManager : MonoBehaviour
     private WaveScriptable nextWave;
     private Cooldown timer;
     public bool paused = false;
-    
+    public GameObject endGameScreen;
+        
     [Range(1f, 100f)] public float etatsChance;
-    [SerializeField] private Dictionary<Elements, GameObject> etats = new Dictionary<Elements, GameObject>()
+    private Dictionary<Elements, GameObject> etats = new Dictionary<Elements, GameObject>()
     {
         { Elements.Feu, null },
         { Elements.Glace, null },
@@ -26,7 +27,7 @@ public class GameManager : MonoBehaviour
     private void Start()
     {
         timer = GetComponent<Cooldown>();
-        timer.OnTimeout = UpdateWave;
+        timer.OnTimeout = EndGame;
         currentWave = waves[0];
         nextWave = waves[0];
         BroadcastMessage("ChangeEnemy", currentWave.enemies);
@@ -35,21 +36,29 @@ public class GameManager : MonoBehaviour
         
     }
     
-    void UpdateWave()
+    void Update()
     {
         if (paused) return;
-
-        if (timer.currentTime >= nextWave.time)
+        
+        if (timer.currentTime <= nextWave.time)
         {
             currentWave = nextWave;
             NextWave();
             if (currentWave.enemies.Count > 0)
             {
                 // ReSharper disable once Unity.PerformanceCriticalCodeInvocation
-                BroadcastMessage("ChangeEnemy", currentWave.enemies);
+                print("Broadcast");
+                BroadcastMessage("ChangeEnemy", nextWave.enemies);
             }
         }
     }
+
+    void EndGame()
+    {
+        endGameScreen.SetActive(true);
+        paused = true;
+    }
+    
     private void NextWave()
     {
         WaveScriptable newWave = currentWave;
@@ -57,14 +66,16 @@ public class GameManager : MonoBehaviour
         
         foreach (WaveScriptable wave in waves)
         {
-            float previousWave = wave.time;
-            if (wave.time > nextWave.time && wave.time < previousWave)
+            
+            if (wave.time < nextWave.time)
             {
-                newWave = wave;
+                nextWave = wave;
+                print(wave.time + " >= " + nextWave.time);
+                print("change to wave " + wave);
+                return;
             }
         }
         
-        nextWave = newWave;
     }
     
     public void GetEtats(EnemyPrefab enemy, Elements element)
