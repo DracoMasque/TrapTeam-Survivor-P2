@@ -9,16 +9,18 @@ public class Epee : Arme
     private Cooldown timer;
     public int pourcentageDamage = 10;
     public int pourcentageScaleB = 10;
+    public float speed = 2;
     private Vector2 scale;
 
+    [SerializeField] private Transform sword;
 
-    private Quaternion rotation;
-    
     void Start()
     {
         timer = GetComponent<Cooldown>();
-        timer.OnTimeout = ArmeAuraAttack;
+        timer.OnTimeout = ArmeEpeeAttack;
         scale = transform.localScale;
+        sword.GetComponent<EpeeDamage>().Init(damage);
+        sword.gameObject.SetActive(false);
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -28,7 +30,6 @@ public class Epee : Arme
             enemies.Add(other.gameObject.GetComponent<EnemyPrefab>());
         }
     }
-
     private void OnTriggerExit2D(Collider2D other)
     {
         if (other.CompareTag("Enemy"))
@@ -36,27 +37,44 @@ public class Epee : Arme
             enemies.Remove(other.gameObject.GetComponent<EnemyPrefab>());
         }
     }
-    void ArmeAuraAttack()
+    
+    void ArmeEpeeAttack()
     {
         if (enemies.Count == 0) return;
-        //Get closest enemy and their angle to the player
+        //Get closest enemy change sword angle accordingly
+        GameObject closestEnemy = enemies[0].gameObject;
         foreach (EnemyPrefab enemy in enemies)
         {
-            var angle = Vector3.Angle(transform.position, enemy.transform.position); 
-            // get a max
-            print("angle : " + angle + " rotation : " + rotation + " current rotation : " + transform.rotation.eulerAngles);
-            
-            transform.rotation *= rotation;
-            
-            enemy.TakeDamage(damage);
+            var curEnemyDist = closestEnemy.transform.position - transform.position;
+            var newEnemyDist = enemy.transform.position - transform.position;
+            if (curEnemyDist.magnitude > newEnemyDist.magnitude)
+            {
+                closestEnemy = enemy.gameObject;
+            }
         }
+        UpdateRotation(closestEnemy.transform.position);
     }
-    private Tween fadeTweenFire;
-
-    private void UpdateRotation()
+    
+    private Tween rotationTween;
+    private void UpdateRotation(Vector3 point1)
     {
-
+        sword.gameObject.SetActive(true);
+        var angleZ =  Math.Atan2(sword.position.y - point1.y, sword.position.x - point1.x);
+        var angle = new Vector3(0, 0, Mathf.Rad2Deg *(float)angleZ + 180f + 45f);
+        
+        if (rotationTween != null)
+        {
+            rotationTween.Kill();
+        }
+        sword.eulerAngles = new Vector3(0, 0, angle.z - 90f);
+        rotationTween = sword.DORotate(angle, 1f/speed);
+        rotationTween.onComplete += () =>
+        {
+            rotationTween.Kill();
+            sword.gameObject.SetActive(false);
+        };
     }
+    
     public override void Amelioration()
     {
         Debug.Log("ArmeAura");
