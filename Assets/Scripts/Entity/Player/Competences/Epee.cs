@@ -24,6 +24,9 @@ public class Epee : Arme
         scale = transform.localScale;
         swordRotationAnchor.GetComponentInChildren<EpeeDamage>().Init(damage);
         swordRotationAnchor.gameObject.SetActive(false);
+
+        col = swordRotationAnchor.GetComponentInChildren<BoxCollider2D>();
+        sr =  swordRotationAnchor.GetComponentInChildren<SpriteRenderer>();
     }
 
     private void OnTriggerEnter2D(Collider2D other)

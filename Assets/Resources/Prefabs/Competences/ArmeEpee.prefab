@@ -266,7 +266,7 @@ MonoBehaviour:
   damage: 10
   rarity: 0
   type: 0
-  armeID: 0
+  armeID: 2
   pourcentageDamage: 10
   pourcentageScaleB: 10
   speed: 2
