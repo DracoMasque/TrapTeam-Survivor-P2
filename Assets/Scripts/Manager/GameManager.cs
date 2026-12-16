@@ -47,7 +47,6 @@ public class GameManager : MonoBehaviour
             if (currentWave.enemies.Count > 0)
             {
                 // ReSharper disable once Unity.PerformanceCriticalCodeInvocation
-                print("Broadcast");
                 BroadcastMessage("ChangeEnemy", nextWave.enemies);
             }
         }

@@ -61,7 +61,7 @@ public class LevelUPManager : MonoBehaviour
             xpSlider.value = 0;
             maxXp = Mathf.Ceil( maxXp * 1.50f);
             UILevelUpOpen();
-            levelTextTemp.text = "level :  " + level;
+            levelTextTemp.text = level.ToString();
         }
     }
 
@@ -135,12 +135,17 @@ public class LevelUPManager : MonoBehaviour
         else if (armesPossible.Contains(possiblilities[number].GetComponent<Arme>()))
         {
             bool alreadyHave = false;
-            for (int i = 0; i < armesPossible.Length; i++)
+            if (AmeliorationArme.instance.armeList.Count > 0)
             {
-                if (AmeliorationArme.instance.armeList.Count > 0 && AmeliorationArme.instance.armeList[i].armeID == possiblilities[number].GetComponent<Arme>().armeID)
-                {
-                    alreadyHave = true;
-                    break;
+                for (int i = 0; i < AmeliorationArme.instance.armeList.Count; i++) {
+                //A changer car je suis pas sûr que je comprends. mais, les armes possibles sont a 2 et c'est possible que amrlist soit a 1 ou 2, donc armList[i] fait tt casser
+                
+                    if (AmeliorationArme.instance.armeList[i].armeID == possiblilities[number].GetComponent<Arme>().armeID)
+                    {
+                        alreadyHave = true;
+                        break;
+                    }
+                    
                 }
             }
             if (alreadyHave)

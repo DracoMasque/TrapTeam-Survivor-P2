@@ -18,7 +18,7 @@ public class BossRoom : MonoBehaviour
 
     void Update()
     {
-        if (playerIn && PlayerBuilding.instance.numberMaterial != PlayerBuilding.instance.requarieredMaterial &&
+        if (playerIn && PlayerBuilding.instance.numberMaterial != PlayerBuilding.instance.requiredMaterial &&
             spawnInput.triggered)
         {
             RespawnBoss();

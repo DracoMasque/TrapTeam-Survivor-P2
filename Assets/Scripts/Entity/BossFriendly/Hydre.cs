@@ -36,6 +36,7 @@ public class Hydre : Boss
         {
             for (int i = 0; i < laserTarget.Count; i++)
             {
+                print("HYDRE: lasers.Count : " + lasers.Length + " lasersTarget.Count : " + laserTarget.Count + " i : " + i);
                 Vector3 targetDir = lasers[i].transform.position - laserTarget[i].transform.position;
                 float angle = Mathf.Atan2(targetDir.y, targetDir.x) * Mathf.Rad2Deg /*-180*/;
                 lasers[i].transform.rotation = Quaternion.AngleAxis(angle, Vector3.forward);

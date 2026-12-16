@@ -11,7 +11,7 @@ public class PlayerBuilding : MonoBehaviour
     public static PlayerBuilding instance;
     
     public int numberMaterial;
-    public int requarieredMaterial;
+    public int requiredMaterial;
     [SerializeField] private GameObject buildingSystem;
     [SerializeField] private GameObject UIBuildingChoice;
     private GameObject uiPLayer;
@@ -20,7 +20,8 @@ public class PlayerBuilding : MonoBehaviour
     [SerializeField] private CinemachineCamera camera;
     public BuildingSystem building;
     
-    public TextMeshProUGUI keyToPress;
+    public Image keyToPress;
+    public Image numberMaterialImage;
     public TextMeshProUGUI numberMaterialText;
     
     public GameObject cancelButton;
@@ -42,27 +43,34 @@ public class PlayerBuilding : MonoBehaviour
 
     void Update()
     {
-        if (numberMaterial == requarieredMaterial)
+        if (numberMaterial == requiredMaterial)
         {
             keyToPress.gameObject.SetActive(true);
+            numberMaterialImage.gameObject.SetActive(false);
+        } else if (!numberMaterialImage.IsActive() && numberMaterial != requiredMaterial)
+        {
+            keyToPress.gameObject.SetActive(false);
+            numberMaterialImage.gameObject.SetActive(true);
         }
         
-        numberMaterialText.text = "MATERIAL : " + numberMaterial.ToString() +  "/" + requarieredMaterial.ToString();
+        numberMaterialText.text = numberMaterial +  "/" + requiredMaterial;
+        
     }
 
     public void StartBuilding(InputAction.CallbackContext cxt)
     {
         if (cxt.performed)
         {
-            if (numberMaterial == requarieredMaterial)
+            if (numberMaterial == requiredMaterial)
             {
                 uiWorldSpace.GetComponent<Canvas>().enabled = true; 
                 buildingSystem.SetActive(true);
                 building.buildable = true;
                 camera.gameObject.SetActive(false);
                 gameManager.paused = true;
-                requarieredMaterial *= 2;
+                requiredMaterial *= 2;
                 numberMaterial = 0;
+                print("reset number Material");
                 UIBuildingChoice.gameObject.SetActive(true);
                 buildingChoice.BuildingChoices();
                 keyToPress.gameObject.SetActive(false);
