@@ -186,7 +186,7 @@ MonoBehaviour:
   attack: 0
   elementBoss: {fileID: 0}
   speed: 5
-  distanceToPlayer: 0
+  distanceToPlayer: 5
   bonusElement: 0
   maxSkeletons: 3
   skeletons: []
