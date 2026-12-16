@@ -18,6 +18,7 @@ public class Controlleur : MonoBehaviour
     private GameManager gameManager;
     private Rigidbody2D rb;
     private Vector2 moveInput;
+    public Vector2 oldMoveInput = Vector2.zero;
     
     //modificateurs sont des multiplications donc sont de base a 1, contrairement aux Upgrades qui sont +
     [Header("Stats")]
@@ -33,8 +34,8 @@ public class Controlleur : MonoBehaviour
     public float health;
     [HideInInspector] public float currentHealth;
     [HideInInspector] public float healthUpgrade;
-     public float modHealth = 0;
-     public float oldModHealth = 0; 
+    public float modHealth = 0;
+    public float oldModHealth = 0; 
     
     [HideInInspector] public float healthRegen = 0;
     [HideInInspector] public float healthRegenFreq = 0;
@@ -47,8 +48,8 @@ public class Controlleur : MonoBehaviour
     
     [Tooltip("in %")] public float critChance;
     [HideInInspector] public float critChanceUpgrade = 0;
-     public float modCritChance = 0;
-     [HideInInspector] public float oldModCritChance = 0;
+    public float modCritChance = 0;
+    [HideInInspector] public float oldModCritChance = 0;
 
     //Chaque armes prennent comme base un certains pourcentage des degats du joueur : Fortes -> 100%, Faibles -> 40%
     public float damage;
@@ -129,10 +130,9 @@ public class Controlleur : MonoBehaviour
     public void Move(InputAction.CallbackContext cxt)
     {
         moveInput = cxt.ReadValue<Vector2>();
-        if (moveInput != Vector2.zero)
-        {
-            playerSprite.flipX = moveInput.x > 0;
-        }
+        if (moveInput != Vector2.zero) oldMoveInput = moveInput;
+        //print(moveInput.x);
+        playerSprite.flipX = moveInput.x >= 0;
     }
 
     public void Heal(float healAmount)
