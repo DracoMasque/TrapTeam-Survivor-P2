@@ -149,7 +149,7 @@ MonoBehaviour:
   currentHealth: 0
   attack: 10
   elementBoss: {fileID: 0}
-  speed: 5
+  speed: 3
   distanceToPlayer: 10
   bonusElement: 0
   knockbackValue: 30
