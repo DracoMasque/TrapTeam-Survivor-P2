@@ -7,6 +7,7 @@ public class PickupRecup : MonoBehaviour
     
     [SerializeField] private float speedXp = 10f;
     private List<GameObject> _pickups = new List<GameObject>();
+  
 
     
     private void OnTriggerEnter2D(Collider2D other)
@@ -14,6 +15,7 @@ public class PickupRecup : MonoBehaviour
         if (other.CompareTag("Pickup"))
         {
             _pickups.Add(other.gameObject);
+            
         }
     }
 
@@ -22,6 +24,7 @@ public class PickupRecup : MonoBehaviour
         if (other.CompareTag("Pickup"))
         {
             _pickups.Remove(other.gameObject);
+            
         }
     }
     void Update()

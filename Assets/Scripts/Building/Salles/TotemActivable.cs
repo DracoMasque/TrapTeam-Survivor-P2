@@ -12,6 +12,7 @@ public class TotemActivable : MonoBehaviour
     [SerializeField] private GameObject dottedCircle;
     [SerializeField] private Animation totem;
     private Totem totemScript;
+    public AudioSource totemSound;
     
     private Tween cooldownUITween;
     private bool isPlaying;
@@ -21,6 +22,7 @@ public class TotemActivable : MonoBehaviour
         cooldown = GetComponent<Cooldown>();
         cooldown.OnTimeout += AnimateTotem;
         totemScript = totem.gameObject.GetComponent<Totem>();
+        totemSound = GetComponent<AudioSource>();
         
         totemScript.OnAnimationEvent += DegatTotem;
         totemScript.OnAnimationEnded += EndAnimationTotem;
@@ -58,6 +60,7 @@ public class TotemActivable : MonoBehaviour
     void AnimateTotem()
     {
         totem.Play();
+        totemSound.Play();
         ResetCooldownUITween();
     }
     void EndAnimationTotem()

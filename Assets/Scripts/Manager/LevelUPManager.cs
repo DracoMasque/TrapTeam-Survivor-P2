@@ -20,6 +20,7 @@ public class LevelUPManager : MonoBehaviour
     [Header("Level Up UI")]
     public GameObject levelUpMenu;
     public TextMeshProUGUI levelTextTemp;
+    public AudioSource xpSound;
     
     private Slider xpSlider;
     private Equipement[] equipementsPossible;
@@ -47,6 +48,7 @@ public class LevelUPManager : MonoBehaviour
     {
         currentXp += xp;
         xpSlider.value = currentXp/maxXp;
+        xpSound.PlayOneShot(xpSound.clip);
         CheckLevelUp();
     }
 
