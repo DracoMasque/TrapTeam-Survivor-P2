@@ -94,7 +94,7 @@ MonoBehaviour:
   currentHealth: 0
   attack: 5
   elementBoss: {fileID: 0}
-  speed: 0
+  speed: 5
   distanceToPlayer: 10
   bonusElement: 0
   lasers:

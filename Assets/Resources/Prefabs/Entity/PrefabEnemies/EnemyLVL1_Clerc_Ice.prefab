@@ -21,7 +21,7 @@ GameObject:
   - component: {fileID: 3062345154623349187}
   - component: {fileID: -329575560576523160}
   m_Layer: 10
-  m_Name: Enemy_Clerc_Ice
+  m_Name: EnemyLVL1_Clerc_Ice
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

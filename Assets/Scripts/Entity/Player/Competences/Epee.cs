@@ -10,7 +10,10 @@ public class Epee : Arme
     public int pourcentageScaleB = 10;
     private Vector2 scale;
 
-    [SerializeField] private Transform sword;
+    private BoxCollider2D col;
+    private SpriteRenderer sr;
+    
+    [SerializeField] private Transform swordRotationAnchor;
 
     void Start()
     {
@@ -18,8 +21,11 @@ public class Epee : Arme
         timer.OnTimeout = ArmeEpeeAttack;
         timer.maxCooldownTime = baseSpeed;
         scale = transform.localScale;
-        sword.GetComponent<EpeeDamage>().Init(damage);
-        sword.gameObject.SetActive(false);
+        swordRotationAnchor.GetComponentInChildren<EpeeDamage>().Init(damage);
+        swordRotationAnchor.gameObject.SetActive(false);
+
+        col = swordRotationAnchor.GetComponentInChildren<BoxCollider2D>();
+        sr =  swordRotationAnchor.GetComponentInChildren<SpriteRenderer>();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -57,30 +63,55 @@ public class Epee : Arme
     private Tween rotationTween;
     private void UpdateRotation(Vector3 point1)
     {
-        sword.gameObject.SetActive(true);
-        var angleZ =  Math.Atan2(sword.position.y - point1.y, sword.position.x - point1.x);
+        swordRotationAnchor.gameObject.SetActive(true);
+        var angleZ =  Math.Atan2(swordRotationAnchor.position.y - point1.y, swordRotationAnchor.position.x - point1.x);
         var angle = new Vector3(0, 0, Mathf.Rad2Deg *(float)angleZ + 180f + 45f);
         
         if (rotationTween != null)
         {
             rotationTween.Kill();
         }
-        sword.eulerAngles = new Vector3(0, 0, angle.z - 90f);
-        rotationTween = sword.DORotate(angle, 1f/baseSpeed);
+        swordRotationAnchor.eulerAngles = new Vector3(0, 0, angle.z - 90f);
+        rotationTween = swordRotationAnchor.DORotate(angle, 1f/speed);
         rotationTween.onComplete += () =>
         {
             rotationTween.Kill();
-            sword.gameObject.SetActive(false);
+            swordRotationAnchor.gameObject.SetActive(false);
         };
     }
     
     public override void Amelioration()
     {
-        Debug.Log("ArmeAura");
         damage += damage * pourcentageDamage / 100 ;
         float pourcentageScale = 1f + (pourcentageScaleB / 100f);
-        Vector2 newScale = transform.localScale * pourcentageScale;
-        transform.localScale = newScale;
+
+        float newSpriteSizeX = sr.size.x * pourcentageScale;
+        float newColSizeX = col.size.x* pourcentageScale;
+        float newColOffsetX = 1.76f + (1.76f - newColSizeX)/2f;
+        
+        var incr = sr.size*pourcentageScale - sr.size ;
+        sr.size = new Vector2(newSpriteSizeX, 2.8f);
+        col.size = new Vector2(newColSizeX, 0.67f);
+        col.offset = new Vector2(newColOffsetX, 0);
+
+        GetComponent<SpriteRenderer>().size += incr * 2;
+        GetComponent<CircleCollider2D>().radius += incr.x;
+        
+        //Vector2 newScale = transform.localScale * pourcentageScale;
+        //transform.localScale = newScale;
     }
+    
+    //Pour augmenter l'image
+    //minimum size.x = 2.8
+    //maximum size = 
+    //size.x = new_size
+    
+    //Pour augmenter le collider
+    
+    //minimum size.x = 1.76
+    //maximum size.x = 17.6
+    //size.x -> new_size
+    //offset.x -> 1.76 + (1.76 - size.x)/2
+    
     
 }

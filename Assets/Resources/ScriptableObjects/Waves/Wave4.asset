@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ada5355079a18b44b3674bdfdb50efc, type: 3}
+  m_Name: Wave4
+  m_EditorClassIdentifier: Assembly-CSharp::WaveScriptable
+  enemies:
+  - key: 1
+    value:
+    - {fileID: 4113786732323820682, guid: 042cc67534e222c4c9f7454b6e5ee412, type: 3}
+  - key: 2
+    value:
+    - {fileID: 4113786732323820682, guid: f56c96032bb0b774a90376134ec35e30, type: 3}
+  - key: 3
+    value:
+    - {fileID: 4113786732323820682, guid: 77069fafd86e4c249aad44bda8906e3f, type: 3}
+  - key: 4
+    value:
+    - {fileID: 4113786732323820682, guid: 93950fd567797524e8ec8a0ce5d736f2, type: 3}
+  time: 225
+  spawnRate: 2

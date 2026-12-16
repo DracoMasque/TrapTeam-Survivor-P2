@@ -5,11 +5,14 @@ using UnityEngine.Serialization;
 public class XP : MonoBehaviour
 {
     public int valueXp = 1;
+ 
+
     
     void OnTriggerEnter2D(Collider2D player)
     {
         if (player.CompareTag("Player"))
         {
+          
             LevelUPManager.instance.AddXp(valueXp);
             Destroy(gameObject);
         }

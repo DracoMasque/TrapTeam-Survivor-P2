@@ -379,6 +379,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cooldown
   autoStart: 1
+  _canStart: 0
   loop: 1
   maxCooldownTime: 1
   finished: 0
@@ -816,6 +817,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7455997720003900822, guid: 30e3633865b7f624a9a571691df0ec41, type: 3}
+      propertyPath: parentRoom
+      value: 
+      objectReference: {fileID: 2592008412331837621}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1212,6 +1217,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7455997720003900822, guid: 30e3633865b7f624a9a571691df0ec41, type: 3}
+      propertyPath: parentRoom
+      value: 
+      objectReference: {fileID: 2592008412331837621}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1608,6 +1617,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7455997720003900822, guid: 30e3633865b7f624a9a571691df0ec41, type: 3}
+      propertyPath: parentRoom
+      value: 
+      objectReference: {fileID: 2592008412331837621}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

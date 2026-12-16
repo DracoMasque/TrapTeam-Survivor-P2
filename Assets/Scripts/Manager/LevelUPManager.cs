@@ -20,6 +20,7 @@ public class LevelUPManager : MonoBehaviour
     [Header("Level Up UI")]
     public GameObject levelUpMenu;
     public TextMeshProUGUI levelTextTemp;
+    public AudioSource xpSound;
     
     private Slider xpSlider;
     private Equipement[] equipementsPossible;
@@ -47,6 +48,7 @@ public class LevelUPManager : MonoBehaviour
     {
         currentXp += xp;
         xpSlider.value = currentXp/maxXp;
+        xpSound.PlayOneShot(xpSound.clip);
         CheckLevelUp();
     }
 
@@ -135,7 +137,7 @@ public class LevelUPManager : MonoBehaviour
             bool alreadyHave = false;
             for (int i = 0; i < armesPossible.Length; i++)
             {
-                if (AmeliorationArme.instance.armeList.Count > 1 && AmeliorationArme.instance.armeList[i].armeID == possiblilities[number].GetComponent<Arme>().armeID)
+                if (AmeliorationArme.instance.armeList.Count > 0 && AmeliorationArme.instance.armeList[i].armeID == possiblilities[number].GetComponent<Arme>().armeID)
                 {
                     alreadyHave = true;
                     break;
