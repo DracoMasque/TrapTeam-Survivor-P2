@@ -52,6 +52,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4840531788089630726, guid: 53c5b0ca9eca51e419c83b158d8d7e8d, type: 3}
+      propertyPath: m_Color.b
+      value: 0.64705884
+      objectReference: {fileID: 0}
+    - target: {fileID: 4840531788089630726, guid: 53c5b0ca9eca51e419c83b158d8d7e8d, type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4840531788089630726, guid: 53c5b0ca9eca51e419c83b158d8d7e8d, type: 3}
+      propertyPath: m_Color.r
+      value: 0.88235295
+      objectReference: {fileID: 0}
     - target: {fileID: 5746471214419090299, guid: 53c5b0ca9eca51e419c83b158d8d7e8d, type: 3}
       propertyPath: m_Name
       value: SpikesActivableRoomNature

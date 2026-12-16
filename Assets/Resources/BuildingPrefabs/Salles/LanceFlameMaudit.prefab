@@ -12,6 +12,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: LanceFlameMaudit
       objectReference: {fileID: 0}
+    - target: {fileID: 3180188466137227636, guid: fc43346bb26fcbd4785017208d42746d, type: 3}
+      propertyPath: m_Color.b
+      value: 0.9529412
+      objectReference: {fileID: 0}
+    - target: {fileID: 3180188466137227636, guid: fc43346bb26fcbd4785017208d42746d, type: 3}
+      propertyPath: m_Color.g
+      value: 0.44705883
+      objectReference: {fileID: 0}
+    - target: {fileID: 3180188466137227636, guid: fc43346bb26fcbd4785017208d42746d, type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3390899567349038514, guid: fc43346bb26fcbd4785017208d42746d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -6.615801

@@ -31,6 +31,14 @@ public class ElementManager : MonoBehaviour
         {Elements.Maudit, 0f}
     };
     
+    Dictionary<Elements, float> previousElementRatios = new Dictionary<Elements, float>
+    {
+        {Elements.Feu, 0f},
+        {Elements.Glace, 0f},
+        {Elements.Nature, 0f},
+        {Elements.Maudit, 0f}
+    };
+    
     [SerializeField] public Dictionary<Elements, float> elementNumberRooms = new Dictionary<Elements, float>
     {
         {Elements.Feu, 0},
@@ -47,6 +55,31 @@ public class ElementManager : MonoBehaviour
         {Elements.Maudit, 0},
         { Elements.None, 0}
     };
+    
+    [SerializeField] Dictionary<Elements,int> spawnRatioBase = new Dictionary<Elements, int>()
+    {
+        {Elements.Feu, 0},
+        {Elements.Glace, 0},
+        {Elements.Nature, 0},
+        {Elements.Maudit, 0},
+    };
+    
+    Dictionary<Elements,int> spawnRatioMod = new Dictionary<Elements, int>()
+    {
+        {Elements.Feu, 0},
+        {Elements.Glace, 0},
+        {Elements.Nature, 0},
+        {Elements.Maudit, 0},
+    };
+    
+    [SerializeField] public Dictionary<Elements,int> spawnRatio = new Dictionary<Elements, int>()
+    {
+        {Elements.Feu, 0},
+        {Elements.Glace, 0},
+        {Elements.Nature, 0},
+        {Elements.Maudit, 0},
+    };
+    
 
     private Elements[] keys;
     
@@ -60,16 +93,20 @@ public class ElementManager : MonoBehaviour
     void Start()
     {
         keys = elementNumberRooms.Keys.ToArray();
+        ChangeSpawnRatio();
     }
 
     private void BuildRatio()
     {
-        elementRatios[Elements.Feu] = elementNumberRooms[Elements.Feu]/rooms.Count;
-        elementRatios[Elements.Glace] = elementNumberRooms[Elements.Glace] / rooms.Count;
-        elementRatios[Elements.Nature] = elementNumberRooms[Elements.Nature]/rooms.Count;
-        elementRatios[Elements.Maudit] = elementNumberRooms[Elements.Maudit] / rooms.Count;
+        previousElementRatios = elementRatios;
+
+        foreach (Elements element in keys)
+        {
+            elementRatios[element] = elementNumberRooms[element]/rooms.Count;
+        }
 
         JaugeElement.instance.RefreshJauge(keys);
+        ChangeSpawnRatio();
         DominatingElement();
     }
     
@@ -96,22 +133,18 @@ public class ElementManager : MonoBehaviour
     {
         if (elementNumberRooms[element] >= numberRoomsToLevel4)
         {
-            print("level up element");
             elementLevels[element] = 4;
         }
         else if (elementNumberRooms[element] >= numberRoomsToLevel3)
         {
-            print("level up element");
             elementLevels[element] = 3;
         }
         else if (elementNumberRooms[element] >= numberRoomsToLevel2)
         {
-            print("level up element");
             elementLevels[element] = 2;
         }
         else if (elementNumberRooms[element] >= numberRoomsToLevel1)
         {
-            print("level up element");
             elementLevels[element] = 1;
         }
     }
@@ -137,47 +170,71 @@ public class ElementManager : MonoBehaviour
     public void DominatingElement()
     {
         sameLevelElements.Clear();
-        Elements previousElement = Elements.None;
-        Elements highestLevelElement = Elements.None;
-        for (int i = 0; i < elementLevels.Count; i++)
+        bool levelOnePlus = false;
+        foreach (Elements element in keys)
         {
-            if (previousElement != Elements.None && elementLevels[keys[i]] > elementLevels[previousElement])
+            if (elementLevels[element] > 0)
             {
-                highestLevelElement = keys[i];
-                print(elementLevels[keys[i]]);
+                levelOnePlus = true;
             }
-            else if (previousElement != Elements.None && elementLevels[keys[i]] == elementLevels[previousElement])
-            {
-                if (highestLevelElement != Elements.None && elementLevels[keys[i]] == elementLevels[highestLevelElement])
-                {
-                    sameLevelElements.Add(keys[i]);
-                }
-            }
-            else if (previousElement == Elements.None)
-            {
-                highestLevelElement = keys[i];
-            }
-            previousElement = keys[i];
         }
+        if (levelOnePlus)
+        {
+            Elements highestLevelElement = keys[0];
 
-        if (highestLevelElement == Elements.None && elementLevels[highestLevelElement] > 0)
-        {
-            elementDominant = Elements.None;
-        }
-        else if (highestLevelElement != Elements.None && sameLevelElements.Count < 1)
-        {
-            elementDominant = highestLevelElement;
-        }
-        else if (sameLevelElements.Count > 1)
-        {
-            previousElement = Elements.None;
-            foreach (Elements element in sameLevelElements)
+            for (int i = 1; i < keys.Length; i++)
             {
-                if (previousElement != Elements.None && elementRatios[element] > elementRatios[previousElement])
+                if (elementLevels[keys[i]] > elementLevels[highestLevelElement])
                 {
-                    elementDominant = element;
+                    highestLevelElement = keys[i];
                 }
-                previousElement = element;
+            }
+            
+            sameLevelElements.Add(highestLevelElement);
+
+            foreach (Elements element in keys)
+            {
+                if (element != highestLevelElement && elementLevels[element] == elementLevels[highestLevelElement])
+                {
+                    sameLevelElements.Add(element);
+                }
+            }
+
+            if (sameLevelElements.Count > 1)
+            {
+                List<Elements> sameRatio =  new List<Elements>();
+                Elements highestRatioElement = sameLevelElements[0];
+
+                for (int i = 1; i < sameLevelElements.Count; i++)
+                {
+                    if (sameLevelElements[i] > highestRatioElement)
+                    {
+                        highestRatioElement = sameLevelElements[i];
+                    }
+                }
+                
+                sameRatio.Add(highestRatioElement);
+
+                foreach (Elements element in sameLevelElements)
+                {
+                    if (element != highestRatioElement && elementRatios[element] == elementRatios[highestRatioElement])
+                    {
+                        sameRatio.Add(element);
+                    }
+                }
+
+                if (sameRatio.Count > 1)
+                {
+                    elementDominant = Elements.None;
+                }
+                else
+                {
+                    elementDominant = highestRatioElement;
+                }
+            }
+            else
+            {
+                elementDominant = highestLevelElement;
             }
         }
     }
@@ -199,4 +256,31 @@ public class ElementManager : MonoBehaviour
             }
         }
     }
+    
+    void ChangeSpawnRatio()
+    {
+        foreach (Elements element in keys)
+        {
+            spawnRatio[element] = 0;
+            if (previousElementRatios[element] > elementRatios[element])
+            {
+                spawnRatioMod[element] +=
+                    Mathf.RoundToInt(
+                        spawnRatioBase[element] * (previousElementRatios[element] - elementRatios[element]));
+            }
+            else if (previousElementRatios[element] < elementRatios[element])
+            {
+                spawnRatioMod[element] -=
+                    Mathf.RoundToInt(
+                        spawnRatioBase[element] * (elementRatios[element] - previousElementRatios[element]));
+            }
+            spawnRatio[element] += spawnRatioBase[element] + spawnRatioMod[element];
+        }
+        
+        spawnRatio[Elements.Nature] += spawnRatio[Elements.Feu];
+        spawnRatio[Elements.Maudit] += spawnRatio[Elements.Nature];
+        spawnRatio[Elements.Glace] += spawnRatio[Elements.Maudit];
+        
+    }
+    
 }

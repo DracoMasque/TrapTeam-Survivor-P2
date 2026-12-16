@@ -34,7 +34,5 @@ public class SwitchLanceFlame : MonoBehaviour
         {
             cooldown.Play();
         }
-
-        
     }
 }
