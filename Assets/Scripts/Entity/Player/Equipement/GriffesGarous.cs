@@ -12,13 +12,14 @@ public class GriffesGarous : Equipement
 
     public void OnMaxDamageChange(Controlleur player)
     {
-        appliedMod = Mathf.Ceil((player.damage - player.oldModDamage) * (modifier / 100));
+        appliedMod = Mathf.Ceil((player.baseDamage) * (modifier / 100));
         
         player.modDamage += appliedMod;
     }
 
-    public override void LetGoEquipement(Controlleur player)
+    public new void LetGoEquipement(Controlleur player)
     {
+        base.LetGoEquipement(player);
         Destroy(gameObject);
         player.RedoDamageMod();
     }

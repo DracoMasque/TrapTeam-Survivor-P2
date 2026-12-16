@@ -40,9 +40,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3959840853756025120}
   - {fileID: 7253330993863474075}
   - {fileID: 535545321147502880}
+  - {fileID: 3959840853756025120}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2399822651837354475
@@ -57,15 +57,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b33d1a143dab0714eb803a2b367d5eab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Controlleur
-  endGameScreen: {fileID: 0}
+  oldMoveInput: {x: 0, y: 0}
   alreadyBoosted: 0
   speed: 5
   speedBaseWhenBoosted: 0
+  baseSpeed: 0
   speedUpgrade: 0
   modSpeedTrap: 0
   oldModSpeedTrap: 0
   health: 10
   currentHealth: 0
+  baseHealth: 0
   healthUpgrade: 1
   modHealth: 0
   oldModHealth: 0
@@ -74,22 +76,27 @@ MonoBehaviour:
   modHealthRegen: 1
   modHealthRegenFreq: 1
   critDamage: 200
+  baseCritDamage: 0
   critDamageUpgrade: 0
   modCritDamage: 1
   critChance: 10
+  baseCritChance: 0
   critChanceUpgrade: 0
   modCritChance: 0
   oldModCritChance: 0
   damage: 5
   damageBaseWhenBoosted: 0
+  baseDamage: 0
   damageUpgrade: 0
   modDamage: 0
   oldModDamage: 0
   damageFreq: 1
+  baseDamageFreq: 0
   damageFreqUpgrade: 0
   modDamageFreq: 0
   OldModDamageFreq: 0
   defense: 1
+  baseDefense: 0
   defenseUpgrade: 0
   modDefense: 1
   oldmodDefense: 0
@@ -630,7 +637,7 @@ GameObject:
   - component: {fileID: 7253330993863474075}
   - component: {fileID: 4552101675359234421}
   m_Layer: 0
-  m_Name: ArmeAuraContainer
+  m_Name: ArmeEpeeContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

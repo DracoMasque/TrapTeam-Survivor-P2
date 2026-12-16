@@ -8,9 +8,19 @@ public abstract class Arme : MonoBehaviour
     public float damage = 10;
     public Rarity rarity;
     public TypeArme type;
+    public float baseSpeed = 2;
+    protected float speed;
+    
+    protected Cooldown timer;
     
     public int armeID;
 
     public abstract void Amelioration();
+
+    public void ChangeSpeed(float playerAttackSpeed)
+    {
+        speed -= baseSpeed * playerAttackSpeed;
+        timer.maxCooldownTime = baseSpeed;
+    }
     
 }

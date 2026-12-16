@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class BaguetteMagique : Arme
 {
-    public float speed = 10;
-    private Cooldown timer;
     private DetectEnemy detectEnemy;
     private GameObject player;
     
@@ -20,6 +18,7 @@ public class BaguetteMagique : Arme
         player = GameObject.FindGameObjectWithTag("Player");
         timer = GetComponent<Cooldown>();
         timer.OnTimeout = OnTimeout;
+        timer.maxCooldownTime = baseSpeed;
         detectEnemy = GetComponent<DetectEnemy>();
         enemies = detectEnemy.enemies;
     }

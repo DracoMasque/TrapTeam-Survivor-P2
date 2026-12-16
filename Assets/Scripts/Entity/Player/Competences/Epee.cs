@@ -6,10 +6,8 @@ using UnityEngine;
 public class Epee : Arme
 {
     private List<EnemyPrefab> enemies = new List<EnemyPrefab>();
-    private Cooldown timer;
     public int pourcentageDamage = 10;
     public int pourcentageScaleB = 10;
-    public float speed = 2;
     private Vector2 scale;
 
     private BoxCollider2D col;
@@ -21,6 +19,7 @@ public class Epee : Arme
     {
         timer = GetComponent<Cooldown>();
         timer.OnTimeout = ArmeEpeeAttack;
+        timer.maxCooldownTime = baseSpeed;
         scale = transform.localScale;
         swordRotationAnchor.GetComponentInChildren<EpeeDamage>().Init(damage);
         swordRotationAnchor.gameObject.SetActive(false);

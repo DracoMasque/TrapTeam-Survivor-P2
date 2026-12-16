@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
@@ -25,12 +26,14 @@ public class Controlleur : MonoBehaviour
     
     public float speed;
     public float speedBaseWhenBoosted;
+    [HideInInspector]public float baseSpeed;
     [HideInInspector]public float speedUpgrade = 0;
     [HideInInspector]public float modSpeedTrap = 0;
     [HideInInspector]public float oldModSpeedTrap = 0;
     
     public float health;
     [HideInInspector] public float currentHealth;
+    [HideInInspector]public float baseHealth;
     [HideInInspector] public float healthUpgrade;
     public float modHealth = 0;
     public float oldModHealth = 0; 
@@ -41,10 +44,12 @@ public class Controlleur : MonoBehaviour
     [HideInInspector] public float modHealthRegenFreq = 1;
     
     [Tooltip("in %")] public float critDamage;
+    [HideInInspector]public float baseCritDamage;
     [HideInInspector] public float critDamageUpgrade = 0;
     [HideInInspector] public float modCritDamage = 1;
     
     [Tooltip("in %")] public float critChance;
+    [HideInInspector] public float baseCritChance;
     [HideInInspector] public float critChanceUpgrade = 0;
     public float modCritChance = 0;
     [HideInInspector] public float oldModCritChance = 0;
@@ -52,17 +57,20 @@ public class Controlleur : MonoBehaviour
     //Chaque armes prennent comme base un certains pourcentage des degats du joueur : Fortes -> 100%, Faibles -> 40%
     public float damage;
     public float damageBaseWhenBoosted;
+    [HideInInspector]public float baseDamage;
     [HideInInspector] public float damageUpgrade = 0;
     [HideInInspector] public float modDamage = 0;
     [HideInInspector] public float oldModDamage = 0;
     //Chaque armes prennent comme base un certains pourcentage de la freq du joueur : Fortes -> 100%, Faibles -> 40%
     [Tooltip("in seconds")]
     public float damageFreq;
+    [HideInInspector]public float baseDamageFreq;
     [HideInInspector] public float damageFreqUpgrade = 0;
      public float modDamageFreq = 0;
     [HideInInspector] public float OldModDamageFreq = 0;
 
     public float defense;
+    [HideInInspector]public float baseDefense;
     [HideInInspector] public float defenseUpgrade = 0;
     [HideInInspector] public float modDefense = 0;
     [HideInInspector] public float oldmodDefense = 0;
@@ -92,6 +100,14 @@ public class Controlleur : MonoBehaviour
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         playerSprite = GetComponent<SpriteRenderer>();
         playerAnimator = GetComponent<Animator>();
+        
+        baseSpeed = speed;
+        baseDamageFreq = damageFreq;
+        baseCritChance = critChance;
+        baseCritDamage = critDamage;
+        baseDamage = damage;
+        baseDefense = defense;
+        baseHealth = health;
     }
 
     // Update is called once per frame
@@ -142,6 +158,7 @@ public class Controlleur : MonoBehaviour
     {
         oldModHealth = modHealth;
         modHealth = 0;
+        baseHealth = health - oldModHealth;
         List<Equipement> equipements = GetComponent<PlayerEquiment>().equipements;
         foreach (Equipement e in equipements)
         {
@@ -150,13 +167,14 @@ public class Controlleur : MonoBehaviour
                 e.GetComponent<SangHydre>().OnMaxHealthChange(this);
             }
         }
-        health += Mathf.Ceil(modHealth);
-        currentHealth += Mathf.Ceil(modHealth) - (health - currentHealth);
+        health = baseHealth + Mathf.Ceil(modHealth);
+        currentHealth += Mathf.Ceil(modHealth);
     }
     public void RedoSpeedMod()
     {
         oldModSpeedTrap = modSpeedTrap;
         modSpeedTrap = 0;
+        baseSpeed = speed - oldModSpeedTrap;
         
         List<Equipement> equipements = GetComponent<PlayerEquiment>().equipements;
         foreach (Equipement e in equipements)
@@ -166,7 +184,7 @@ public class Controlleur : MonoBehaviour
                 e.GetComponent<SabotsCentaures>().OnMaxSpeedChange(this);
             }
         }
-        speed += Mathf.Ceil(modSpeedTrap);
+        speed = baseSpeed + Mathf.Ceil(modSpeedTrap);
     }
 
     public void RedoSpeedModTrap(float modTrap)
@@ -193,6 +211,7 @@ public class Controlleur : MonoBehaviour
     {
         oldModDamage = modDamage;
         modDamage = 0;
+        baseDamage = damage - oldModDamage;
         
         List<Equipement> equipements = GetComponent<PlayerEquiment>().equipements;
         foreach (Equipement e in equipements)
@@ -202,7 +221,7 @@ public class Controlleur : MonoBehaviour
                 e.GetComponent<GriffesGarous>().OnMaxDamageChange(this);
             }
         }
-        damage += Mathf.Ceil(modDamage);
+        damage = baseDamage + Mathf.Ceil(modDamage);
     }
     
     public void RedoDamageModTrap(float modTrap)
@@ -229,6 +248,7 @@ public class Controlleur : MonoBehaviour
     {
         oldmodDefense = modDefense;
         modDefense = 0;
+        baseDefense = defense - oldmodDefense;
         List<Equipement> equipements = GetComponent<PlayerEquiment>().equipements;
         foreach (Equipement e in equipements)
         {
@@ -237,13 +257,14 @@ public class Controlleur : MonoBehaviour
                 e.GetComponent<CarapaceTarasque>().OnMaxDefenseChange(this);
             }
         }
-        defense += Mathf.Ceil(modDefense);
+        defense = baseDefense + Mathf.Ceil(modDefense);
     }
     
     public void RedoCritChanceMod()
     {
         oldModCritChance = modCritChance;
         modCritChance = 0;
+        baseCritChance = critChance - oldModCritChance;
         List<Equipement> equipements = GetComponent<PlayerEquiment>().equipements;
         foreach (Equipement e in equipements)
         {
@@ -252,13 +273,14 @@ public class Controlleur : MonoBehaviour
                 e.GetComponent<PotionBaba>().OnMaxCritChanceChange(this);
             }
         }
-        critChance += Mathf.Ceil(modCritChance);
+        critChance = baseCritChance + Mathf.Ceil(modCritChance);
     }
     
     public void RedoDamageFreqMod()
     {
         OldModDamageFreq = modDamageFreq;
         modDamageFreq = 0;
+        baseDamageFreq = damageFreq - OldModDamageFreq;
         List<Equipement> equipements = GetComponent<PlayerEquiment>().equipements;
         foreach (Equipement e in equipements)
         {
@@ -267,7 +289,11 @@ public class Controlleur : MonoBehaviour
                 e.GetComponent<EssenceVelociraptor>().OnMaxDamageFreqChange(this);
             }
         }
-        damageFreq += Mathf.Ceil(modDamageFreq);
+        damageFreq = baseDamageFreq + Mathf.Ceil(modDamageFreq);
+        foreach (Arme arme in AmeliorationArme.instance.armeList)
+        {
+            arme.ChangeSpeed(damageFreq/100);
+        }
     }
     
 }
