@@ -196,34 +196,51 @@ public class EnemyPrefab : MonoBehaviour
     
     public void TakeDamage(float damage)
     {
+        float damageToTake;
         if (ElementManager.instance.elementDominant == elements.weakness)
         {
-            currentHealth -= Mathf.Ceil(((damage * (1 + (playerControlleur.damage / 100))) +
+            damageToTake = Mathf.Ceil(((damage * (1 + (playerControlleur.damage / 100))) +
                                          (ElementManager.instance.elementBonusTotal[
                                               ElementManager.instance.elementDominant] *
                                           1.50f)) * (1 - (defense / 100)));
         }
         else if (ElementManager.instance.elementDominant == elements.strength)
         {
-            currentHealth -= Mathf.Ceil(((damage * (1 + (playerControlleur.damage / 100))) +
-                                         (ElementManager.instance.elementBonusTotal[
-                                              ElementManager.instance.elementDominant] *
-                                          0.50f)) * (1 - (defense / 100)));
+            damageToTake = Mathf.Ceil(((damage * (1 + (playerControlleur.damage / 100))) +
+                                       (ElementManager.instance.elementBonusTotal[
+                                            ElementManager.instance.elementDominant] *
+                                        0.50f)) * (1 - (defense / 100)));
         }
         else
         {
-            currentHealth -= Mathf.Ceil(((damage * (1 + (playerControlleur.damage / 100))) +
-                                         (ElementManager.instance.elementBonusTotal[
-                                             ElementManager.instance.elementDominant]))
-                                        * (1 - (defense / 100)));
+            damageToTake = Mathf.Ceil(((damage * (1 + (playerControlleur.damage / 100))) +
+                                       (ElementManager.instance.elementBonusTotal[
+                                           ElementManager.instance.elementDominant]))
+                                      * (1 - (defense / 100)));
         }
 
-        if (etat == null && ElementManager.instance.elementDominant != Elements.None)
+        if (Random.Range(0, 101) < playerControlleur.critChance)
+        {
+            currentHealth -= damageToTake * (1 + (playerControlleur.critDamage / 100));
+        }
+        else
+        {
+            currentHealth -= damageToTake;
+        }
+        foreach(Equipement e in PlayerEquiment.instance.equipements)
+        {
+            if (e.GetComponent<Vampirism>())
+            {
+                e.GetComponent<Vampirism>().VampHeal(damageToTake);
+            }
+        }
+
+        if (!etat && ElementManager.instance.elementDominant != Elements.None)
         {
             GameManager.instance.GetEtats(this, ElementManager.instance.elementDominant);
         }
 
-        if (etat != null && etat.GetComponent<Maudit>())
+        if (etat && etat.GetComponent<Maudit>())
         {
             if (etat.GetComponent<Maudit>().propagationChance <= Random.Range(0, 101))
             {

@@ -13,15 +13,4 @@ public abstract class Arme : MonoBehaviour
 
     public abstract void Amelioration();
     
-    void Attack(EnemyPrefab target)
-    {
-        target.TakeDamage(damage);
-        foreach(Equipement e in PlayerEquiment.instance.equipements)
-        {
-            if (e.GetComponent<Vampirism>())
-            {
-                e.GetComponent<Vampirism>().VampHeal(damage);
-            }
-        }
-    }
 }
