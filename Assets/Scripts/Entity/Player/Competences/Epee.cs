@@ -91,8 +91,8 @@ public class Epee : Arme
         float newColOffsetX = 1.76f + (1.76f - newColSizeX)/2f;
         
         var incr = sr.size*pourcentageScale - sr.size ;
-        sr.size = new Vector2(newSpriteSizeX, 0);
-        col.size = new Vector2(newColSizeX, 0);
+        sr.size = new Vector2(newSpriteSizeX, 2.8f);
+        col.size = new Vector2(newColSizeX, 0.67f);
         col.offset = new Vector2(newColOffsetX, 0);
 
         GetComponent<SpriteRenderer>().size += incr * 2;
