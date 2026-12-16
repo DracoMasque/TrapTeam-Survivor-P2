@@ -135,7 +135,7 @@ public class LevelUPManager : MonoBehaviour
             bool alreadyHave = false;
             for (int i = 0; i < armesPossible.Length; i++)
             {
-                if (AmeliorationArme.instance.armeList.Count > 1 && AmeliorationArme.instance.armeList[i].armeID == possiblilities[number].GetComponent<Arme>().armeID)
+                if (AmeliorationArme.instance.armeList.Count > 0 && AmeliorationArme.instance.armeList[i].armeID == possiblilities[number].GetComponent<Arme>().armeID)
                 {
                     alreadyHave = true;
                     break;
