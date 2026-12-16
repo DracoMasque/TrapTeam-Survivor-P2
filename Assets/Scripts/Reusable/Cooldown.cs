@@ -13,7 +13,7 @@ public class Cooldown : MonoBehaviour
     //[HideInInspector]
     public float currentTime = 0f;
     
-    [HideInInspector] public delegate void FiringDelegate();
+    public delegate void FiringDelegate();
     public FiringDelegate OnTimeout;
     
     private void Start()
