@@ -52,7 +52,7 @@ public class BossRoom : MonoBehaviour
 
     private void OnTriggerExit2D(Collider2D collision)
     {
-        if (collision.CompareTag("Player") && readyToRespawn)
+        if (collision.CompareTag("Player"))
         {
             worldSpaceKey.SetActive(false);
             playerIn = false;

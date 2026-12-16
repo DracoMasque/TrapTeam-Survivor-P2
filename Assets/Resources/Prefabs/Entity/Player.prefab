@@ -58,6 +58,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Controlleur
   endGameScreen: {fileID: 0}
+  oldMoveInput: {x: 0, y: 0}
   alreadyBoosted: 0
   speed: 5
   speedBaseWhenBoosted: 0
@@ -630,7 +631,7 @@ GameObject:
   - component: {fileID: 7253330993863474075}
   - component: {fileID: 4552101675359234421}
   m_Layer: 0
-  m_Name: ArmeAuraContainer
+  m_Name: ArmeEpeeContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

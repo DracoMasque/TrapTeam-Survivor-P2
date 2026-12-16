@@ -6,10 +6,8 @@ using UnityEngine;
 public class Epee : Arme
 {
     private List<EnemyPrefab> enemies = new List<EnemyPrefab>();
-    private Cooldown timer;
     public int pourcentageDamage = 10;
     public int pourcentageScaleB = 10;
-    public float speed = 2;
     private Vector2 scale;
 
     [SerializeField] private Transform sword;
@@ -18,6 +16,7 @@ public class Epee : Arme
     {
         timer = GetComponent<Cooldown>();
         timer.OnTimeout = ArmeEpeeAttack;
+        timer.maxCooldownTime = baseSpeed;
         scale = transform.localScale;
         sword.GetComponent<EpeeDamage>().Init(damage);
         sword.gameObject.SetActive(false);
@@ -67,7 +66,7 @@ public class Epee : Arme
             rotationTween.Kill();
         }
         sword.eulerAngles = new Vector3(0, 0, angle.z - 90f);
-        rotationTween = sword.DORotate(angle, 1f/speed);
+        rotationTween = sword.DORotate(angle, 1f/baseSpeed);
         rotationTween.onComplete += () =>
         {
             rotationTween.Kill();

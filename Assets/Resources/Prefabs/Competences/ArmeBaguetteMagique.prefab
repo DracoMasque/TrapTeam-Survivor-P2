@@ -50,7 +50,7 @@ MonoBehaviour:
   name: Baguette Magique
   description: Tire un laser
   image: {fileID: 0}
-  damage: 10
+  damage: 3
   rarity: 0
   type: 2
   armeID: 0
@@ -70,6 +70,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cooldown
   autoStart: 1
+  _canStart: 0
   loop: 1
   maxCooldownTime: 2
   finished: 0

@@ -5,8 +5,6 @@ using UnityEngine;
 public class ArmeBullet : Arme
 {
     [SerializeField] GameObject bulletPrefab;
-    public float speed = 10;
-    private Cooldown timer;
     private DetectEnemy detectEnemy;
     private GameObject player;
     
@@ -21,6 +19,7 @@ public class ArmeBullet : Arme
         player = GameObject.FindGameObjectWithTag("Player");
         timer = GetComponent<Cooldown>();
         timer.OnTimeout = OnTimeout;
+        timer.maxCooldownTime = baseSpeed;
         detectEnemy = GetComponent<DetectEnemy>();
         enemies = detectEnemy.enemies;
     }
@@ -38,7 +37,7 @@ public class ArmeBullet : Arme
     {
         target = TargetEnemy();
         var bullet = Instantiate(bulletPrefab, transform.position, transform.rotation);
-        bullet.GetComponent<BasicBullet>().Init(target, damage, speed);
+        bullet.GetComponent<BasicBullet>().Init(target, damage, baseSpeed);
     }
 
     GameObject TargetEnemy()
@@ -61,6 +60,6 @@ public class ArmeBullet : Arme
     {
         Debug.Log("ArmeBullet Amelioration");
         damage += damage * (pourcentageDamage / 100);
-        speed += speed * (pourcentageSpeed / 100);
+        baseSpeed += baseSpeed * (pourcentageSpeed / 100);
     }
 }
