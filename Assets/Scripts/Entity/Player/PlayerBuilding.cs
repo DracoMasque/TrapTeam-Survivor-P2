@@ -37,7 +37,8 @@ public class PlayerBuilding : MonoBehaviour
         uiWorldSpace = GameObject.Find("UIWorldSpace");
         cancelButton = GameObject.Find("Exit");
         buildingChoice = uiWorldSpace.GetComponent<BuildingChoice>();
-
+        numberMaterialText.text = numberMaterial +  "/" + requiredMaterial;
+        
         instance = this;
     }
 

@@ -260,16 +260,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3b06bf48f7a18a4589848b962c37c09, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ArmeAura
-  name: Miasmes
-  description: fait zone youpi
+  name: Epee
+  description: Attaque a courte distance
   image: {fileID: 49417335881396728, guid: 3f016f48cdf06c04890a90e42e232c71, type: 3}
   damage: 10
   rarity: 0
   type: 0
+  baseSpeed: 2
   armeID: 2
   pourcentageDamage: 10
   pourcentageScaleB: 10
-  speed: 2
   swordRotationAnchor: {fileID: 7974857502952775567}
 --- !u!58 &6444601418911907440
 CircleCollider2D:
@@ -333,7 +333,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5909026551719737472}
-  m_Enabled: 0
+  m_Enabled: 1
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -374,12 +374,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.4129634, g: 0, b: 1, a: 0.39607844}
+  m_Sprite: {fileID: 21300000, guid: 93cc2bb27137ac8449d9acd870f5ba4d, type: 3}
+  m_Color: {r: 0, g: 1, b: 0.98061424, a: 0.078431375}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 1
-  m_Size: {x: 5.67, y: 4.963448}
+  m_Size: {x: 6.54, y: 5.833448}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1

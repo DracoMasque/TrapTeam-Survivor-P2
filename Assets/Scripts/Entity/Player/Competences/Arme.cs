@@ -17,6 +17,11 @@ public abstract class Arme : MonoBehaviour
 
     public abstract void Amelioration();
 
+    void Start()
+    {
+        speed = baseSpeed;
+    }
+    
     public void ChangeSpeed(float playerAttackSpeed)
     {
         speed -= baseSpeed * playerAttackSpeed;

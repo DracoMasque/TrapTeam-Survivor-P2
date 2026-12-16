@@ -6,10 +6,8 @@ using UnityEngine;
 public class Epee : Arme
 {
     private List<EnemyPrefab> enemies = new List<EnemyPrefab>();
-    private Cooldown timer;
     public int pourcentageDamage = 10;
     public int pourcentageScaleB = 10;
-    public float speed = 2;
     private Vector2 scale;
 
     private BoxCollider2D col;
@@ -72,11 +70,12 @@ public class Epee : Arme
         {
             rotationTween.Kill();
         }
-        swordRotationAnchor.eulerAngles = new Vector3(0, 0, angle.z - 90f);
+        //swordRotationAnchor.eulerAngles = new Vector3(0, 0, angle.z - 90f);
         rotationTween = swordRotationAnchor.DORotate(angle, 1f/speed);
+        print(1f/speed);
         rotationTween.onComplete += () =>
         {
-            rotationTween.Kill();
+            print("hello???");
             swordRotationAnchor.gameObject.SetActive(false);
         };
     }
