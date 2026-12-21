@@ -60,8 +60,7 @@ public class Magic : MonoBehaviour
             }
             if (!negate)
             {
-                Controlleur.instance.currentHealth -=
-                    Mathf.Round(damage * (1 - (Controlleur.instance.defense / 100)));
+                Controlleur.instance.TakeDamage(damage);
             }
         }
         else if (target.CompareTag("Enemy"))

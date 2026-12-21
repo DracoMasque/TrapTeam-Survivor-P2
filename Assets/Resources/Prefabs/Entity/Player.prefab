@@ -103,6 +103,7 @@ MonoBehaviour:
   currentXp: 0
   healthSlider: {fileID: 0}
   healthText: {fileID: 0}
+  slideDuration: 0.5
 --- !u!212 &7023076928913694233
 SpriteRenderer:
   serializedVersion: 3
@@ -407,12 +408,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBuilding
   numberMaterial: 0
-  requarieredMaterial: 1
+  requiredMaterial: 0
   buildingSystem: {fileID: 0}
   UIBuildingChoice: {fileID: 0}
   camera: {fileID: 0}
   building: {fileID: 0}
   keyToPress: {fileID: 0}
+  numberMaterialImage: {fileID: 0}
   numberMaterialText: {fileID: 0}
   cancelButton: {fileID: 0}
   gameManager: {fileID: 0}

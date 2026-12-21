@@ -44,7 +44,7 @@ public class PlayerBuilding : MonoBehaviour
 
     void Update()
     {
-        if (numberMaterial == requiredMaterial)
+        if (numberMaterial >= requiredMaterial)
         {
             keyToPress.gameObject.SetActive(true);
             numberMaterialImage.gameObject.SetActive(false);
@@ -62,7 +62,7 @@ public class PlayerBuilding : MonoBehaviour
     {
         if (cxt.performed)
         {
-            if (numberMaterial == requiredMaterial)
+            if (numberMaterial >= requiredMaterial && !gameManager.paused)
             {
                 uiWorldSpace.GetComponent<Canvas>().enabled = true; 
                 buildingSystem.SetActive(true);
@@ -71,7 +71,7 @@ public class PlayerBuilding : MonoBehaviour
                 gameManager.paused = true;
                 requiredMaterial *= 2;
                 numberMaterial = 0;
-                print("reset number Material");
+                
                 UIBuildingChoice.gameObject.SetActive(true);
                 buildingChoice.BuildingChoices();
                 keyToPress.gameObject.SetActive(false);

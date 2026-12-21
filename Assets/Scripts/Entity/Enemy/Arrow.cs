@@ -42,8 +42,7 @@ public class Arrow : BasicBullet
                 }
                 if (!negate)
                 {
-                    collision.gameObject.GetComponent<Controlleur>().currentHealth -=
-                                        Mathf.Round(damage * (1 - (Controlleur.instance.defense / 100)));
+                    collision.gameObject.GetComponent<Controlleur>().TakeDamage(damage);
                 } 
             } 
             else if (collision.gameObject.CompareTag("Enemy"))

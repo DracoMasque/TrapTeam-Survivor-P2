@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
 using TMPro;
@@ -80,10 +81,14 @@ public class Controlleur : MonoBehaviour
     [Header("UI")]
     public Slider healthSlider;
     public TextMeshProUGUI healthText;
-    
+    public float slideDuration;
+    private float slideValue;
+    private float previousSlideValue;
     
     private SpriteRenderer playerSprite;
     private Animator playerAnimator;
+    
+    private Coroutine currentCoroutine;
     private static readonly int walking = Animator.StringToHash("Walking");
     
     void Awake()
@@ -97,6 +102,7 @@ public class Controlleur : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         healthSlider = GameObject.Find("HealthBar").GetComponent<Slider>();
         currentHealth = health;
+        slideValue = currentHealth / health;
         gameManager = GameObject.Find("GameManager").GetComponent<GameManager>();
         playerSprite = GetComponent<SpriteRenderer>();
         playerAnimator = GetComponent<Animator>();
@@ -120,7 +126,6 @@ public class Controlleur : MonoBehaviour
             return;
         }
         transform.Translate(moveInput.normalized * (speed * Time.deltaTime));
-        healthSlider.value = currentHealth/health;
         healthText.text = currentHealth + "/" + health;
         
         if (Math.Abs(moveInput.x) > 0 || Math.Abs(moveInput.y) > 0)
@@ -139,7 +144,6 @@ public class Controlleur : MonoBehaviour
             gameManager.paused = true;
         }
     }
-
   
     public void Move(InputAction.CallbackContext cxt)
     {
@@ -150,8 +154,22 @@ public class Controlleur : MonoBehaviour
 
     public void Heal(float healAmount)
     {
+        previousSlideValue = slideValue;
         currentHealth += healAmount;
         currentHealth = Mathf.Clamp(currentHealth, 0, health);
+        slideValue = currentHealth / health;
+        if (currentCoroutine != null) StopCoroutine(currentCoroutine);
+        currentCoroutine = StartCoroutine(SliderSlide(previousSlideValue, slideValue, slideDuration));
+    }
+
+    public void TakeDamage(float damageAmount)
+    {
+        previousSlideValue = slideValue;
+        currentHealth -= MathF.Round(damageAmount * (1 - (defense / 100)));
+        currentHealth = Mathf.Clamp(currentHealth, 0, health);
+        slideValue = currentHealth / health;
+        if (currentCoroutine != null) StopCoroutine(currentCoroutine);
+        currentCoroutine = StartCoroutine(SliderSlide(previousSlideValue, slideValue, slideDuration));
     }
 
     public void RedoHealthMod()
@@ -294,6 +312,18 @@ public class Controlleur : MonoBehaviour
         {
             arme.ChangeSpeed(damageFreq/100);
         }
+    }
+
+    public IEnumerator SliderSlide(float startValue, float endValue, float duration)
+    {
+        float elapsedTime = 0f;
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            healthSlider.value = Mathf.Lerp(startValue, endValue, elapsedTime / duration);
+            yield return null;
+        }
+        healthSlider.value = endValue;
     }
     
 }

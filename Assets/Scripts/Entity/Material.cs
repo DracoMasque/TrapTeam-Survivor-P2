@@ -10,10 +10,10 @@ public class Material : MonoBehaviour
         {
             PlayerBuilding player = collision.gameObject.GetComponent<PlayerBuilding>();
             player.numberMaterial += value;
-            if (player.numberMaterial >= player.requiredMaterial)
+            /*if (player.numberMaterial >= player.requiredMaterial)
             {
                 player.numberMaterial = player.requiredMaterial;
-            }
+            }*/
             Destroy(gameObject);
         }
     }
