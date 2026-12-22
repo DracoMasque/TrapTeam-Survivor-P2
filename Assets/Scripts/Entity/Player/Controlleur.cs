@@ -298,7 +298,7 @@ public class Controlleur : MonoBehaviour
     {
         OldModDamageFreq = modDamageFreq;
         modDamageFreq = 0;
-        baseDamageFreq = damageFreq - OldModDamageFreq;
+        baseDamageFreq = damageFreq + OldModDamageFreq;
         List<Equipement> equipements = GetComponent<PlayerEquiment>().equipements;
         foreach (Equipement e in equipements)
         {
@@ -307,10 +307,10 @@ public class Controlleur : MonoBehaviour
                 e.GetComponent<EssenceVelociraptor>().OnMaxDamageFreqChange(this);
             }
         }
-        damageFreq = baseDamageFreq + Mathf.Ceil(modDamageFreq);
+        damageFreq = baseDamageFreq - modDamageFreq;
         foreach (Arme arme in AmeliorationArme.instance.armeList)
         {
-            arme.ChangeSpeed(damageFreq/100);
+            arme.ChangeSpeed(damageFreq);
         }
     }
 

@@ -67,7 +67,7 @@ public class LevelUPManager : MonoBehaviour
 
     void UILevelUpOpen()
     {
-        Time.timeScale = 0;
+        GameManager.instance.paused = true;
         levelUpMenu.SetActive(true);
         BuildLevelUpChoice();
     }
@@ -76,7 +76,7 @@ public class LevelUPManager : MonoBehaviour
     {
         levelUpMenu.SetActive(false);
         possiblilities.Clear();
-        Time.timeScale = 1;
+        GameManager.instance.paused = false;
     }
 
     void BuildLevelUpChoice()

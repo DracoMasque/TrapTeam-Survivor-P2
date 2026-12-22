@@ -11,14 +11,13 @@ public class BaguetteMagique : Arme
     [HideInInspector]
     public GameObject target;
     public int pourcentageDamage = 10;
-    private GameObject laser;
+    public GameObject laser;
     
     void Start()
     { 
+        base.Start();
         player = GameObject.FindGameObjectWithTag("Player");
-        timer = GetComponent<Cooldown>();
         timer.OnTimeout = OnTimeout;
-        timer.maxCooldownTime = baseSpeed;
         detectEnemy = GetComponent<DetectEnemy>();
         enemies = detectEnemy.enemies;
     }
@@ -30,7 +29,6 @@ public class BaguetteMagique : Arme
             LaserBeam();
             timer.Play();
         }
-        
     }
 
     private void LaserBeam()

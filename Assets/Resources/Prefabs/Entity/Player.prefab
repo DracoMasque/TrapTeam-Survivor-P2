@@ -90,7 +90,7 @@ MonoBehaviour:
   damageUpgrade: 0
   modDamage: 0
   oldModDamage: 0
-  damageFreq: 1
+  damageFreq: 2
   baseDamageFreq: 0
   damageFreqUpgrade: 0
   modDamageFreq: 0

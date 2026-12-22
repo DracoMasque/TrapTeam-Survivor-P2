@@ -1448,6 +1448,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: ArmeEpee
       objectReference: {fileID: 0}
+    - target: {fileID: 5909026551719737472, guid: 3ce0293d3844d3946a82a9ccace74d57, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8500075180551013892, guid: 3ce0293d3844d3946a82a9ccace74d57, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.09
@@ -1688,6 +1692,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 864549129405402230, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
       propertyPath: baseSpeed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 864549129405402230, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
+      propertyPath: bulletSpeed
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 864549129405402230, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
+      propertyPath: baseAttSpeed
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 2399822651837354475, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
@@ -2193,6 +2205,10 @@ PrefabInstance:
     - target: {fileID: 5134107246921310157, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5620833959485257379, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8009231335495671721, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
       propertyPath: paused

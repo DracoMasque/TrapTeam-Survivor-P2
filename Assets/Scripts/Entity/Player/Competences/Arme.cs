@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public abstract class Arme : MonoBehaviour
 {
@@ -8,8 +9,7 @@ public abstract class Arme : MonoBehaviour
     public float damage = 10;
     public Rarity rarity;
     public TypeArme type;
-    public float baseSpeed = 2;
-    protected float speed;
+    [HideInInspector] public float attSpeed;
     
     protected Cooldown timer;
     
@@ -17,15 +17,18 @@ public abstract class Arme : MonoBehaviour
 
     public abstract void Amelioration();
 
-    void Start()
+    protected virtual void Start()
     {
-        speed = baseSpeed;
+        timer = GetComponent<Cooldown>();
+        attSpeed = Controlleur.instance.damageFreq;
+        timer.maxCooldownTime = attSpeed;
     }
     
-    public void ChangeSpeed(float playerAttackSpeed)
+    public virtual void ChangeSpeed(float playerAttackSpeed)
     {
-        speed -= baseSpeed * playerAttackSpeed;
-        timer.maxCooldownTime = baseSpeed;
+        attSpeed = playerAttackSpeed;
     }
+    
+    
     
 }

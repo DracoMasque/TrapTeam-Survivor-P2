@@ -29,6 +29,7 @@ public class PickupRecup : MonoBehaviour
     }
     void Update()
     {
+        if (GameManager.instance.paused) return;
         foreach (var pickup in _pickups)
         {
             pickup.transform.position = Vector3.MoveTowards(pickup.transform.position,

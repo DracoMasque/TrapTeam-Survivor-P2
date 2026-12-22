@@ -17,7 +17,7 @@ public class Epee : Arme
 
     void Start()
     {
-        timer = GetComponent<Cooldown>();
+        base.Start();
         timer.OnTimeout = ArmeEpeeAttack;
         scale = transform.localScale;
         swordRotationAnchor.GetComponentInChildren<EpeeDamage>().Init(damage);
@@ -71,8 +71,8 @@ public class Epee : Arme
             rotationTween.Kill();
         }
         //swordRotationAnchor.eulerAngles = new Vector3(0, 0, angle.z - 90f);
-        rotationTween = swordRotationAnchor.DORotate(angle, 1f/speed);
-        print(1f/speed);
+        rotationTween = swordRotationAnchor.DORotate(angle, 1f/attSpeed);
+        print(1f/attSpeed);
         rotationTween.onComplete += () =>
         {
             print("hello???");

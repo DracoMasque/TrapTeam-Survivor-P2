@@ -11,15 +11,16 @@ public class ArmeBullet : Arme
     List<GameObject> enemies;
     [HideInInspector]
     public GameObject target;
+    public float bulletSpeed;
     public int pourcentageDamage = 10;
     public int pourcentageSpeed = 10;
+    private float modAttSpeed;
     
     void Start()
     { 
+        base.Start();
         player = GameObject.FindGameObjectWithTag("Player");
-        timer = GetComponent<Cooldown>();
         timer.OnTimeout = OnTimeout;
-        timer.maxCooldownTime = baseSpeed;
         detectEnemy = GetComponent<DetectEnemy>();
         enemies = detectEnemy.enemies;
     }
@@ -37,7 +38,7 @@ public class ArmeBullet : Arme
     {
         target = TargetEnemy();
         var bullet = Instantiate(bulletPrefab, transform.position, transform.rotation);
-        bullet.GetComponent<BasicBullet>().Init(target, damage, baseSpeed);
+        bullet.GetComponent<BasicBullet>().Init(target, damage, bulletSpeed);
     }
 
     GameObject TargetEnemy()
@@ -60,6 +61,18 @@ public class ArmeBullet : Arme
     {
         Debug.Log("ArmeBullet Amelioration");
         damage += damage * (pourcentageDamage / 100);
-        baseSpeed += baseSpeed * (pourcentageSpeed / 100);
+        modAttSpeed += Controlleur.instance.baseDamageFreq * pourcentageSpeed;
+        ChangeSpeed(Controlleur.instance.damageFreq);
+    }
+
+    public override void ChangeSpeed(float playerAttackSpeed)
+    {
+        base.ChangeSpeed(playerAttackSpeed);
+        RedoAttSpeed();
+    }
+
+    private void RedoAttSpeed()
+    {
+        attSpeed -= modAttSpeed;
     }
 }
