@@ -266,8 +266,9 @@ MonoBehaviour:
   damage: 10
   rarity: 0
   type: 0
-  baseSpeed: 2
+  attSpeed: 0
   armeID: 2
+  swordSpeed: 5
   pourcentageDamage: 10
   pourcentageScaleB: 10
   swordRotationAnchor: {fileID: 7974857502952775567}

@@ -1448,10 +1448,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: ArmeEpee
       objectReference: {fileID: 0}
-    - target: {fileID: 5909026551719737472, guid: 3ce0293d3844d3946a82a9ccace74d57, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8500075180551013892, guid: 3ce0293d3844d3946a82a9ccace74d57, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.09

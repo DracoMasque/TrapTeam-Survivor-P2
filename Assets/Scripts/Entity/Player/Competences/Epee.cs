@@ -2,10 +2,12 @@ using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Epee : Arme
 {
     private List<EnemyPrefab> enemies = new List<EnemyPrefab>();
+    [FormerlySerializedAs("speed")] public float swordSpeed = 0.7f;
     public int pourcentageDamage = 10;
     public int pourcentageScaleB = 10;
     private Vector2 scale;
@@ -70,6 +72,21 @@ public class Epee : Arme
         {
             rotationTween.Kill();
         }
+        swordRotationAnchor.eulerAngles = new Vector3(0, 0, angle.z - 90f);
+        rotationTween = swordRotationAnchor.DORotate(angle, 1f/swordSpeed);
+        rotationTween.onComplete += () =>
+        {
+            rotationTween.Kill();
+            swordRotationAnchor.gameObject.SetActive(false);
+        };
+        /*swordRotationAnchor.gameObject.SetActive(true);
+        var angleZ =  Math.Atan2(swordRotationAnchor.position.y - point1.y, swordRotationAnchor.position.x - point1.x);
+        var angle = new Vector3(0, 0, Mathf.Rad2Deg *(float)angleZ + 180f + 45f);
+        
+        if (rotationTween != null)
+        {
+            rotationTween.Kill();
+        }
         //swordRotationAnchor.eulerAngles = new Vector3(0, 0, angle.z - 90f);
         rotationTween = swordRotationAnchor.DORotate(angle, 1f/attSpeed);
         print(1f/attSpeed);
@@ -77,7 +94,7 @@ public class Epee : Arme
         {
             print("hello???");
             swordRotationAnchor.gameObject.SetActive(false);
-        };
+        };*/
     }
     
     public override void Amelioration()

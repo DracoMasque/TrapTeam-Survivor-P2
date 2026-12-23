@@ -69,8 +69,8 @@ public class PlayerBuilding : MonoBehaviour
                 building.buildable = true;
                 camera.gameObject.SetActive(false);
                 gameManager.paused = true;
-                requiredMaterial *= 2;
-                numberMaterial = 0;
+                numberMaterial -= requiredMaterial;
+                requiredMaterial = Mathf.CeilToInt(requiredMaterial * 1.5f);
                 
                 UIBuildingChoice.gameObject.SetActive(true);
                 buildingChoice.BuildingChoices();

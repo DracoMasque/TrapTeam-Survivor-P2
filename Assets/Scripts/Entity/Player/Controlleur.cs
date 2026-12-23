@@ -320,10 +320,13 @@ public class Controlleur : MonoBehaviour
         while (elapsedTime < duration)
         {
             elapsedTime += Time.deltaTime;
-            healthSlider.value = Mathf.Lerp(startValue, endValue, elapsedTime / duration);
+            previousSlideValue = slideValue;
+            slideValue = Mathf.Lerp(startValue, endValue, elapsedTime / duration);
+            healthSlider.value = slideValue;
             yield return null;
         }
-        healthSlider.value = endValue;
+        slideValue = endValue;
+        healthSlider.value = slideValue;
     }
     
 }

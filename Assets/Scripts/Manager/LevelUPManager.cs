@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using TMPro;
@@ -27,7 +28,11 @@ public class LevelUPManager : MonoBehaviour
     [SerializeField] private Arme[] armesPossible;
     private Upgrade[] upgradesPossible;
     private PlayerEquiment _playerEquipment;
+    public float slideDuration;
+    private float slideValue;
+    private float previousSlideValue;
     
+    private Coroutine currentCoroutine;
     public static LevelUPManager instance;
     
     void Awake()
@@ -46,9 +51,12 @@ public class LevelUPManager : MonoBehaviour
     }
     public void AddXp(float xp)
     {
+        previousSlideValue = slideValue;
         currentXp += xp;
-        xpSlider.value = currentXp/maxXp;
+        slideValue = currentXp / maxXp;
         xpSound.PlayOneShot(xpSound.clip);
+        if (currentCoroutine != null) StopCoroutine(currentCoroutine);
+        currentCoroutine = StartCoroutine(SliderSlide(previousSlideValue, slideValue, slideDuration));
         CheckLevelUp();
     }
 
@@ -58,8 +66,11 @@ public class LevelUPManager : MonoBehaviour
         {
             currentXp -= maxXp;
             level++;
-            xpSlider.value = 0;
-            maxXp = Mathf.Ceil( maxXp * 1.50f);
+            previousSlideValue = slideValue;
+            slideValue = currentXp;
+            if (currentCoroutine != null) StopCoroutine(currentCoroutine);
+            currentCoroutine = StartCoroutine(SliderSlide(previousSlideValue, slideValue, slideDuration));
+            maxXp = Mathf.Ceil(maxXp * 1.50f);
             UILevelUpOpen();
             levelTextTemp.text = level.ToString();
         }
@@ -68,6 +79,7 @@ public class LevelUPManager : MonoBehaviour
     void UILevelUpOpen()
     {
         GameManager.instance.paused = true;
+        Time.timeScale = 0;
         levelUpMenu.SetActive(true);
         BuildLevelUpChoice();
     }
@@ -77,6 +89,7 @@ public class LevelUPManager : MonoBehaviour
         levelUpMenu.SetActive(false);
         possiblilities.Clear();
         GameManager.instance.paused = false;
+        Time.timeScale = 1;
     }
 
     void BuildLevelUpChoice()
@@ -138,7 +151,7 @@ public class LevelUPManager : MonoBehaviour
             if (AmeliorationArme.instance.armeList.Count > 0)
             {
                 for (int i = 0; i < AmeliorationArme.instance.armeList.Count; i++) {
-                //A changer car je suis pas sûr que je comprends. mais, les armes possibles sont a 2 et c'est possible que amrlist soit a 1 ou 2, donc armList[i] fait tt casser
+                    //A changer car je suis pas sûr que je comprends. mais, les armes possibles sont a 2 et c'est possible que amrlist soit a 1 ou 2, donc armList[i] fait tt casser
                 
                     if (AmeliorationArme.instance.armeList[i].armeID == possiblilities[number].GetComponent<Arme>().armeID)
                     {
@@ -178,5 +191,20 @@ public class LevelUPManager : MonoBehaviour
             possiblilities[number].GetComponent<Upgrade>().Selected(_playerEquipment.GetComponent<Controlleur>());
         }
         UiLevelUpClose();
+    }
+    
+    public IEnumerator SliderSlide(float startValue, float endValue, float duration)
+    {
+        float elapsedTime = 0f;
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+            previousSlideValue = slideValue;
+            slideValue = Mathf.Lerp(startValue, endValue, elapsedTime / duration);
+            xpSlider.value = slideValue;
+            yield return null;
+        }
+        slideValue = endValue;
+        xpSlider.value = slideValue;
     }
 }

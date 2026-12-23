@@ -77,9 +77,9 @@ public class GameManager : MonoBehaviour
     public void GetEtats(EnemyPrefab enemy, Elements element)
     {
         if (etats.Count <= 0) return; //Je recevais le msg d'erreur "The Object you want to instantiate is null" jsp si ct normal mais dcp j'ai ajouté cette ligne
-        if (etatsChance <= Random.Range(0f, 101f) && ElementManager.instance.elementLevels[element] > 0)
+        if (etatsChance <= Random.Range(0f, 101f) && ElementManager.instance.elementLevels[element] > 1)
         {
-            GameObject etatInstace = Instantiate(etats[element], enemy.transform, true);
+            GameObject etatInstace = Instantiate(etats[element], enemy.transform);
             enemy.etat = etatInstace.GetComponent<Etat>();
             etatInstace.GetComponent<Etat>().StartEtat();
         }

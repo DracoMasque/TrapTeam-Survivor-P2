@@ -7,6 +7,7 @@ public class ElementCheck : MonoBehaviour
     {
         if (other.tag == "Room")
         {
+            if (other.GetComponent<Room>().elements.elements == Elements.None) return;
             SendMessageUpwards("ChangeBonusElement", other.GetComponent<Room>().elements.elements);
         }
     }
@@ -15,6 +16,7 @@ public class ElementCheck : MonoBehaviour
     {
         if (other.tag == "Room")
         {
+            if (other.GetComponent<Room>().elements.elements == Elements.None) return;
             SendMessageUpwards("RetireChangeBonusElement", other.GetComponent<Room>().elements.elements);
         }
     }
