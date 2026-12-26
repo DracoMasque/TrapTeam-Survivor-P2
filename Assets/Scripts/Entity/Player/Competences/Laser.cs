@@ -2,17 +2,18 @@ using UnityEngine;
 
 public class Laser : MonoBehaviour
 {
-    private float damage = 1;
-    void Start()
+    private float _damage;
+
+    public void Init(float damage, float scale)
     {
-        Destroy(this,0.1f);
+        _damage = damage;
     }
 
     void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject.CompareTag("Enemy"))
         {
-           collision.gameObject.GetComponent<EnemyPrefab>().TakeDamage(damage);
+           collision.gameObject.GetComponent<EnemyPrefab>().TakeDamage(_damage);
         }
     }
 }

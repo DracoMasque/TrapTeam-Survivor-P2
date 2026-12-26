@@ -100,11 +100,12 @@ public class Epee : Arme
     public override void Amelioration()
     {
         damage += damage * pourcentageDamage / 100 ;
+        swordRotationAnchor.GetComponentInChildren<EpeeDamage>().Init(damage);
         float pourcentageScale = 1f + (pourcentageScaleB / 100f);
 
         float newSpriteSizeX = sr.size.x * pourcentageScale;
         float newColSizeX = col.size.x* pourcentageScale;
-        float newColOffsetX = 1.76f + (1.76f - newColSizeX)/2f;
+        float newColOffsetX = 1.76f + (1.76f + newColSizeX)/2f;
         
         var incr = sr.size*pourcentageScale - sr.size ;
         sr.size = new Vector2(newSpriteSizeX, 2.8f);

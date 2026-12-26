@@ -233,13 +233,13 @@ MonoBehaviour:
     value: 0
   spawnRatioBase:
   - key: 1
-    value: 0
+    value: 31
   - key: 2
-    value: 0
+    value: 7
   - key: 3
-    value: 0
+    value: 31
   - key: 4
-    value: 0
+    value: 31
   spawnRatio:
   - key: 1
     value: 0
@@ -249,6 +249,13 @@ MonoBehaviour:
     value: 0
   - key: 4
     value: 0
+  descLevelsElements:
+  - key: 1
+    value:
+    - "Niveau 1 : augmente de 20% les d\xE9gat de feu"
+    - 'Niveau 1 : augmente de 20%
+
+      Niveau 2 : vous pouvez infliger l''effet enflamer'
   elementDominant: 0
 --- !u!1001 &2681948118852174361
 PrefabInstance:

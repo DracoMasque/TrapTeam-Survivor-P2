@@ -88,63 +88,70 @@ public class ElementManager : MonoBehaviour
         {4, 60},
     };
 
-    [SerializeField] public Dictionary<Elements, List<string>> descLevelsElements =
+    private static List<string> feuDesc = new List<string>
+    {
+
+        "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat de feu",
+        "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat de feu\n" +
+        "Niveau 2 : vous pouvez infliger l'effet enflamer au ennemies toucher",
+        "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat de feu\n" +
+        "Niveau 2 : vous pouvez infliger l'effet enflamer au ennemies toucher\n" +
+        "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat de feu\n",
+        "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat de feu\n" +
+        "Niveau 2 : vous pouvez infliger l'effet enflamer au ennemies toucher\n" +
+        "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat de feu\n" +
+        "Niveau 4 : augmente de " + elementBonusLevels[4] + "% les dégat de feu"
+
+    };
+    private static List<string> glaceDesc = new List<string>
+    {
+
+        "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat de glace",
+        "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat de glace\n" +
+        "Niveau 2 : vous pouvez infliger l'effet gel au ennemies toucher",
+        "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat de glace\n" +
+        "Niveau 2 : vous pouvez infliger l'effet gel au ennemies toucher\n" +
+        "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat de glace\n",
+        "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat de glace\n" +
+        "Niveau 2 : vous pouvez infliger l'effet gel au ennemies toucher\n" +
+        "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat de glace\n" +
+        "Niveau 4 : augmente de " + elementBonusLevels[4] + "% les dégat de glace"
+
+    };
+    private static List<string> natureDesc = new List<string>
+    {
+        "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat de nature",
+        "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat de nature\n" +
+        "Niveau 2 : vous pouvez infliger l'effet confusion au ennemies toucher",
+        "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat de nature\n" +
+        "Niveau 2 : vous pouvez infliger l'effet confusion au ennemies toucher\n" +
+        "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat de nature\n",
+        "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat de nature\n" +
+        "Niveau 2 : vous pouvez infliger l'effet confusion au ennemies toucher\n" +
+        "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat de nature\n" +
+        "Niveau 4 : augmente de " + elementBonusLevels[4] + "% les dégat de nature"
+    };
+    private static List<string> mauditDesc = new List<string>
+    {
+        "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat maudit",
+        "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat maudit\n" +
+        "Niveau 2 : vous pouvez infliger l'effet partage de dégat au ennemies toucher",
+        "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat maudit\n" +
+        "Niveau 2 : vous pouvez infliger l'effet partage de dégat au ennemies toucher\n" +
+        "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat maudit\n",
+        "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat maudit\n" +
+        "Niveau 2 : vous pouvez infliger l'effet partage de dégat au ennemies toucher\n" +
+        "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat maudit\n" +
+        "Niveau 4 : augmente de " + elementBonusLevels[4] + "% les dégat maudit"
+    };
+
+    [SerializeField] public Dictionary<Elements, List<string>> descriptionLevelsElements =
         new Dictionary<Elements, List<string>>()
         {
-            {
-                Elements.Feu, new List<string>()
-                {
-                    "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat de feu",
-                    "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat de feu\n" +
-                    "Niveau 2 : vous pouvez infliger l'effet enflamer au ennemies toucher",
-                    "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat de feu\n" +
-                    "Niveau 2 : vous pouvez infliger l'effet enflamer au ennemies toucher\n" +
-                    "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat de feu\n",
-                    "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat de feu\n" +
-                    "Niveau 2 : vous pouvez infliger l'effet enflamer au ennemies toucher\n" +
-                    "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat de feu\n" +
-                    "Niveau 4 : augmente de " + elementBonusLevels[4] + "% les dégat de feu"
-                }
-            },
-            { Elements.Glace, new List<string>()
-            {
-                "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat de glace",
-                "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat de glace\n" +
-                "Niveau 2 : vous pouvez infliger l'effet gel au ennemies toucher",
-                "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat de glace\n" +
-                "Niveau 2 : vous pouvez infliger l'effet gel au ennemies toucher\n" +
-                "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat de glace\n",
-                "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat de glace\n" +
-                "Niveau 2 : vous pouvez infliger l'effet gel au ennemies toucher\n" +
-                "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat de glace\n" +
-                "Niveau 4 : augmente de " + elementBonusLevels[4] + "% les dégat de glace"
-            } },
-            { Elements.Nature, new List<string>()
-            {
-                "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat de nature",
-                "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat de nature\n" +
-                "Niveau 2 : vous pouvez infliger l'effet confusion au ennemies toucher",
-                "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat de nature\n" +
-                "Niveau 2 : vous pouvez infliger l'effet confusion au ennemies toucher\n" +
-                "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat de nature\n",
-                "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat de nature\n" +
-                "Niveau 2 : vous pouvez infliger l'effet confusion au ennemies toucher\n" +
-                "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat de nature\n" +
-                "Niveau 4 : augmente de " + elementBonusLevels[4] + "% les dégat de nature"
-            } },
-            { Elements.Maudit, new List<string>()
-            {
-                "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat maudit",
-                "Niveau 1 : augmente de " + elementBonusLevels[1] + "% les dégat maudit\n" +
-                "Niveau 2 : vous pouvez infliger l'effet partage de dégat au ennemies toucher",
-                "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat maudit\n" +
-                "Niveau 2 : vous pouvez infliger l'effet partage de dégat au ennemies toucher\n" +
-                "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat maudit\n",
-                "Niveau 1 : augmente de " + elementBonusLevels[2] + "% les dégat maudit\n" +
-                "Niveau 2 : vous pouvez infliger l'effet partage de dégat au ennemies toucher\n" +
-                "Niveau 3 : augmente de " + elementBonusLevels[3] + "% les dégat maudit\n" +
-                "Niveau 4 : augmente de " + elementBonusLevels[4] + "% les dégat maudit"
-            } },
+            { Elements.Feu, feuDesc },
+            { Elements.Glace, glaceDesc },
+            { Elements.Nature, natureDesc },
+            { Elements.Maudit, mauditDesc }
         };
     
 

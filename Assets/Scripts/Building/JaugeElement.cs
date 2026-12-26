@@ -71,7 +71,7 @@ public class JaugeElement : MonoBehaviour
             elementNameText.text = ElementManager.instance.elementDominant.ToString();
             if (ElementManager.instance.elementLevels[ElementManager.instance.elementDominant] != 0)
             {
-                elementDescText.text = ElementManager.instance.descLevelsElements[ElementManager.instance.elementDominant]
+                elementDescText.text = ElementManager.instance.descriptionLevelsElements[ElementManager.instance.elementDominant]
                     [ElementManager.instance.elementLevels[ElementManager.instance.elementDominant]-1];
             }
             
