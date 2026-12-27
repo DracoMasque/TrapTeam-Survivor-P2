@@ -11,6 +11,7 @@ public class Epee : Arme
     public int pourcentageDamage = 10;
     public int pourcentageScaleB = 10;
     private Vector2 scale;
+    public GameObject hitbox;
 
     private BoxCollider2D col;
     private SpriteRenderer sr;
@@ -104,13 +105,14 @@ public class Epee : Arme
         float pourcentageScale = 1f + (pourcentageScaleB / 100f);
 
         float newSpriteSizeX = sr.size.x * pourcentageScale;
-        float newColSizeX = col.size.x* pourcentageScale;
-        float newColOffsetX = 1.76f + (1.76f + newColSizeX)/2f;
+        /*float newColSizeX = col.size.x + (sr.size.x * (pourcentageScaleB / 100f)) /*col.size.x * pourcentageScale#1#;
+        float newColOffsetX = col.offset.x + (sr.size.x * (pourcentageScaleB / 100f)) /*col.offset.x * pourcentageScale#1#/*1.76f + (1.76f - newColSizeX)/2f#1#;*/
         
         var incr = sr.size*pourcentageScale - sr.size ;
         sr.size = new Vector2(newSpriteSizeX, 2.8f);
-        col.size = new Vector2(newColSizeX, 0.67f);
-        col.offset = new Vector2(newColOffsetX, 0);
+        /*col.size = new Vector2(newColSizeX, 0.67f);
+        col.offset = new Vector2(newColOffsetX, 0);*/
+        hitbox.transform.localScale = new Vector3(newSpriteSizeX + (sr.size.x * (pourcentageScaleB / 100f)), 1, 1);
 
         GetComponent<SpriteRenderer>().size += incr * 2;
         GetComponent<CircleCollider2D>().radius += incr.x;

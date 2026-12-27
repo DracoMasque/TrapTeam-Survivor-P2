@@ -1666,6 +1666,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 20b8114b48c4ed54d91c931e86ffb4f1, type: 3}
+--- !u!4 &1308592241 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1417790707471246180, guid: 8bb3f1914be5aa1449e53fd570c9cc44, type: 3}
+  m_PrefabInstance: {fileID: 4975189499985229357}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &1333852939 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7043177997608987741, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
@@ -1718,9 +1723,9 @@ PrefabInstance:
       propertyPath: m_Name
       value: ArmeEpee
       objectReference: {fileID: 0}
-    - target: {fileID: 6796493465477310130, guid: 3ce0293d3844d3946a82a9ccace74d57, type: 3}
-      propertyPath: m_SpriteTilingProperty.newSize.x
-      value: 2.8
+    - target: {fileID: 5909026551719737472, guid: 3ce0293d3844d3946a82a9ccace74d57, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8500075180551013892, guid: 3ce0293d3844d3946a82a9ccace74d57, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1787,6 +1792,11 @@ Transform:
 BoxCollider2D:
   m_CorrespondingSourceObject: {fileID: 4772544899496093354, guid: 10962fe418865644da36283a1f5debe0, type: 3}
   m_PrefabInstance: {fileID: 6204502937491839771}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1739181893 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 535545321147502880, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
+  m_PrefabInstance: {fileID: 2008134254}
   m_PrefabAsset: {fileID: 0}
 --- !u!114 &1876391816 stripped
 MonoBehaviour:
@@ -2052,6 +2062,10 @@ PrefabInstance:
       propertyPath: 'armeList.Array.data[1]'
       value: 
       objectReference: {fileID: 895280551}
+    - target: {fileID: 7846402654184593993, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
+      propertyPath: m_SpriteTilingProperty.drawMode
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7862835102043177291, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -2066,6 +2080,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7253330993863474075, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1701788607}
+    - targetCorrespondingSourceObject: {fileID: 535545321147502880, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1308592241}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3095789563922903222, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
       insertIndex: -1
@@ -2259,6 +2276,63 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7a7b2ed7ce804f4886bb33c27b02e31, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelUPPanel
+--- !u!1001 &4975189499985229357
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1739181893}
+    m_Modifications:
+    - target: {fileID: 1417790707471246180, guid: 8bb3f1914be5aa1449e53fd570c9cc44, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417790707471246180, guid: 8bb3f1914be5aa1449e53fd570c9cc44, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417790707471246180, guid: 8bb3f1914be5aa1449e53fd570c9cc44, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417790707471246180, guid: 8bb3f1914be5aa1449e53fd570c9cc44, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417790707471246180, guid: 8bb3f1914be5aa1449e53fd570c9cc44, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417790707471246180, guid: 8bb3f1914be5aa1449e53fd570c9cc44, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417790707471246180, guid: 8bb3f1914be5aa1449e53fd570c9cc44, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417790707471246180, guid: 8bb3f1914be5aa1449e53fd570c9cc44, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417790707471246180, guid: 8bb3f1914be5aa1449e53fd570c9cc44, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1417790707471246180, guid: 8bb3f1914be5aa1449e53fd570c9cc44, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8325371538867743856, guid: 8bb3f1914be5aa1449e53fd570c9cc44, type: 3}
+      propertyPath: m_Name
+      value: BaguetteMagiqueV2
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 8bb3f1914be5aa1449e53fd570c9cc44, type: 3}
 --- !u!1001 &5757881280253571012
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2470,7 +2544,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5620833959485257379, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8009231335495671721, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
       propertyPath: paused

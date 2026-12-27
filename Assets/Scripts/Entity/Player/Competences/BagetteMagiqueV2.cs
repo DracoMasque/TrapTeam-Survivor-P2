@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class BagetteMagiqueV2 : Arme
 {
+    public Cooldown timer;
     [Header("Ray parameters")]
     public Cooldown rayTimer;
     public float rayDuration;
@@ -12,6 +13,7 @@ public class BagetteMagiqueV2 : Arme
     [Header("Upgrade Stats")]
     public float rayScalePourcentage;
     public float damagePourcentage;
+    public float durationPourcentage;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,6 +35,7 @@ public class BagetteMagiqueV2 : Arme
     {
         transform.localRotation = Quaternion.Euler(0, 0, Random.Range(0, 361));
         currentRay = Instantiate(rayPrefabs, transform.position, transform.rotation, transform);
+        rayTimer.Play();
     }
 
     void DestroyRay()
@@ -43,6 +46,10 @@ public class BagetteMagiqueV2 : Arme
 
     public override void Amelioration()
     {
+        damage *= 1 + (damagePourcentage / 100f);
+        rayDuration *= 1 + (durationPourcentage / 100f);
+        rayTimer.maxCooldownTime = rayDuration;
         
+        rayScale *= 1 + (rayScalePourcentage / 100f);
     }
 }
