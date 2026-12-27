@@ -111,7 +111,7 @@ public class EnemyPrefab : MonoBehaviour
             if (etat != null && etat.GetComponent<Confusion>())
             {
                 print("Prefab attacking enemy");
-                closestEnemy.GetComponent<EnemyPrefab>().TakeDamage(damage);
+                closestEnemy.GetComponent<EnemyPrefab>().TakeDamage((attack * (1 + (damage / 100))));
                 //currentHealth -= Mathf.Ceil((attack * (1 + (damage / 100))) * (1 - (Controlleur.instance.defense / 100)));
             }
             else
@@ -136,8 +136,7 @@ public class EnemyPrefab : MonoBehaviour
                   }
                   if (!negate)
                   {
-                      playerControlleur.currentHealth -=
-                          Mathf.Round((attack * (1 + (damage / 100))) * (1 - (Controlleur.instance.defense / 100)));
+                      playerControlleur.TakeDamage(damage);
                   }  
                 }
                  

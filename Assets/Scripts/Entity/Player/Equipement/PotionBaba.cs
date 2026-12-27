@@ -12,13 +12,14 @@ public class PotionBaba : Equipement
     
     public void OnMaxCritChanceChange(Controlleur player)
     {
-        appliedMod = Mathf.Ceil((player.critChance - player.oldModCritChance) * (modifier / 100));
+        appliedMod = Mathf.Ceil((player.baseCritChance) * (modifier / 100));
         
         player.modCritChance += appliedMod;
     }
     
-    public override void LetGoEquipement(Controlleur player)
+    public new void LetGoEquipement(Controlleur player)
     {
+        base.LetGoEquipement(player);
         Destroy(gameObject);
         player.RedoCritChanceMod();
     }

@@ -24,6 +24,7 @@ public class BasicBullet : MonoBehaviour
     }
     void Update()
     {
+        if (GameManager.instance.paused) return;
         transform.position += direction * (speed * Time.deltaTime);
     }
 

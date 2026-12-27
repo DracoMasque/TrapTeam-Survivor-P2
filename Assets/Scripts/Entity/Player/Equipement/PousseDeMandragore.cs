@@ -11,8 +11,9 @@ public class PousseDeMandragore : Equipement
     {
         OnEnemyHealDropRateChanged();
     }
-    public override void LetGoEquipement(Controlleur player)
+    public new void LetGoEquipement(Controlleur player)
     {
+        base.LetGoEquipement(player);
         OnEnemyHealDropRateChanged();
         Destroy(gameObject);
     }

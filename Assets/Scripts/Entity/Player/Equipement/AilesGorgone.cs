@@ -9,8 +9,9 @@ public class AilesGorgone : Equipement
     private List<Rigidbody2D> enemies = new List<Rigidbody2D>();
     public override void OnPickUp(Controlleur player) {}
 
-    public override void LetGoEquipement(Controlleur player)
+    public new void LetGoEquipement(Controlleur player)
     {
+        base.LetGoEquipement(player);
         Destroy(gameObject);
     }
 

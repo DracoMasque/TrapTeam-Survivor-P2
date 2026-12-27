@@ -12,13 +12,14 @@ public class SabotsCentaures : Equipement
 
     public void OnMaxSpeedChange(Controlleur player)
     {
-        appliedMod = Mathf.Ceil((player.speed - player.oldModSpeedTrap) * (modifier / 100));
+        appliedMod = Mathf.Ceil((player.baseSpeed) * (modifier / 100));
         
         player.modSpeedTrap += appliedMod;
     }
 
-    public override void LetGoEquipement(Controlleur player)
+    public new void LetGoEquipement(Controlleur player)
     {
+        base.LetGoEquipement(player);
         Destroy(gameObject);
         player.RedoSpeedMod();
     }

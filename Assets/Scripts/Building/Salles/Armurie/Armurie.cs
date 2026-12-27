@@ -19,7 +19,7 @@ public class Armurie : MonoBehaviour
 
     void Update()
     {
-        if (playerIn && PlayerBuilding.instance.numberMaterial != PlayerBuilding.instance.requarieredMaterial &&
+        if (playerIn && PlayerBuilding.instance.numberMaterial != PlayerBuilding.instance.requiredMaterial &&
             openArmurie.triggered)
         {
             OpenArmurie();

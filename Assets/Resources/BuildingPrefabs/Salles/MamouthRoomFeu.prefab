@@ -244,7 +244,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 388ca2f40e912864d97aa8678f5e36ae, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cooldown
-  autoStart: 1
+  autoStart: 0
   _canStart: 0
   loop: 1
   maxCooldownTime: 120

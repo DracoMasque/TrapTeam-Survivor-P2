@@ -2,14 +2,14 @@ using System;
 using System.Collections.Generic;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class Epee : Arme
 {
     private List<EnemyPrefab> enemies = new List<EnemyPrefab>();
-    private Cooldown timer;
+    [FormerlySerializedAs("speed")] public float swordSpeed = 0.7f;
     public int pourcentageDamage = 10;
     public int pourcentageScaleB = 10;
-    public float speed = 2;
     private Vector2 scale;
 
     private BoxCollider2D col;
@@ -19,7 +19,7 @@ public class Epee : Arme
 
     void Start()
     {
-        timer = GetComponent<Cooldown>();
+        base.Start();
         timer.OnTimeout = ArmeEpeeAttack;
         scale = transform.localScale;
         swordRotationAnchor.GetComponentInChildren<EpeeDamage>().Init(damage);
@@ -73,22 +73,39 @@ public class Epee : Arme
             rotationTween.Kill();
         }
         swordRotationAnchor.eulerAngles = new Vector3(0, 0, angle.z - 90f);
-        rotationTween = swordRotationAnchor.DORotate(angle, 1f/speed);
+        rotationTween = swordRotationAnchor.DORotate(angle, 1f/swordSpeed);
         rotationTween.onComplete += () =>
         {
             rotationTween.Kill();
             swordRotationAnchor.gameObject.SetActive(false);
         };
+        /*swordRotationAnchor.gameObject.SetActive(true);
+        var angleZ =  Math.Atan2(swordRotationAnchor.position.y - point1.y, swordRotationAnchor.position.x - point1.x);
+        var angle = new Vector3(0, 0, Mathf.Rad2Deg *(float)angleZ + 180f + 45f);
+        
+        if (rotationTween != null)
+        {
+            rotationTween.Kill();
+        }
+        //swordRotationAnchor.eulerAngles = new Vector3(0, 0, angle.z - 90f);
+        rotationTween = swordRotationAnchor.DORotate(angle, 1f/attSpeed);
+        print(1f/attSpeed);
+        rotationTween.onComplete += () =>
+        {
+            print("hello???");
+            swordRotationAnchor.gameObject.SetActive(false);
+        };*/
     }
     
     public override void Amelioration()
     {
         damage += damage * pourcentageDamage / 100 ;
+        swordRotationAnchor.GetComponentInChildren<EpeeDamage>().Init(damage);
         float pourcentageScale = 1f + (pourcentageScaleB / 100f);
 
         float newSpriteSizeX = sr.size.x * pourcentageScale;
         float newColSizeX = col.size.x* pourcentageScale;
-        float newColOffsetX = 1.76f + (1.76f - newColSizeX)/2f;
+        float newColOffsetX = 1.76f + (1.76f + newColSizeX)/2f;
         
         var incr = sr.size*pourcentageScale - sr.size ;
         sr.size = new Vector2(newSpriteSizeX, 2.8f);

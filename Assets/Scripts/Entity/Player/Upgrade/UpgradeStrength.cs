@@ -6,7 +6,7 @@ public class UpgradeStrength : Upgrade
     {
         if (!player.alreadyBoosted)
         {
-            player.damage += Mathf.Ceil((player.damage - player.oldModDamage) * (modifier / 100f));
+            player.damage += Mathf.Ceil((player.baseDamage) * (modifier / 100f));
         }
         else
         {

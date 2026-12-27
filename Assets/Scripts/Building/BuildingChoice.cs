@@ -65,6 +65,6 @@ public class BuildingChoice : MonoBehaviour
         groupement.transform.SetLocalPositionAndRotation(new Vector3(0,0,0), building.cellIndicator.transform.localRotation);
         sallePossibleChoice.Clear();
         formePossibleChoice.Clear();
-        gameObject.transform.GetChild(0).gameObject.SetActive(false);
+        gameObject.transform.GetChild(1).gameObject.SetActive(false);
     }
 }

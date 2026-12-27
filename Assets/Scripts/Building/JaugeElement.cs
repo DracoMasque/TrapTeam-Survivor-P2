@@ -39,6 +39,9 @@ public class JaugeElement : MonoBehaviour
         {4, null}
     };
     
+    public TextMeshProUGUI elementNameText;
+    public TextMeshProUGUI elementDescText;
+    
     void Start()
     {
         instance = this;
@@ -52,6 +55,26 @@ public class JaugeElement : MonoBehaviour
             elementJauge[e].value = ElementManager.instance.elementRatios[e];
             RefreshLevel(elements);
             RefreshFrame(elements);
+        }
+        RefreshInfo();
+    }
+
+    private void RefreshInfo()
+    {
+        if (ElementManager.instance.elementDominant == Elements.None)
+        {
+            elementNameText.text = "Aucun";
+            elementDescText.text = "";
+        }
+        else
+        {
+            elementNameText.text = ElementManager.instance.elementDominant.ToString();
+            if (ElementManager.instance.elementLevels[ElementManager.instance.elementDominant] != 0)
+            {
+                elementDescText.text = ElementManager.instance.descriptionLevelsElements[ElementManager.instance.elementDominant]
+                    [ElementManager.instance.elementLevels[ElementManager.instance.elementDominant]-1];
+            }
+            
         }
     }
     

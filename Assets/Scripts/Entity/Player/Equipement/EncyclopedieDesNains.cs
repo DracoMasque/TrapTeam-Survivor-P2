@@ -12,8 +12,9 @@ public class EncyclopedieDesNains : Equipement
         if (_baseDropRate == 0) _baseDropRate = rareEnemyDrop.dropRate;
         OnMaterialDropRateChanged();
     }
-    public override void LetGoEquipement(Controlleur player)
+    public new void LetGoEquipement(Controlleur player)
     {
+        base.LetGoEquipement(player);
         OnMaterialDropRateChanged();
         Destroy(gameObject);
     }

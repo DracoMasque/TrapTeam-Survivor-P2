@@ -16,13 +16,14 @@ public class SangHydre : Equipement
     public void OnMaxHealthChange(Controlleur player)
     {
         
-        appliedMod = Mathf.Ceil((player.health - player.oldModHealth) * (modifier / 100));
+        appliedMod = Mathf.Ceil((player.baseHealth) * (modifier / 100));
         
         player.modHealth += appliedMod;
     }
 
-    public override void LetGoEquipement(Controlleur player)
+    public new void LetGoEquipement(Controlleur player)
     {
+        base.LetGoEquipement(player);
         Destroy(gameObject);
         player.RedoHealthMod();
     }

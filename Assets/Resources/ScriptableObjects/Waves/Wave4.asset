@@ -25,5 +25,5 @@ MonoBehaviour:
   - key: 4
     value:
     - {fileID: 4113786732323820682, guid: 93950fd567797524e8ec8a0ce5d736f2, type: 3}
-  time: 225
+  time: 180
   spawnRate: 2

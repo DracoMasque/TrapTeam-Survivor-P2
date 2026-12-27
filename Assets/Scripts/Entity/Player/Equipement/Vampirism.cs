@@ -17,8 +17,9 @@ public class Vampirism : Equipement
         return;
     }
 
-    public override void LetGoEquipement(Controlleur player)
+    public new void LetGoEquipement(Controlleur player)
     {
+        base.LetGoEquipement(player);
         Destroy(gameObject);
     }
     

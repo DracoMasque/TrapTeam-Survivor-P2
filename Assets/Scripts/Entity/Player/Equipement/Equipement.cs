@@ -14,6 +14,9 @@ public abstract class Equipement : MonoBehaviour
 
     public abstract void EquipementAction();
 
-    public abstract void LetGoEquipement(Controlleur player);
+    public virtual void LetGoEquipement(Controlleur player)
+    {
+        PlayerEquiment.instance.equipements.Remove(this);
+    }
 
 }

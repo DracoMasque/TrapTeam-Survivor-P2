@@ -16,7 +16,7 @@ public class GameManager : MonoBehaviour
     public GameObject endGameScreen;
         
     [Range(1f, 100f)] public float etatsChance;
-    private Dictionary<Elements, GameObject> etats = new Dictionary<Elements, GameObject>()
+    [SerializeField] public Dictionary<Elements, GameObject> etats = new Dictionary<Elements, GameObject>()
     {
         { Elements.Feu, null },
         { Elements.Glace, null },
@@ -47,7 +47,6 @@ public class GameManager : MonoBehaviour
             if (currentWave.enemies.Count > 0)
             {
                 // ReSharper disable once Unity.PerformanceCriticalCodeInvocation
-                print("Broadcast");
                 BroadcastMessage("ChangeEnemy", nextWave.enemies);
             }
         }
@@ -62,16 +61,13 @@ public class GameManager : MonoBehaviour
     private void NextWave()
     {
         WaveScriptable newWave = currentWave;
-        newWave.time = timer.maxCooldownTime;
         
         foreach (WaveScriptable wave in waves)
         {
-            
+            print(nextWave.time);
             if (wave.time < nextWave.time)
             {
                 nextWave = wave;
-                print(wave.time + " >= " + nextWave.time);
-                print("change to wave " + wave);
                 return;
             }
         }
@@ -80,9 +76,10 @@ public class GameManager : MonoBehaviour
     
     public void GetEtats(EnemyPrefab enemy, Elements element)
     {
-        if (etatsChance <= Random.Range(0f, 101f) && ElementManager.instance.elementLevels[element] > 0)
+        if (etats.Count <= 0) return; //Je recevais le msg d'erreur "The Object you want to instantiate is null" jsp si ct normal mais dcp j'ai ajouté cette ligne
+        if (etatsChance <= Random.Range(0f, 101f) && ElementManager.instance.elementLevels[element] > 1)
         {
-            GameObject etatInstace = Instantiate(etats[element], enemy.transform, true);
+            GameObject etatInstace = Instantiate(etats[element], enemy.transform);
             enemy.etat = etatInstace.GetComponent<Etat>();
             etatInstace.GetComponent<Etat>().StartEtat();
         }

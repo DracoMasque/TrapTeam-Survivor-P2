@@ -12,13 +12,14 @@ public class EssenceVelociraptor : Equipement
     
     public void OnMaxDamageFreqChange(Controlleur player)
     {
-        appliedMod = Mathf.Ceil((player.damageFreq - player.OldModDamageFreq) * (modifier / 100));
+        appliedMod = Mathf.Ceil((player.baseSpeed) * (modifier / 100));
         
         player.modDamageFreq += appliedMod;
     }
     
-    public override void LetGoEquipement(Controlleur player)
+    public new void LetGoEquipement(Controlleur player)
     {
+        base.LetGoEquipement(player);
         Destroy(gameObject);
         player.RedoDamageFreqMod();
     }

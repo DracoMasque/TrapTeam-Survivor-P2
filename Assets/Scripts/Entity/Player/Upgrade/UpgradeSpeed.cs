@@ -6,7 +6,7 @@ public class UpgradeSpeed : Upgrade
     {
         if (!player.alreadyBoosted)
         {
-            float toAdd = Mathf.Ceil((player.speed - player.oldModSpeedTrap) * (modifier / 100f));
+            float toAdd = Mathf.Ceil((player.baseSpeed) * (modifier / 100f));
             player.speed += toAdd;
         }
         else

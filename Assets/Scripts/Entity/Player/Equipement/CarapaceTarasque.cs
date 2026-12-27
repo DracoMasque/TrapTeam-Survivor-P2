@@ -12,13 +12,14 @@ public class CarapaceTarasque : Equipement
 
     public void OnMaxDefenseChange(Controlleur player)
     {
-        appliedMod = Mathf.Ceil((player.defense - player.oldmodDefense) * (modifier / 100));
+        appliedMod = Mathf.Ceil((player.baseDefense) * (modifier / 100));
         
         player.modDefense += appliedMod;
     }
 
-    public override void LetGoEquipement(Controlleur player)
+    public new void LetGoEquipement(Controlleur player)
     {
+        base.LetGoEquipement(player);
         Destroy(gameObject);
         player.RedoDefenseMod();
     }
