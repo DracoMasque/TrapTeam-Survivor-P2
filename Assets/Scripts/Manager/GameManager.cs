@@ -14,6 +14,8 @@ public class GameManager : MonoBehaviour
     private Cooldown timer;
     public bool paused = false;
     public GameObject endGameScreen;
+    public AudioSource musicFin;
+    public AudioSource musicFond;
         
     [Range(1f, 100f)] public float etatsChance;
     [SerializeField] public Dictionary<Elements, GameObject> etats = new Dictionary<Elements, GameObject>()
@@ -56,6 +58,8 @@ public class GameManager : MonoBehaviour
     {
         endGameScreen.SetActive(true);
         paused = true;
+        musicFond.Pause();
+        musicFin.Play();
     }
     
     private void NextWave()

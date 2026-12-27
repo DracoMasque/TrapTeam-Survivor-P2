@@ -14,6 +14,11 @@ using UnityEngine.UI;
 public class Controlleur : MonoBehaviour
 {
     public static Controlleur instance;
+
+    public AudioSource musicMort;
+    public AudioSource musicFond;
+    public AudioSource sdDeplacement;
+    private bool isWalking = false;
     
     private GameManager gameManager;
     private Rigidbody2D rb;
@@ -131,25 +136,44 @@ public class Controlleur : MonoBehaviour
         if (Math.Abs(moveInput.x) > 0 || Math.Abs(moveInput.y) > 0)
         {
             playerAnimator.SetBool("Walking", true);
+            isWalking = false;
         }
         else if (moveInput == Vector2.zero)
         {
             playerAnimator.SetBool("Walking", false);
+            isWalking = true;
         }
         
         if (currentHealth <= 0)
         {
             playerAnimator.SetBool("Walking", false);
             GameManager.instance.endGameScreen.SetActive(true);
+            musicFond.Pause();
+            musicMort.Play();
             gameManager.paused = true;
+            
+        }
+       
+    }
+
+    void IsWalking()
+    {
+        if (isWalking == true)
+        {
+            sdDeplacement.Play();
+        }
+
+        if (isWalking == false)
+        {
+            sdDeplacement.Stop();
         }
     }
-  
     public void Move(InputAction.CallbackContext cxt)
     {
         moveInput = cxt.ReadValue<Vector2>();
         if (moveInput != Vector2.zero) oldMoveInput = moveInput;
         playerSprite.flipX = moveInput.x >= 0;
+        IsWalking();
     }
 
     public void Heal(float healAmount)
