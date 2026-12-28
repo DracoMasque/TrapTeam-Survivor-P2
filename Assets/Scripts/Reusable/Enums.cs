@@ -14,6 +14,13 @@ public enum TypeArme
     Range,
 }
 
+public enum ArmeAmelioration
+{
+    Epee,
+    Baguette,
+    Bullet
+}
+
 public enum Elements
 {
     None,

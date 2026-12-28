@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2453681658264870730}
+  - component: {fileID: 1070905882176264843}
   m_Layer: 0
   m_Name: LaserHitBox
   m_TagString: Untagged
@@ -32,6 +33,18 @@ Transform:
   - {fileID: 3871820326638964576}
   m_Father: {fileID: 2547832017590406230}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1070905882176264843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1763007015700322601}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9d1400dbf8ed0c4785f80da1249e3e3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Laser
 --- !u!1 &4937232102314611207
 GameObject:
   m_ObjectHideFlags: 0
@@ -74,7 +87,6 @@ GameObject:
   m_Component:
   - component: {fileID: 2547832017590406230}
   - component: {fileID: 8925249401135218064}
-  - component: {fileID: 2951606608719702694}
   m_Layer: 0
   m_Name: Laser
   m_TagString: Untagged
@@ -158,18 +170,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!114 &2951606608719702694
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7156613709332209159}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a9d1400dbf8ed0c4785f80da1249e3e3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Laser
 --- !u!1 &8303577772894071586
 GameObject:
   m_ObjectHideFlags: 0
@@ -180,9 +180,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3871820326638964576}
   - component: {fileID: 5873510992410489097}
-  - component: {fileID: 3490071099209349262}
   - component: {fileID: 3118648109333100406}
-  - component: {fileID: 7625117555255260984}
   m_Layer: 0
   m_Name: Square
   m_TagString: Untagged
@@ -199,8 +197,8 @@ Transform:
   m_GameObject: {fileID: 8303577772894071586}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.4594, y: -0.007, z: 0}
-  m_LocalScale: {x: 1, y: 0.6840005, z: 1}
+  m_LocalPosition: {x: 0.4774, y: -0.007, z: 0}
+  m_LocalScale: {x: 0.9448, y: 0.6840005, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2453681658264870730}
@@ -251,18 +249,6 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &3490071099209349262
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8303577772894071586}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3b955d09a7c696342b8eb9e73726cbe9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
 --- !u!212 &3118648109333100406
 SpriteRenderer:
   serializedVersion: 3
@@ -323,30 +309,3 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
---- !u!50 &7625117555255260984
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8303577772894071586}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0

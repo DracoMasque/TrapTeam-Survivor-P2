@@ -46,10 +46,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2bec44ebc74423b4da575ce6d299a6a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BagetteMagiqueV2
-  name: 
+  name: Baguette Magique
   description: 
   image: {fileID: 0}
-  damage: 10
+  damage: 3
   rarity: 0
   type: 2
   attSpeed: 0
@@ -59,9 +59,9 @@ MonoBehaviour:
   rayDuration: 2
   rayPrefabs: {fileID: 4937232102314611207, guid: 3beb2b877bd0aae4094f2c2163266c79, type: 3}
   rayScale: 5
-  rayScalePourcentage: 0
-  damagePourcentage: 0
-  durationPourcentage: 0
+  rayScalePourcentage: 30
+  damagePourcentage: 40
+  durationPourcentage: 20
 --- !u!114 &7738482773052908639
 MonoBehaviour:
   m_ObjectHideFlags: 0

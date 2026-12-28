@@ -4,13 +4,59 @@ using UnityEngine.Serialization;
 
 public class AmeliorationArme : MonoBehaviour
 {
-    [FormerlySerializedAs("ArmeList")] public List<Arme> armeList;
+    public List<List<Arme>> armeList = new List<List<Arme>>();
+    public List<Arme> epee;
+    public List<Arme> bagette;
+    public List<Arme> bullet;
 
     public static AmeliorationArme instance;
 
     void Awake()
     {
         instance = this;
+    }
+
+    void Start()
+    {
+        armeList.Add(epee);
+        armeList.Add(bagette);
+        armeList.Add(bullet);
+    }
+
+    public void AmeliorationOne(ArmeAmelioration category)
+    {
+        switch (category)
+        {
+            case ArmeAmelioration.Epee :
+                foreach (var VARIABLE in epee)
+                {
+                    VARIABLE.Amelioration();
+                }
+                break;
+            case ArmeAmelioration.Baguette :
+                foreach (var VARIABLE in bagette)
+                {
+                    VARIABLE.Amelioration();
+                }
+                break;
+            case ArmeAmelioration.Bullet :
+                foreach (var VARIABLE in bullet)
+                {
+                    VARIABLE.Amelioration();
+                }
+                break;
+        }
+    }
+
+    public void AmeliorationAll()
+    {
+        foreach (var list in armeList)
+        {
+            foreach (var VARIABLE in list)
+            {
+                VARIABLE.Amelioration();
+            }
+        }
     }
     
 }

@@ -143,47 +143,30 @@ public class LevelUPManager : MonoBehaviour
                 equipement.transform.SetParent(_playerEquipment.transform);
                 _playerEquipment.equipements.Add(equipement.GetComponent<Equipement>());
                 equipement.GetComponent<Equipement>().OnPickUp(_playerEquipment.gameObject.GetComponent<Controlleur>());
+                PlayerEquiment.instance.RefeshEquipementsImages();
             }
         }
         else if (armesPossible.Contains(possiblilities[number].GetComponent<Arme>()))
         {
-            bool alreadyHave = false;
-            if (AmeliorationArme.instance.armeList.Count > 0)
+            GameObject armeInstant = Instantiate(possiblilities[number], _playerEquipment.transform.position, _playerEquipment.transform.rotation);
+            Arme armeInstantComponent = armeInstant.GetComponent<Arme>();
+            switch (armeInstantComponent.ameliorationCategorie)
             {
-                for (int i = 0; i < AmeliorationArme.instance.armeList.Count; i++) {
-                    //A changer car je suis pas sûr que je comprends. mais, les armes possibles sont a 2 et c'est possible que amrlist soit a 1 ou 2, donc armList[i] fait tt casser
-                
-                    if (AmeliorationArme.instance.armeList[i].armeID == possiblilities[number].GetComponent<Arme>().armeID)
-                    {
-                        alreadyHave = true;
-                        break;
-                    }
-                    
-                }
+                case ArmeAmelioration.Epee : AmeliorationArme.instance.epee.Add(armeInstant.GetComponent<Arme>());
+                    break;
+                case ArmeAmelioration.Baguette :
+                    AmeliorationArme.instance.bagette.Add(armeInstant.GetComponent<Arme>());
+                    break;
+                case ArmeAmelioration.Bullet : AmeliorationArme.instance.bullet.Add(armeInstant.GetComponent<Arme>());
+                    break;
             }
-            if (alreadyHave)
-            {
-                switch (possiblilities[number].GetComponent<Arme>().type)
-                { 
-                                
-                    case TypeArme.Aura : _playerEquipment.gameObject.transform.GetChild(1).transform.GetComponentInChildren<Arme>().Amelioration();
-                        break;
-                    case TypeArme.Range : _playerEquipment.gameObject.transform.GetChild(2).transform.GetComponentInChildren<Arme>().Amelioration();
-                        break;
-                }
-            }
-            else
-            {
-                GameObject armeInstant = Instantiate(possiblilities[number], _playerEquipment.transform.position, _playerEquipment.transform.rotation);
-                AmeliorationArme.instance.armeList.Add(armeInstant.GetComponent<Arme>());
-                switch (possiblilities[number].GetComponent<Arme>().type)
-                { 
-                                
-                    case TypeArme.Aura : armeInstant.gameObject.transform.SetParent(_playerEquipment.transform.GetChild(1).transform);
-                        break;
-                    case TypeArme.Range : armeInstant.gameObject.transform.SetParent(_playerEquipment.transform.GetChild(2).transform);
-                        break;
-                }
+            
+            switch (armeInstantComponent.type)
+            { 
+                case TypeArme.Aura : armeInstant.gameObject.transform.SetParent(_playerEquipment.transform.GetChild(1).transform);
+                    break;
+                case TypeArme.Range : armeInstant.gameObject.transform.SetParent(_playerEquipment.transform.GetChild(2).transform);
+                    break;
             }
         }
         else if (upgradesPossible.Contains(possiblilities[number].GetComponent<Upgrade>()))

@@ -40,9 +40,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 3959840853756025120}
   - {fileID: 7253330993863474075}
   - {fileID: 535545321147502880}
-  - {fileID: 3959840853756025120}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2399822651837354475
@@ -460,6 +460,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerEquiment
   equipements: []
   maxEquipements: 5
+  equipementsImage: []
 --- !u!111 &586012216876611888
 Animation:
   m_ObjectHideFlags: 0

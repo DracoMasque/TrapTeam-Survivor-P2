@@ -308,9 +308,12 @@ public class Controlleur : MonoBehaviour
             }
         }
         damageFreq = baseDamageFreq - modDamageFreq;
-        foreach (Arme arme in AmeliorationArme.instance.armeList)
+        foreach (List<Arme> list in AmeliorationArme.instance.armeList)
         {
-            arme.ChangeSpeed(damageFreq);
+            foreach (Arme e in list)
+            {
+                e.ChangeSpeed(damageFreq);
+            }
         }
     }
 

@@ -447,7 +447,7 @@ MonoBehaviour:
   name: Epee
   description: Attaque a courte distance
   image: {fileID: 49417335881396728, guid: 3f016f48cdf06c04890a90e42e232c71, type: 3}
-  damage: 10
+  damage: 6
   rarity: 0
   type: 0
   attSpeed: 0

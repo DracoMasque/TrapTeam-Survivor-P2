@@ -14,7 +14,7 @@ public class ArmeBullet : Arme
     public float bulletSpeed;
     public int pourcentageDamage = 10;
     public int pourcentageSpeed = 10;
-    private float modAttSpeed;
+    [HideInInspector] public float modAttSpeed;
     
     void Start()
     { 
@@ -74,5 +74,12 @@ public class ArmeBullet : Arme
     private void RedoAttSpeed()
     {
         attSpeed -= modAttSpeed;
+    }
+
+    public override void copyArme(Arme arme, ArmeBullet armeBullet = null, Epee epee = null, BagetteMagiqueV2 bagetteMagique = null)
+    {
+        base.copyArme(arme);
+        
+        if (armeBullet) modAttSpeed = armeBullet.modAttSpeed;
     }
 }
