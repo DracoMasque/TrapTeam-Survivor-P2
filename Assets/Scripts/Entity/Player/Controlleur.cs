@@ -155,7 +155,7 @@ public class Controlleur : MonoBehaviour
     public void Heal(float healAmount)
     {
         previousSlideValue = slideValue;
-        currentHealth += healAmount;
+        currentHealth += Mathf.Ceil(healAmount);
         currentHealth = Mathf.Clamp(currentHealth, 0, health);
         slideValue = currentHealth / health;
         if (currentCoroutine != null) StopCoroutine(currentCoroutine);
@@ -172,7 +172,7 @@ public class Controlleur : MonoBehaviour
         currentCoroutine = StartCoroutine(SliderSlide(previousSlideValue, slideValue, slideDuration));
     }
 
-    public void RedoHealthMod()
+    public void RedoHealthMod(bool isEquipement)
     {
         oldModHealth = modHealth;
         modHealth = 0;
@@ -186,7 +186,12 @@ public class Controlleur : MonoBehaviour
             }
         }
         health = baseHealth + Mathf.Ceil(modHealth);
-        currentHealth += Mathf.Ceil(modHealth);
+        if (!isEquipement)
+        {
+            currentHealth += Mathf.Ceil(modHealth);
+            currentHealth = Mathf.Clamp(currentHealth, 0, health);
+        }
+        
     }
     public void RedoSpeedMod()
     {

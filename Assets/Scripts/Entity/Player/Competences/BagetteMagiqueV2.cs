@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class BagetteMagiqueV2 : Arme
 {
-    public new Cooldown timer;
     [Header("Ray parameters")]
     public Cooldown rayTimer;
     public float rayDuration;
@@ -16,19 +15,13 @@ public class BagetteMagiqueV2 : Arme
     public float durationPourcentage;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected override void Start()
     {
         attSpeed = Controlleur.instance.damageFreq;
         timer.maxCooldownTime = attSpeed;
         timer.OnTimeout = OnTimeout;
         rayTimer.maxCooldownTime = rayDuration;
         rayTimer.OnTimeout = DestroyRay;
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 
     void OnTimeout()
@@ -48,15 +41,16 @@ public class BagetteMagiqueV2 : Arme
     public override void Amelioration()
     {
         damage *= 1 + (damagePourcentage / 100f);
+        damage = Mathf.Ceil(damage);
         rayDuration *= 1 + (durationPourcentage / 100f);
         rayTimer.maxCooldownTime = rayDuration;
         
         rayScale *= 1 + (rayScalePourcentage / 100f);
     }
     
-    public override void copyArme(Arme arme, ArmeBullet armeBullet = null, Epee epee = null, BagetteMagiqueV2 bagetteMagique = null)
+    public override void CopyArme(Arme arme, ArmeBullet armeBullet = null, Epee epee = null, BagetteMagiqueV2 bagetteMagique = null)
     {
-        base.copyArme(arme);
+        base.CopyArme(arme);
 
         if (bagetteMagique)
         {

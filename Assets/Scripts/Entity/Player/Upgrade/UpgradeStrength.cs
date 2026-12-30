@@ -16,4 +16,9 @@ public class UpgradeStrength : Upgrade
         
         player.RedoDamageMod();
     }
+
+    public override string GetDescription()
+    {
+        return description + (Controlleur.instance.damage + Mathf.Ceil(Controlleur.instance.baseDamage * (modifier / 100)));
+    }
 }

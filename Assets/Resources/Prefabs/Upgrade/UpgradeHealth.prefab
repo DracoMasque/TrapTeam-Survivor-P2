@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeHealth
   name: + vie
-  description: augmente la vie de 15%
+  description: 'vie : '
   image: {fileID: 0}
   rarity: 1
   modifier: 15

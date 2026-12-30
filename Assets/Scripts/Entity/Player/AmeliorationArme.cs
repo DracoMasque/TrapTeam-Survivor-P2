@@ -23,6 +23,23 @@ public class AmeliorationArme : MonoBehaviour
         armeList.Add(bullet);
     }
 
+    public bool GetList(ArmeAmelioration category)
+    {
+        switch (category)
+        {
+            case ArmeAmelioration.Epee :
+                if (epee.Count > 0) return true;
+                break;
+            case ArmeAmelioration.Baguette :
+                if (bagette.Count > 0) return true;
+                break;
+            case ArmeAmelioration.Bullet :
+                if (bullet.Count > 0) return true;
+                break;
+        }
+        return false;
+    }
+
     public void AmeliorationOne(ArmeAmelioration category)
     {
         switch (category)

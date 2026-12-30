@@ -12,7 +12,7 @@ public abstract class Arme : MonoBehaviour
     [HideInInspector] public float attSpeed;
     public ArmeAmelioration ameliorationCategorie;
     
-    protected Cooldown timer;
+    [SerializeField] protected Cooldown timer;
     
     public int armeID;
 
@@ -25,7 +25,7 @@ public abstract class Arme : MonoBehaviour
         timer.maxCooldownTime = attSpeed;
     }
 
-    public virtual void copyArme(Arme arme, ArmeBullet armeBullet = null, Epee epee = null, BagetteMagiqueV2 bagetteMagique = null)
+    public virtual void CopyArme(Arme arme, ArmeBullet armeBullet = null, Epee epee = null, BagetteMagiqueV2 bagetteMagique = null)
     {
         damage = arme.damage;
         attSpeed = arme.attSpeed;

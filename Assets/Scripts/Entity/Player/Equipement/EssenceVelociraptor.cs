@@ -12,7 +12,7 @@ public class EssenceVelociraptor : Equipement
     
     public void OnMaxDamageFreqChange(Controlleur player)
     {
-        appliedMod = Mathf.Ceil((player.baseSpeed) * (modifier / 100));
+        appliedMod = (player.baseSpeed) * (modifier / 100);
         
         player.modDamageFreq += appliedMod;
     }
@@ -27,5 +27,10 @@ public class EssenceVelociraptor : Equipement
     public override void EquipementAction()
     {
         return;
+    }
+
+    public override string GetDescription()
+    {
+        return description + (Controlleur.instance.baseDamageFreq + (Controlleur.instance.baseSpeed * (modifier / 100))) + descriptionFin;
     }
 }

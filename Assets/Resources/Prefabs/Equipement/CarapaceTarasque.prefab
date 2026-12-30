@@ -46,6 +46,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CarapaceTarasque
   name: Carapace de tarasque
   description: "Augmente la d\xE9fence de 5 %"
-  image: {fileID: 0}
+  descriptionFin: "\ntemps que vous poss\xE9dez l'\xE9quipement"
+  imageLevelUp: {fileID: 0}
+  imageUI: {fileID: 0}
   rarity: 0
   modifier: 5

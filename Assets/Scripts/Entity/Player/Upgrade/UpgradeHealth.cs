@@ -6,6 +6,11 @@ public class UpgradeHealth : Upgrade
     {
         player.health += Mathf.Ceil((player.baseHealth) * (modifier / 100f));
         player.currentHealth += Mathf.Ceil((player.baseHealth) * (modifier / 100f));
-        player.RedoHealthMod();
+        player.RedoHealthMod(false);
+    }
+    
+    public override string GetDescription()
+    {
+        return description + (Controlleur.instance.health + Mathf.Ceil(Controlleur.instance.baseHealth * (modifier / 100)));
     }
 }

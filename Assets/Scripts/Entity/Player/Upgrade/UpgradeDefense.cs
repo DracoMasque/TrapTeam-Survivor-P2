@@ -7,4 +7,9 @@ public class UpgradeDefense : Upgrade
         player.defense += Mathf.Ceil((player.baseDefense) * (modifier / 100f));
         player.RedoDefenseMod();
     }
+    
+    public override string GetDescription()
+    {
+        return description + (Controlleur.instance.defense + Mathf.Ceil(Controlleur.instance.baseDefense * (modifier / 100)));
+    }
 }

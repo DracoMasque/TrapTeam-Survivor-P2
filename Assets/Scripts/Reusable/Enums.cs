@@ -18,7 +18,8 @@ public enum ArmeAmelioration
 {
     Epee,
     Baguette,
-    Bullet
+    Bullet,
+    All
 }
 
 public enum Elements

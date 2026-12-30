@@ -18,6 +18,8 @@ public class LevelUPManager : MonoBehaviour
     [SerializeField] private LevelUPPanel[] levelUpPanels;
     [SerializeField] private RandomDrop notEquipementDrop;
     [SerializeField] private RandomDrop equipementDrop;
+    [SerializeField] private RandomDrop upgradeDrop;
+    
     [Header("Level Up UI")]
     public GameObject levelUpMenu;
     public TextMeshProUGUI levelTextTemp;
@@ -27,7 +29,9 @@ public class LevelUPManager : MonoBehaviour
     private Equipement[] equipementsPossible;
     [SerializeField] private Arme[] armesPossible;
     private Upgrade[] upgradesPossible;
+    private UpgradeArme[] upgradeArmesPossible;
     private PlayerEquiment _playerEquipment;
+    private AmeliorationArme _playerArme;
     public float slideDuration;
     private float slideValue;
     private float previousSlideValue;
@@ -47,7 +51,9 @@ public class LevelUPManager : MonoBehaviour
         equipementsPossible = Resources.LoadAll<Equipement>("Prefabs/Equipement");
         armesPossible = Resources.LoadAll<Arme>("Prefabs/Competences");
         upgradesPossible = Resources.LoadAll<Upgrade>("Prefabs/Upgrade");
+        upgradeArmesPossible = Resources.LoadAll<UpgradeArme>("Prefabs/AmeliorationArme");
         _playerEquipment = GameObject.FindWithTag("Player").GetComponent<PlayerEquiment>();
+        _playerArme = GameObject.FindWithTag("Player").GetComponent<AmeliorationArme>();
     }
     public void AddXp(float xp)
     {
@@ -109,7 +115,7 @@ public class LevelUPManager : MonoBehaviour
             {
                 case 1: possiblilities.Add(equipementDrop.GetRandomDrop());
                     Equipement equipement = possiblilities[i].GetComponent<Equipement>();
-                    levelUpPanels[i].descriptionText.text = equipement.description;
+                    levelUpPanels[i].descriptionText.text = equipement.GetDescription();
                     levelUpPanels[i].nameText.text = equipement.name;
                     levelUpPanels[i].imagePoint.GetComponent<Image>().sprite = equipement.imageLevelUp;
                     break;
@@ -125,8 +131,34 @@ public class LevelUPManager : MonoBehaviour
                     {
                         Upgrade upgrade = possiblilities[i].GetComponent<Upgrade>();
                         levelUpPanels[i].nameText.text = upgrade.name;
-                        levelUpPanels[i].descriptionText.text = upgrade.description;
+                        levelUpPanels[i].descriptionText.text = upgrade.GetDescription();
                         levelUpPanels[i].imagePoint.GetComponent<Image>().sprite = upgrade.image;
+                    }
+                    break;
+                case 3 :
+                    GameObject upgradeArmeGameObject = upgradeDrop.GetRandomDrop();
+                    UpgradeArme upgradeArme = upgradeArmeGameObject.GetComponent<UpgradeArme>();
+                    if (_playerArme.GetList(upgradeArme.armeAmelioration))
+                    {
+                        possiblilities.Add(upgradeArmeGameObject);
+                        levelUpPanels[i].nameText.text = upgradeArme.name;
+                        switch (upgradeArme.armeAmelioration)
+                        {
+                            case ArmeAmelioration.Epee : Epee epee = _playerArme.epee[0].GetComponent<Epee>();
+                                levelUpPanels[i].descriptionText.text = "Dégats : " + Mathf.Ceil(epee.damage + (epee.damage * epee.pourcentageDamage / 100)) + 
+                                                                        "\nTaille : " + (epee.swordScale.x * (1f + (epee.pourcentageScaleB / 100f)));
+                                break;
+                            case ArmeAmelioration.Baguette : BagetteMagiqueV2 bagette = _playerArme.bagette[0].GetComponent<BagetteMagiqueV2>();
+                                levelUpPanels[i].descriptionText.text = "Dégats : " + Mathf.Ceil(bagette.damage * (1 + (bagette.damagePourcentage / 100f))) +
+                                                                        "\nTaille : " + (bagette.rayScale * (1 + (bagette.rayScalePourcentage / 100f))) + 
+                                                                        "\nDurée : " + (bagette.rayDuration * (1 + (bagette.durationPourcentage / 100f)));
+                                break;
+                            case ArmeAmelioration.Bullet : ArmeBullet bullet = _playerArme.bullet[0].GetComponent<ArmeBullet>();
+                                levelUpPanels[i].descriptionText.text = "Dégats : " + (bullet.damage + (bullet.damage * (bullet.pourcentageDamage / 100))) +
+                                                                        "\nFréquence d'attaque" + (bullet.attSpeed - (bullet.modAttSpeed + (Controlleur.instance.baseDamageFreq *
+                                                                             bullet.pourcentageSpeed)));
+                                break;
+                        }
                     }
                     break;
             }
