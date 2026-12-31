@@ -16,7 +16,7 @@ public class SangHydre : Equipement
     public void OnMaxHealthChange(Controlleur player)
     {
         
-        appliedMod = Mathf.Ceil((player.baseHealth) * (modifier / 100));
+        appliedMod = Mathf.Ceil((player.health) * (modifier / 100));
         
         player.modHealth += appliedMod;
     }
@@ -35,6 +35,6 @@ public class SangHydre : Equipement
     
     public override string GetDescription()
     {
-        return description + (Controlleur.instance.baseHealth + Mathf.Ceil((Controlleur.instance.baseHealth) * (modifier / 100))) + descriptionFin;
+        return description + (Controlleur.instance.baseHealth + Mathf.Ceil((Controlleur.instance.health) * (modifier / 100))) + descriptionFin;
     }
 }

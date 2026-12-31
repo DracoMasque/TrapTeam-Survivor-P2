@@ -47,7 +47,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AilesGorgone
   name: Ailes de gorgone
   description: "30% chance d'Annule les d\xE9gats de la prochaine attaque et de repousser les \xE9nnemis proche"
-  descriptionFin: "\ntemps que vous poss\xE9dez l'\xE9quipement"
+  descriptionFin: "\n temps que vous poss\xE9dez l'\xE9quipement"
   imageLevelUp: {fileID: 0}
   imageUI: {fileID: 0}
   rarity: 2

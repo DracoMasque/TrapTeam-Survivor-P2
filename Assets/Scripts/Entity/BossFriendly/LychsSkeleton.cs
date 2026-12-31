@@ -42,6 +42,7 @@ public class LychsSkeleton : MonoBehaviour
             Walk();
             Attack();
         }
+        
     }
     
     private void Walk()

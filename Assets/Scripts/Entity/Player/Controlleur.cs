@@ -176,7 +176,7 @@ public class Controlleur : MonoBehaviour
     {
         oldModHealth = modHealth;
         modHealth = 0;
-        baseHealth = health - oldModHealth;
+        /*baseHealth = health - oldModHealth;*/
         List<Equipement> equipements = GetComponent<PlayerEquiment>().equipements;
         foreach (Equipement e in equipements)
         {
@@ -197,7 +197,7 @@ public class Controlleur : MonoBehaviour
     {
         oldModSpeedTrap = modSpeedTrap;
         modSpeedTrap = 0;
-        baseSpeed = speed - oldModSpeedTrap;
+        /*baseSpeed = speed - oldModSpeedTrap;*/
         
         List<Equipement> equipements = GetComponent<PlayerEquiment>().equipements;
         foreach (Equipement e in equipements)
@@ -234,7 +234,7 @@ public class Controlleur : MonoBehaviour
     {
         oldModDamage = modDamage;
         modDamage = 0;
-        baseDamage = damage - oldModDamage;
+        /*baseDamage = damage - oldModDamage;*/
         
         List<Equipement> equipements = GetComponent<PlayerEquiment>().equipements;
         foreach (Equipement e in equipements)
@@ -271,7 +271,7 @@ public class Controlleur : MonoBehaviour
     {
         oldmodDefense = modDefense;
         modDefense = 0;
-        baseDefense = defense - oldmodDefense;
+        /*baseDefense = defense - oldmodDefense;*/
         List<Equipement> equipements = GetComponent<PlayerEquiment>().equipements;
         foreach (Equipement e in equipements)
         {
@@ -287,7 +287,7 @@ public class Controlleur : MonoBehaviour
     {
         oldModCritChance = modCritChance;
         modCritChance = 0;
-        baseCritChance = critChance - oldModCritChance;
+        /*baseCritChance = critChance - oldModCritChance;*/
         List<Equipement> equipements = GetComponent<PlayerEquiment>().equipements;
         foreach (Equipement e in equipements)
         {
@@ -303,7 +303,7 @@ public class Controlleur : MonoBehaviour
     {
         OldModDamageFreq = modDamageFreq;
         modDamageFreq = 0;
-        baseDamageFreq = damageFreq + OldModDamageFreq;
+        /*baseDamageFreq = damageFreq + OldModDamageFreq;*/
         List<Equipement> equipements = GetComponent<PlayerEquiment>().equipements;
         foreach (Equipement e in equipements)
         {
@@ -313,13 +313,7 @@ public class Controlleur : MonoBehaviour
             }
         }
         damageFreq = baseDamageFreq - modDamageFreq;
-        foreach (List<Arme> list in AmeliorationArme.instance.armeList)
-        {
-            foreach (Arme e in list)
-            {
-                e.ChangeSpeed(damageFreq);
-            }
-        }
+        AmeliorationArme.instance.ChangeSpeed();
     }
 
     public IEnumerator SliderSlide(float startValue, float endValue, float duration)

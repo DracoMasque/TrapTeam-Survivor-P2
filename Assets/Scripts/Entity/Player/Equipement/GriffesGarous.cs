@@ -12,7 +12,7 @@ public class GriffesGarous : Equipement
 
     public void OnMaxDamageChange(Controlleur player)
     {
-        appliedMod = Mathf.Ceil((player.baseDamage) * (modifier / 100));
+        appliedMod = Mathf.Ceil((player.damage) * (modifier / 100));
         
         player.modDamage += appliedMod;
     }
@@ -31,6 +31,6 @@ public class GriffesGarous : Equipement
 
     public override string GetDescription()
     {
-        return description + (Controlleur.instance.baseDamage + Mathf.Ceil((Controlleur.instance.baseDamage) * (modifier / 100))) + descriptionFin;
+        return description + (Controlleur.instance.baseDamage + Mathf.Ceil((Controlleur.instance.damage) * (modifier / 100))) + descriptionFin;
     }
 }

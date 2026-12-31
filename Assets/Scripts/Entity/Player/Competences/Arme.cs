@@ -34,6 +34,7 @@ public abstract class Arme : MonoBehaviour
     public virtual void ChangeSpeed(float playerAttackSpeed)
     {
         attSpeed = playerAttackSpeed;
+        timer.maxCooldownTime = attSpeed;
     }
     
     

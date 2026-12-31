@@ -105,16 +105,17 @@ public class LevelUPManager : MonoBehaviour
             int type = 0;
             if (_playerEquipment.equipements.Count >= _playerEquipment.maxEquipements)
             {
-                type = 2;
+                type = Random.Range(2, 4);
             }
             else
             {
-                type = Random.Range(1, 3);
+                type = Random.Range(1, 4);
             }
             switch (type)
             {
                 case 1: possiblilities.Add(equipementDrop.GetRandomDrop());
                     Equipement equipement = possiblilities[i].GetComponent<Equipement>();
+                    print(equipement.name);
                     levelUpPanels[i].descriptionText.text = equipement.GetDescription();
                     levelUpPanels[i].nameText.text = equipement.name;
                     levelUpPanels[i].imagePoint.GetComponent<Image>().sprite = equipement.imageLevelUp;
@@ -156,7 +157,49 @@ public class LevelUPManager : MonoBehaviour
                             case ArmeAmelioration.Bullet : ArmeBullet bullet = _playerArme.bullet[0].GetComponent<ArmeBullet>();
                                 levelUpPanels[i].descriptionText.text = "Dégats : " + (bullet.damage + (bullet.damage * (bullet.pourcentageDamage / 100))) +
                                                                         "\nFréquence d'attaque" + (bullet.attSpeed - (bullet.modAttSpeed + (Controlleur.instance.baseDamageFreq *
-                                                                             bullet.pourcentageSpeed)));
+                                                                            (bullet.pourcentageSpeed/100))));
+                                break;
+                            case ArmeAmelioration.All :
+                                levelUpPanels[i].descriptionText.text = "Améliore toutes les armes";
+                                break;
+                        }
+                    }
+                    else
+                    {
+                        if (_playerEquipment.equipements.Count >= _playerEquipment.maxEquipements)
+                        {
+                            type = 2;
+                        }
+                        else
+                        {
+                            type = Random.Range(1, 3);
+                        }
+                        switch (type)
+                        {
+                            case 1:
+                                possiblilities.Add(equipementDrop.GetRandomDrop());
+                                Equipement equipement2 = possiblilities[i].GetComponent<Equipement>();
+                                levelUpPanels[i].descriptionText.text = equipement2.GetDescription();
+                                levelUpPanels[i].nameText.text = equipement2.name;
+                                levelUpPanels[i].imagePoint.GetComponent<Image>().sprite = equipement2.imageLevelUp;
+                                break;
+                            case 2:
+                                possiblilities.Add(notEquipementDrop.GetRandomDrop());
+                                if (possiblilities[i].GetComponent<Arme>())
+                                {
+                                    Arme arme = possiblilities[i].GetComponent<Arme>();
+                                    levelUpPanels[i].nameText.text = arme.name;
+                                    levelUpPanels[i].descriptionText.text = arme.description;
+                                    levelUpPanels[i].imagePoint.GetComponent<Image>().sprite = arme.image;
+                                }
+                                else if (possiblilities[i].GetComponent<Upgrade>())
+                                {
+                                    Upgrade upgrade = possiblilities[i].GetComponent<Upgrade>();
+                                    levelUpPanels[i].nameText.text = upgrade.name;
+                                    levelUpPanels[i].descriptionText.text = upgrade.GetDescription();
+                                    levelUpPanels[i].imagePoint.GetComponent<Image>().sprite = upgrade.image;
+                                }
+
                                 break;
                         }
                     }
@@ -184,12 +227,20 @@ public class LevelUPManager : MonoBehaviour
             Arme armeInstantComponent = armeInstant.GetComponent<Arme>();
             switch (armeInstantComponent.ameliorationCategorie)
             {
-                case ArmeAmelioration.Epee : AmeliorationArme.instance.epee.Add(armeInstant.GetComponent<Arme>());
+                case ArmeAmelioration.Epee : if (_playerArme.epee.Count > 0) 
+                        armeInstantComponent.CopyArme(_playerArme.epee[0],null,_playerArme.epee[0].GetComponent<Epee>());
+                    _playerArme.epee.Add(armeInstant.GetComponent<Arme>());
+                    
                     break;
-                case ArmeAmelioration.Baguette :
-                    AmeliorationArme.instance.bagette.Add(armeInstant.GetComponent<Arme>());
+                case ArmeAmelioration.Baguette : if (_playerArme.bagette.Count > 0) 
+                        armeInstantComponent.CopyArme(_playerArme.bagette[0],null,null,_playerArme.bagette[0].GetComponent<BagetteMagiqueV2>());
+                    _playerArme.bagette.Add(armeInstant.GetComponent<Arme>());
+                    
                     break;
-                case ArmeAmelioration.Bullet : AmeliorationArme.instance.bullet.Add(armeInstant.GetComponent<Arme>());
+                case ArmeAmelioration.Bullet : if (_playerArme.bullet.Count > 0) 
+                        armeInstantComponent.CopyArme(_playerArme.bullet[0],_playerArme.bullet[0].GetComponent<ArmeBullet>());
+                    _playerArme.bullet.Add(armeInstant.GetComponent<Arme>());
+                    
                     break;
             }
             
@@ -204,6 +255,10 @@ public class LevelUPManager : MonoBehaviour
         else if (upgradesPossible.Contains(possiblilities[number].GetComponent<Upgrade>()))
         {
             possiblilities[number].GetComponent<Upgrade>().Selected(_playerEquipment.GetComponent<Controlleur>());
+        }
+        else if (upgradeArmesPossible.Contains(possiblilities[number].GetComponent<UpgradeArme>()))
+        {
+            possiblilities[number].GetComponent<UpgradeArme>().Upgrade();
         }
         UiLevelUpClose();
     }

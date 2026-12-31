@@ -559,7 +559,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5008284455122970707, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
   m_PrefabInstance: {fileID: 7663643234692151379}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1322749164}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e1e9493878b121d469b370b4f8d73d0b, type: 3}
@@ -570,7 +570,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8009231335495671721, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
   m_PrefabInstance: {fileID: 7663643234692151379}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1322749164}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 13ca2102db1e683498874ae00578d10c, type: 3}
@@ -1135,15 +1135,15 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: BagetteMagiqueV2, Assembly-CSharp
-        m_MethodName: Amelioration
-        m_Mode: 1
+      - m_Target: {fileID: 168185296}
+        m_TargetAssemblyTypeName: LevelUPManager, Assembly-CSharp
+        m_MethodName: AddXp
+        m_Mode: 4
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
-          m_FloatArgument: 0
+          m_FloatArgument: 999999
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
@@ -1678,6 +1678,26 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 20b8114b48c4ed54d91c931e86ffb4f1, type: 3}
+--- !u!1 &1322749164 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8642258851303945025, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
+  m_PrefabInstance: {fileID: 7663643234692151379}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1322749171
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1322749164}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a681c4a1472542542b2d9857a11caa76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RandomDrop
+  objects:
+  - {fileID: 11400000, guid: 91c8997fdb5aaa9468644bfe6a0c7879, type: 2}
+  - {fileID: 11400000, guid: 80889df777509f14f9c9fb3c4bd4931d, type: 2}
 --- !u!114 &1333852939 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7043177997608987741, guid: e57255b1e4f32ac499d425a49a5c9d68, type: 3}
@@ -2418,6 +2438,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 986009041}
     - target: {fileID: 5008284455122970707, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
+      propertyPath: upgradeDrop
+      value: 
+      objectReference: {fileID: 1322749171}
+    - target: {fileID: 5008284455122970707, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
       propertyPath: levelTextTemp
       value: 
       objectReference: {fileID: 1026282193}
@@ -2520,7 +2544,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8642258851303945025, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
+      insertIndex: 5
+      addedObject: {fileID: 1322749171}
   m_SourcePrefab: {fileID: 100100000, guid: 0eda30163dfa7ee4d9d5ff8b0d09fd50, type: 3}
 --- !u!1001 &8929339535174330519
 PrefabInstance:

@@ -44,6 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dda6eaabe172b7949b5bedcc66e6b11f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeArme
-  name: 
+  name: "Am\xE9lioration de Tout"
   armeAmelioration: 3
   image: {fileID: 0}

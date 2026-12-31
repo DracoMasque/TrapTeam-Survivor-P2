@@ -12,7 +12,7 @@ public class SabotsCentaures : Equipement
 
     public void OnMaxSpeedChange(Controlleur player)
     {
-        appliedMod = Mathf.Ceil((player.baseSpeed) * (modifier / 100));
+        appliedMod = Mathf.Ceil((player.speed) * (modifier / 100));
         
         player.modSpeedTrap += appliedMod;
     }
@@ -31,6 +31,6 @@ public class SabotsCentaures : Equipement
     
     public override string GetDescription()
     {
-        return description + (Controlleur.instance.baseSpeed + Mathf.Ceil((Controlleur.instance.baseSpeed) * (modifier / 100))) + descriptionFin;
+        return description + (Controlleur.instance.baseSpeed + Mathf.Ceil((Controlleur.instance.speed) * (modifier / 100))) + descriptionFin;
     }
 }

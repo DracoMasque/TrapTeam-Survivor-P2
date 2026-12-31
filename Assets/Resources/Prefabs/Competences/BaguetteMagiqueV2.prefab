@@ -53,8 +53,9 @@ MonoBehaviour:
   rarity: 0
   type: 2
   attSpeed: 0
-  armeID: 0
+  ameliorationCategorie: 1
   timer: {fileID: 7738482773052908639}
+  armeID: 0
   rayTimer: {fileID: 4424732648111610192}
   rayDuration: 2
   rayPrefabs: {fileID: 4937232102314611207, guid: 3beb2b877bd0aae4094f2c2163266c79, type: 3}

@@ -25,6 +25,7 @@ public class AmeliorationArme : MonoBehaviour
 
     public bool GetList(ArmeAmelioration category)
     {
+        print(category);
         switch (category)
         {
             case ArmeAmelioration.Epee :
@@ -36,6 +37,7 @@ public class AmeliorationArme : MonoBehaviour
             case ArmeAmelioration.Bullet :
                 if (bullet.Count > 0) return true;
                 break;
+            case ArmeAmelioration.All : return true;
         }
         return false;
     }
@@ -72,6 +74,17 @@ public class AmeliorationArme : MonoBehaviour
             foreach (var VARIABLE in list)
             {
                 VARIABLE.Amelioration();
+            }
+        }
+    }
+
+    public void ChangeSpeed()
+    {
+        foreach (var list in armeList)
+        {
+            foreach (var VARIABLE in list)
+            {
+                VARIABLE.ChangeSpeed(Controlleur.instance.damageFreq);
             }
         }
     }

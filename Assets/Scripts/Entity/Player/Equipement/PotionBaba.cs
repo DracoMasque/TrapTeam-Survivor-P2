@@ -12,7 +12,7 @@ public class PotionBaba : Equipement
     
     public void OnMaxCritChanceChange(Controlleur player)
     {
-        appliedMod = Mathf.Ceil((player.baseCritChance) * (modifier / 100));
+        appliedMod = Mathf.Ceil((player.critChance) * (modifier / 100));
         
         player.modCritChance += appliedMod;
     }
@@ -31,6 +31,6 @@ public class PotionBaba : Equipement
     
     public override string GetDescription()
     {
-        return description + (Controlleur.instance.baseCritChance + Mathf.Ceil((Controlleur.instance.baseCritChance) * (modifier / 100))) + descriptionFin;
+        return description + (Controlleur.instance.baseCritChance + Mathf.Ceil((Controlleur.instance.critChance) * (modifier / 100))) + descriptionFin;
     }
 }

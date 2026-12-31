@@ -53,13 +53,16 @@ MonoBehaviour:
   damage: 3
   rarity: 0
   type: 2
-  baseAttSpeed: 6
+  attSpeed: 0
+  ameliorationCategorie: 2
+  timer: {fileID: 0}
   armeID: 1
   bulletPrefab: {fileID: 8515340455976918080, guid: 4403705b537f61e4bbb242a7408cdf8a, type: 3}
   target: {fileID: 0}
   bulletSpeed: 10
-  pourcentageDamage: 10
+  pourcentageDamage: 30
   pourcentageSpeed: 10
+  modAttSpeed: 0
 --- !u!114 &4036983710478797114
 MonoBehaviour:
   m_ObjectHideFlags: 0

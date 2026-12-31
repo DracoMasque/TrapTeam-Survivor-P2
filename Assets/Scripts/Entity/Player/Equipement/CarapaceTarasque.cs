@@ -12,7 +12,7 @@ public class CarapaceTarasque : Equipement
 
     public void OnMaxDefenseChange(Controlleur player)
     {
-        appliedMod = Mathf.Ceil((player.baseDefense) * (modifier / 100));
+        appliedMod = Mathf.Ceil((player.defense) * (modifier / 100));
         
         player.modDefense += appliedMod;
     }
@@ -31,6 +31,6 @@ public class CarapaceTarasque : Equipement
     
     public override string GetDescription()
     {
-        return description + (Controlleur.instance.baseDefense + Mathf.Ceil((Controlleur.instance.baseDefense) * (modifier / 100))) + descriptionFin;
+        return description + (Controlleur.instance.baseDefense + Mathf.Ceil((Controlleur.instance.defense) * (modifier / 100))) + descriptionFin;
     }
 }

@@ -12,9 +12,9 @@ public class ArmeBullet : Arme
     [HideInInspector]
     public GameObject target;
     public float bulletSpeed;
-    public int pourcentageDamage = 10;
-    public int pourcentageSpeed = 10;
-    [HideInInspector] public float modAttSpeed;
+    public float pourcentageDamage = 10;
+    public float pourcentageSpeed = 10;
+    public float modAttSpeed;
 
     protected override void Start()
     { 
@@ -59,9 +59,10 @@ public class ArmeBullet : Arme
 
     public override void Amelioration()
     {
-        Debug.Log("ArmeBullet Amelioration");
-        damage += damage * (pourcentageDamage / 100);
-        modAttSpeed += Controlleur.instance.baseDamageFreq * pourcentageSpeed;
+        print("before : "+damage);
+        damage *= 1 + (pourcentageDamage / 100);
+        print("after : "+damage);
+        modAttSpeed += Controlleur.instance.baseDamageFreq * (pourcentageSpeed/100);
         ChangeSpeed(Controlleur.instance.damageFreq);
     }
 
@@ -74,12 +75,17 @@ public class ArmeBullet : Arme
     private void RedoAttSpeed()
     {
         attSpeed -= modAttSpeed;
+        timer.maxCooldownTime = attSpeed;
     }
 
     public override void CopyArme(Arme arme, ArmeBullet armeBullet = null, Epee epee = null, BagetteMagiqueV2 bagetteMagique = null)
     {
         base.CopyArme(arme);
         
-        if (armeBullet) modAttSpeed = armeBullet.modAttSpeed;
+        if (armeBullet)
+        {
+            modAttSpeed = armeBullet.modAttSpeed;
+            RedoAttSpeed();
+        }
     }
 }

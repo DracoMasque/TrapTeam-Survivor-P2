@@ -5,6 +5,7 @@ using UnityEngine.Serialization;
 public class Room : MonoBehaviour
 {
     public string name;
+    [TextArea(5,20)] public string description;
     public float spawnChance;
     public ElementWeakScriptable elements;
     public float bonusElement;

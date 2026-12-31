@@ -156,7 +156,7 @@ public class Epee : Arme
         if (epee)
         {
             swordScale = epee.swordScale;
-            swordScale = epee.sr.size; 
+            sr.size = swordScale; 
             hitboxScale = epee.hitboxScale;
             hitbox.transform.localScale = hitboxScale;
             damage = epee.damage;

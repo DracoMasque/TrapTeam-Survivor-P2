@@ -40,7 +40,7 @@ public class Lych : Boss
 
     Vector3 GetOffset()
     {
-        Vector3 offset = new Vector3(0.2f, 0.2f, 0.2f);
+        Vector3 offset = new Vector3(1.5f, 1.5f, 1.5f);
         offset += transform.position;
         offset.y += Random.Range(-1f, 1f);
         offset.x += Random.Range(-1f, 1f);
@@ -60,14 +60,16 @@ public class Lych : Boss
     {
         GameObject target = _detectEnemy.enemies[0];
 
-        for (int i = 0; i < _detectEnemy.enemies.Count; i++)
+        /*for (int i = 0; i < _detectEnemy.enemies.Count; i++)
         {
             if (Vector2.Distance(_detectEnemy.enemies[i].transform.position, transform.position) <
                 Vector2.Distance(target.transform.position, transform.position))
             {
                 target = _detectEnemy.enemies[i];
             }
-        }
+        }*/
+
+        target = _detectEnemy.enemies[Random.Range(0, _detectEnemy.enemies.Count)];
 
         return target;
     }

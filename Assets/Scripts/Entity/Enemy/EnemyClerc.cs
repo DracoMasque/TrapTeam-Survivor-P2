@@ -34,6 +34,7 @@ public class EnemyClerc : EnemyPrefab
           if (target)
           {
                target.GetComponent<Controlleur>().Heal(attack);
+               return;
           }
 
           foreach (var ht in healDetection.enemies)

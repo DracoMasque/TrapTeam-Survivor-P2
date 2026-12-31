@@ -45,8 +45,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Vampirism
   name: Vampirism
-  description: "2% de chance que 10% des d\xE9gats donn\xE9 a un enemis soient rajout\xE9 en soin au joueur"
-  descriptionFin: "\ntemps que vous poss\xE9dez l'\xE9quipement"
+  description: "2% de chance de soign\xE9 10% des d\xE9gats infliger"
+  descriptionFin: "\n temps que vous poss\xE9dez l'\xE9quipement"
   imageLevelUp: {fileID: 21300000, guid: 2d785b4e12352384ca5a77f03d21234a, type: 3}
   imageUI: {fileID: 21300000, guid: 2d785b4e12352384ca5a77f03d21234a, type: 3}
   rarity: 2

@@ -46,8 +46,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CoeurDragon
   name: Coeur du dragon
-  description: soigne 1% de vie toute les 20 seconde
-  descriptionFin: "\ntemps que vous poss\xE9dez l'\xE9quipement"
+  description: 'soigne  '
+  descriptionFin: " toute les 20 seconde\n\n temps que vous poss\xE9dez l'\xE9quipement"
   imageLevelUp: {fileID: 0}
   imageUI: {fileID: 0}
   rarity: 1
