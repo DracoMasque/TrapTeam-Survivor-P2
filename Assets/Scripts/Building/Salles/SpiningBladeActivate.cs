@@ -13,6 +13,8 @@ public class SpiningBladeActivate : MonoBehaviour
     [SerializeField] private Animation flameR;
     private SpinningFlameAnim flameLScript;
     private SpinningFlameAnim flameRScript;
+
+    public AudioSource flameSound;
     
     void Start()
     {
@@ -39,6 +41,8 @@ public class SpiningBladeActivate : MonoBehaviour
             
             flameL.Play("SpinningFlameIntro");
             flameR.Play("SpinningFlameIntro");
+            
+            flameSound.Play();
         }
         else
         {
