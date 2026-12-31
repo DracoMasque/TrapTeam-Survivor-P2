@@ -16,6 +16,8 @@ public class ArmeBullet : Arme
     public int pourcentageSpeed = 10;
     private float modAttSpeed;
     
+    public AudioSource attSound;
+    
     void Start()
     { 
         base.Start();
@@ -30,6 +32,7 @@ public class ArmeBullet : Arme
         {
             LaunchBullet();
             timer.Play();
+            attSound.Play();
         }
         
     }
