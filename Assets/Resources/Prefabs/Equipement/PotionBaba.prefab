@@ -46,7 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PotionBaba
   name: Potion de Babayaga
   description: Augmente les chance de coups critique de 10%
-  descriptionFin: "\ntemps que vous poss\xE9dez l'\xE9quipement"
   imageLevelUp: {fileID: 0}
   imageUI: {fileID: 0}
   rarity: 1

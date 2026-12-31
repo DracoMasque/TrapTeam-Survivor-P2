@@ -28,9 +28,4 @@ public class CarapaceTarasque : Equipement
     {
         return;
     }
-    
-    public override string GetDescription()
-    {
-        return description + (Controlleur.instance.baseDefense + Mathf.Ceil((Controlleur.instance.baseDefense) * (modifier / 100))) + descriptionFin;
-    }
 }

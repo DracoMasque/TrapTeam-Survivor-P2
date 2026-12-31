@@ -10,9 +10,8 @@ public abstract class Arme : MonoBehaviour
     public Rarity rarity;
     public TypeArme type;
     [HideInInspector] public float attSpeed;
-    public ArmeAmelioration ameliorationCategorie;
     
-    [SerializeField] protected Cooldown timer;
+    protected Cooldown timer;
     
     public int armeID;
 
@@ -23,12 +22,6 @@ public abstract class Arme : MonoBehaviour
         timer = GetComponent<Cooldown>();
         attSpeed = Controlleur.instance.damageFreq;
         timer.maxCooldownTime = attSpeed;
-    }
-
-    public virtual void CopyArme(Arme arme, ArmeBullet armeBullet = null, Epee epee = null, BagetteMagiqueV2 bagetteMagique = null)
-    {
-        damage = arme.damage;
-        attSpeed = arme.attSpeed;
     }
     
     public virtual void ChangeSpeed(float playerAttackSpeed)

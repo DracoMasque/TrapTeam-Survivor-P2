@@ -47,7 +47,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CoeurDragon
   name: Coeur du dragon
   description: soigne 1% de vie toute les 20 seconde
-  descriptionFin: "\ntemps que vous poss\xE9dez l'\xE9quipement"
   imageLevelUp: {fileID: 0}
   imageUI: {fileID: 0}
   rarity: 1
@@ -66,7 +65,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Cooldown
   autoStart: 1
-  _canStart: 0
   loop: 1
   maxCooldownTime: 20
   finished: 0

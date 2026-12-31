@@ -10,7 +10,7 @@ public class SangHydre : Equipement
     
     public override void OnPickUp(Controlleur player)
     {
-        player.RedoHealthMod(true);
+        player.RedoHealthMod();
     }
 
     public void OnMaxHealthChange(Controlleur player)
@@ -25,16 +25,11 @@ public class SangHydre : Equipement
     {
         base.LetGoEquipement(player);
         Destroy(gameObject);
-        player.RedoHealthMod(true);
+        player.RedoHealthMod();
     }
 
     public override void EquipementAction()
     {
         return;
-    }
-    
-    public override string GetDescription()
-    {
-        return description + (Controlleur.instance.baseHealth + Mathf.Ceil((Controlleur.instance.baseHealth) * (modifier / 100))) + descriptionFin;
     }
 }

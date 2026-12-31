@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeDefense
   name: + defence
-  description: 'defence : '
+  description: augmente la defence de 15%
   image: {fileID: 0}
   rarity: 0
   modifier: 15

@@ -179,7 +179,7 @@ public class Controlleur : MonoBehaviour
     public void Heal(float healAmount)
     {
         previousSlideValue = slideValue;
-        currentHealth += Mathf.Ceil(healAmount);
+        currentHealth += healAmount;
         currentHealth = Mathf.Clamp(currentHealth, 0, health);
         slideValue = currentHealth / health;
         if (currentCoroutine != null) StopCoroutine(currentCoroutine);
@@ -196,7 +196,7 @@ public class Controlleur : MonoBehaviour
         currentCoroutine = StartCoroutine(SliderSlide(previousSlideValue, slideValue, slideDuration));
     }
 
-    public void RedoHealthMod(bool isEquipement)
+    public void RedoHealthMod()
     {
         oldModHealth = modHealth;
         modHealth = 0;
@@ -210,12 +210,7 @@ public class Controlleur : MonoBehaviour
             }
         }
         health = baseHealth + Mathf.Ceil(modHealth);
-        if (!isEquipement)
-        {
-            currentHealth += Mathf.Ceil(modHealth);
-            currentHealth = Mathf.Clamp(currentHealth, 0, health);
-        }
-        
+        currentHealth += Mathf.Ceil(modHealth);
     }
     public void RedoSpeedMod()
     {
@@ -337,12 +332,9 @@ public class Controlleur : MonoBehaviour
             }
         }
         damageFreq = baseDamageFreq - modDamageFreq;
-        foreach (List<Arme> list in AmeliorationArme.instance.armeList)
+        foreach (Arme arme in AmeliorationArme.instance.armeList)
         {
-            foreach (Arme e in list)
-            {
-                e.ChangeSpeed(damageFreq);
-            }
+            arme.ChangeSpeed(damageFreq);
         }
     }
 

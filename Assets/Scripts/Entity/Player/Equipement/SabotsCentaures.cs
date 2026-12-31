@@ -28,9 +28,4 @@ public class SabotsCentaures : Equipement
     {
         return;
     }
-    
-    public override string GetDescription()
-    {
-        return description + (Controlleur.instance.baseSpeed + Mathf.Ceil((Controlleur.instance.baseSpeed) * (modifier / 100))) + descriptionFin;
-    }
 }

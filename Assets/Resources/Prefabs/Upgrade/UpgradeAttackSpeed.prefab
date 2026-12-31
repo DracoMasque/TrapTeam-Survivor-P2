@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeAttackSpeed
   name: + vitesse d'attaque
-  description: 'vitesse d''attaque : '
+  description: augmente la vitesse d'attaque de 15%
   image: {fileID: 0}
   rarity: 0
   modifier: 15

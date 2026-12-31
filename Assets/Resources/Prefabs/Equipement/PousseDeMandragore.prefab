@@ -46,7 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PousseDeMandragore
   name: Pousse de Mandragore
   description: "Les Enemis ont a pr\xE9sent +10% de chance de plus de dropper des objets de soin"
-  descriptionFin: "\ntemps que vous poss\xE9dez l'\xE9quipement"
   imageLevelUp: {fileID: 49417335881396728, guid: 3f016f48cdf06c04890a90e42e232c71, type: 3}
   imageUI: {fileID: 49417335881396728, guid: 3f016f48cdf06c04890a90e42e232c71, type: 3}
   rarity: 2

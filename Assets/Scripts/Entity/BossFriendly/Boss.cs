@@ -63,15 +63,7 @@ public abstract class Boss : MonoBehaviour
         {
             
         }
-
-        if (transform.position.x - player_pos.x > 0)
-        {
-            transform.Rotate(0f, 180f, 0f);
-        }
-        else
-        {
-            transform.Rotate(0f, 0f, 0f);
-        }
+        //spriteRenderer.flipX = (transform.position.x - player_pos.x > 0);
     }
     
     private void AttackFinished()

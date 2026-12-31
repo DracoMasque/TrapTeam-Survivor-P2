@@ -28,9 +28,4 @@ public class GriffesGarous : Equipement
     {
         return;
     }
-
-    public override string GetDescription()
-    {
-        return description + (Controlleur.instance.baseDamage + Mathf.Ceil((Controlleur.instance.baseDamage) * (modifier / 100))) + descriptionFin;
-    }
 }

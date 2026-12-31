@@ -28,9 +28,4 @@ public class PotionBaba : Equipement
     {
         return;
     }
-    
-    public override string GetDescription()
-    {
-        return description + (Controlleur.instance.baseCritChance + Mathf.Ceil((Controlleur.instance.baseCritChance) * (modifier / 100))) + descriptionFin;
-    }
 }

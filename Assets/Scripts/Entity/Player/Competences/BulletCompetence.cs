@@ -14,9 +14,9 @@ public class ArmeBullet : Arme
     public float bulletSpeed;
     public int pourcentageDamage = 10;
     public int pourcentageSpeed = 10;
-    [HideInInspector] public float modAttSpeed;
-
-    protected override void Start()
+    private float modAttSpeed;
+    
+    void Start()
     { 
         base.Start();
         player = GameObject.FindGameObjectWithTag("Player");
@@ -74,12 +74,5 @@ public class ArmeBullet : Arme
     private void RedoAttSpeed()
     {
         attSpeed -= modAttSpeed;
-    }
-
-    public override void CopyArme(Arme arme, ArmeBullet armeBullet = null, Epee epee = null, BagetteMagiqueV2 bagetteMagique = null)
-    {
-        base.CopyArme(arme);
-        
-        if (armeBullet) modAttSpeed = armeBullet.modAttSpeed;
     }
 }

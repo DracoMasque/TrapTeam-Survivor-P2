@@ -12,10 +12,9 @@ public class BagetteMagiqueV2 : Arme
     [Header("Upgrade Stats")]
     public float rayScalePourcentage;
     public float damagePourcentage;
-    public float durationPourcentage;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    protected override void Start()
+    void Start()
     {
         attSpeed = Controlleur.instance.damageFreq;
         timer.maxCooldownTime = attSpeed;
@@ -24,12 +23,16 @@ public class BagetteMagiqueV2 : Arme
         rayTimer.OnTimeout = DestroyRay;
     }
 
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+
     void OnTimeout()
     {
         transform.localRotation = Quaternion.Euler(0, 0, Random.Range(0, 361));
         currentRay = Instantiate(rayPrefabs, transform.position, transform.rotation, transform);
-        currentRay.GetComponentInChildren<Laser>().Init(damage, rayScale);
-        rayTimer.Play();
     }
 
     void DestroyRay()
@@ -40,22 +43,6 @@ public class BagetteMagiqueV2 : Arme
 
     public override void Amelioration()
     {
-        damage *= 1 + (damagePourcentage / 100f);
-        damage = Mathf.Ceil(damage);
-        rayDuration *= 1 + (durationPourcentage / 100f);
-        rayTimer.maxCooldownTime = rayDuration;
         
-        rayScale *= 1 + (rayScalePourcentage / 100f);
-    }
-    
-    public override void CopyArme(Arme arme, ArmeBullet armeBullet = null, Epee epee = null, BagetteMagiqueV2 bagetteMagique = null)
-    {
-        base.CopyArme(arme);
-
-        if (bagetteMagique)
-        {
-            rayScale = bagetteMagique.rayScale;
-            rayDuration = bagetteMagique.rayDuration;
-        }
     }
 }

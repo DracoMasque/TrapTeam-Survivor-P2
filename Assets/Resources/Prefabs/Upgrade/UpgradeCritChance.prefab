@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeCritChance
   name: + chance critiques
-  description: 'chance de coups critiques : '
+  description: augmente la chance de coups critiques de 15%
   image: {fileID: 0}
   rarity: 0
   modifier: 15

@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeStrength
   name: + force
-  description: 'force : '
+  description: augmente la force de 15%
   image: {fileID: 0}
   rarity: 0
   modifier: 15

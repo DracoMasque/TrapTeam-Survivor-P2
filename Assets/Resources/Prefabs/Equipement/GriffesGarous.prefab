@@ -46,8 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GriffesGarous
   name: Griffes de loup garous
   description: 'Augmente la force de 5% '
-  descriptionFin: "\ntemps que vous poss\xE9dez l'\xE9quipement"
-  imageLevelUp: {fileID: 0}
-  imageUI: {fileID: 0}
+  image: {fileID: 0}
   rarity: 0
   modifier: 5

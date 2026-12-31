@@ -11,21 +11,13 @@ public class Epee : Arme
     public int pourcentageDamage = 10;
     public int pourcentageScaleB = 10;
     private Vector2 scale;
-    public GameObject hitbox;
 
     private BoxCollider2D col;
     private SpriteRenderer sr;
     
     [SerializeField] private Transform swordRotationAnchor;
-    public SpriteRenderer circle;
-    public Vector2 circleSize;
-    public CircleCollider2D circleCollider;
-    public float circleColliderSize;
 
-    public Vector2 swordScale;
-    public Vector3 hitboxScale;
-
-    protected override void Start()
+    void Start()
     {
         base.Start();
         timer.OnTimeout = ArmeEpeeAttack;
@@ -35,11 +27,6 @@ public class Epee : Arme
 
         col = swordRotationAnchor.GetComponentInChildren<BoxCollider2D>();
         sr =  swordRotationAnchor.GetComponentInChildren<SpriteRenderer>();
-        circle = GetComponent<SpriteRenderer>();
-        circleCollider = GetComponent<CircleCollider2D>();
-        
-        swordScale = new Vector2(sr.size.x, 2.8f);
-        hitboxScale = hitbox.transform.localScale;
     }
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -113,26 +100,20 @@ public class Epee : Arme
     public override void Amelioration()
     {
         damage += damage * pourcentageDamage / 100 ;
-        damage = Mathf.Ceil(damage);
         swordRotationAnchor.GetComponentInChildren<EpeeDamage>().Init(damage);
         float pourcentageScale = 1f + (pourcentageScaleB / 100f);
 
         float newSpriteSizeX = sr.size.x * pourcentageScale;
-        /*float newColSizeX = col.size.x + (sr.size.x * (pourcentageScaleB / 100f)) /*col.size.x * pourcentageScale#1#;
-        float newColOffsetX = col.offset.x + (sr.size.x * (pourcentageScaleB / 100f)) /*col.offset.x * pourcentageScale#1#/*1.76f + (1.76f - newColSizeX)/2f#1#;*/
+        float newColSizeX = col.size.x* pourcentageScale;
+        float newColOffsetX = 1.76f + (1.76f + newColSizeX)/2f;
         
         var incr = sr.size*pourcentageScale - sr.size ;
-        swordScale = new Vector2(newSpriteSizeX, 2.8f);
-        sr.size = swordScale;
-        /*col.size = new Vector2(newColSizeX, 0.67f);
-        col.offset = new Vector2(newColOffsetX, 0);*/
-        hitboxScale = new Vector3(newSpriteSizeX + (sr.size.x * (pourcentageScaleB / 100f)), 1, 1);
-        hitbox.transform.localScale = hitboxScale;
+        sr.size = new Vector2(newSpriteSizeX, 2.8f);
+        col.size = new Vector2(newColSizeX, 0.67f);
+        col.offset = new Vector2(newColOffsetX, 0);
 
-        circleSize = circle.size + (incr * 2);
-        circle.size = circleSize;
-        circleColliderSize = circleCollider.radius + incr.x;
-        circleCollider.radius = circleColliderSize;
+        GetComponent<SpriteRenderer>().size += incr * 2;
+        GetComponent<CircleCollider2D>().radius += incr.x;
         
         //Vector2 newScale = transform.localScale * pourcentageScale;
         //transform.localScale = newScale;
@@ -149,21 +130,6 @@ public class Epee : Arme
     //maximum size.x = 17.6
     //size.x -> new_size
     //offset.x -> 1.76 + (1.76 - size.x)/2
-
-    public override void CopyArme(Arme arme, ArmeBullet armeBullet = null, Epee epee = null, BagetteMagiqueV2 bagetteMagique = null)
-    {
-        base.CopyArme(arme, armeBullet, epee, bagetteMagique);
-        if (epee)
-        {
-            swordScale = epee.swordScale;
-            swordScale = epee.sr.size; 
-            hitboxScale = epee.hitboxScale;
-            hitbox.transform.localScale = hitboxScale;
-            damage = epee.damage;
-            circleColliderSize = epee.circleColliderSize;
-            circleCollider.radius = circleColliderSize;
-            circleSize = epee.circleSize;
-            circle.size = circleSize;
-        }
-    }
+    
+    
 }

@@ -46,7 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EssenceVelociraptor
   name: "Essence de v\xE9lociraptor"
   description: Augmente la vitesse d'attaque de 10%
-  descriptionFin: "\ntemps que vous poss\xE9dez l'\xE9quipement"
   imageLevelUp: {fileID: 0}
   imageUI: {fileID: 0}
   rarity: 1

@@ -7,8 +7,6 @@ public class Laser : MonoBehaviour
     public void Init(float damage, float scale)
     {
         _damage = damage;
-        transform.localScale = new Vector3(scale, 1, 1);
-        GetComponentInParent<SpriteRenderer>().size = new Vector2(scale, 2.8f);
     }
 
     void OnTriggerEnter2D(Collider2D collision)

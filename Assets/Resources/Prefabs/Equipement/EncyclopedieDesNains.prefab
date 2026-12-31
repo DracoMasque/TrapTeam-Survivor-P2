@@ -46,7 +46,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   name: Encylopedie des Nains
   description: Augmente de 50% la chance de drop des materiaux
-  descriptionFin: "\ntemps que vous poss\xE9dez l'\xE9quipement"
   imageLevelUp: {fileID: 21300000, guid: 465778c132437ef4a8133f4b1aa2fcf1, type: 3}
   imageUI: {fileID: 21300000, guid: 465778c132437ef4a8133f4b1aa2fcf1, type: 3}
   rarity: 2
