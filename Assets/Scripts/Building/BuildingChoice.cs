@@ -28,13 +28,25 @@ public class BuildingChoice : MonoBehaviour
         BuildGroupPossible();
         for (int i = 0; i < choicePanel.Length; i++)
         {
-            Groupement g = Instantiate(formePossibleChoice[i], choicePanel[i].imagePoint.transform);
-            //g.BuildThumbnail(sallePossibleChoice[i]);
-            g.transform.localScale = new Vector3(0.1f,0.1f,0.1f);
             for (int k = 0; k < sallePossibleChoice[i].Count; k++)
             {
-                choicePanel[i].roomNames[k].text = "- " + sallePossibleChoice[i][k].name;
-                choicePanel[i].elementNames[k].text = "- " + sallePossibleChoice[i][k].elements.elements;
+                choicePanel[i].roomNames.text = sallePossibleChoice[i][k].name;
+                switch (sallePossibleChoice[i][k].elements.elements)
+                {
+                    case Elements.Feu : choicePanel[i].elementNames.text = "Element : <sprite name=FeuIcon>";
+                        break;
+                    case Elements.Glace : choicePanel[i].elementNames.text = "Element : <sprite name=GlaceIcon>";
+                        break;
+                    case Elements.Nature : choicePanel[i].elementNames.text = "Element : <sprite name=NatureIcon>";
+                        break;
+                    case Elements.Maudit :  choicePanel[i].elementNames.text = "Element : <sprite name=MauditIcon>";
+                        break;
+                    case Elements.None :  choicePanel[i].elementNames.text = "Element : ";
+                        break;
+                }
+
+                choicePanel[i].imagePoint.sprite = sallePossibleChoice[i][k].previewImage;
+                choicePanel[i].descriptionText.text = sallePossibleChoice[i][k].description;
             }
         }
     }

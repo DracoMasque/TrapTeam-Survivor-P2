@@ -15,7 +15,6 @@ MonoBehaviour:
   rarity: 0
   dropRate: 100
   drops:
-  - {fileID: 8736723102690927581, guid: 980671331384a2340933e53dd7fbf4a6, type: 3}
   - {fileID: 8736723102690927581, guid: dbf81c0a322ad604fa978af2d53efb92, type: 3}
   - {fileID: 2355624032952637961, guid: fc43346bb26fcbd4785017208d42746d, type: 3}
   - {fileID: 7937757120341470680, guid: a1aef59359d22aa41b21f62eb374ce37, type: 3}

@@ -1,21 +1,17 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ChoicePanel : MonoBehaviour
 {
-    public GameObject imagePoint;
-    public TextMeshProUGUI[] roomNames;
-    public TextMeshProUGUI[] elementNames;
+    public Image imagePoint;
+    public TextMeshProUGUI roomNames;
+    public TextMeshProUGUI elementNames;
+    public TextMeshProUGUI descriptionText;
 
     public void ClearRoomNames()
     {
-        foreach (TextMeshProUGUI t in roomNames)
-        {
-            t.text = "-";
-        }
-        foreach (TextMeshProUGUI t in elementNames)
-        {
-            t.text = "-";
-        }
+        roomNames.text = "-";
+        elementNames.text = "-";
     }
 }
