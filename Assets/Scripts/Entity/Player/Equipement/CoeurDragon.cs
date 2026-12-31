@@ -21,4 +21,9 @@ public class CoeurDragon : Equipement
     {
         Controlleur.instance.Heal(Controlleur.instance.health * (healAmount / 100f));
     }
+    
+    public override string GetDescription()
+    {
+        return description + Mathf.Ceil(Controlleur.instance.health * (healAmount / 100f)) + descriptionFin;
+    }
 }

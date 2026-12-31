@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradeSpeed
   name: "+ vit\xE9sse"
-  description: "augmente la vit\xE9sse de 15%"
+  description: "vit\xE9sse : "
   image: {fileID: 0}
   rarity: 1
   modifier: 15

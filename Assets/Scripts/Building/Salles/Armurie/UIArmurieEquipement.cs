@@ -38,6 +38,7 @@ public class UIArmurieEquipement : MonoBehaviour
             if (i <= PlayerEquiment.instance.equipements.Count-1)
             {
                 buttonList[i].SetActive(true);
+                buttonList[i].GetComponent<Image>().sprite = PlayerEquiment.instance.equipements[i].imageLevelUp;
             }
         }
     }

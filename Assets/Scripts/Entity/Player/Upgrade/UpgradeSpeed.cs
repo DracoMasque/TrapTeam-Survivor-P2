@@ -18,4 +18,8 @@ public class UpgradeSpeed : Upgrade
         
         player.RedoSpeedMod();
     }
+    public override string GetDescription()
+    {
+        return description + (Controlleur.instance.critChance + Mathf.Ceil(Controlleur.instance.baseCritChance * (modifier / 100)));
+    }
 }

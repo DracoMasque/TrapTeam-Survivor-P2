@@ -20,6 +20,7 @@ GameObject:
   - component: {fileID: 174905792778183666}
   - component: {fileID: 586012216876611888}
   - component: {fileID: 2762474567231267458}
+  - component: {fileID: 2937161126679319211}
   m_Layer: 9
   m_Name: Player
   m_TagString: Player
@@ -40,9 +41,9 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 3959840853756025120}
   - {fileID: 7253330993863474075}
   - {fileID: 535545321147502880}
-  - {fileID: 3959840853756025120}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2399822651837354475
@@ -408,7 +409,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerBuilding
   numberMaterial: 0
-  requiredMaterial: 0
+  requiredMaterial: 1
   buildingSystem: {fileID: 0}
   UIBuildingChoice: {fileID: 0}
   camera: {fileID: 0}
@@ -444,7 +445,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 327892684b8cd5d48b3118158bf3b749, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AmeliorationArme
-  armeList:
+  epee: []
+  bagette: []
+  bullet:
   - {fileID: 864549129405402230}
 --- !u!114 &174905792778183666
 MonoBehaviour:
@@ -460,6 +463,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerEquiment
   equipements: []
   maxEquipements: 5
+  equipementsImage:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
 --- !u!111 &586012216876611888
 Animation:
   m_ObjectHideFlags: 0
@@ -500,6 +509,14 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!81 &2937161126679319211
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3095789563922903222}
+  m_Enabled: 1
 --- !u!1 &4976638959517858136
 GameObject:
   m_ObjectHideFlags: 0
