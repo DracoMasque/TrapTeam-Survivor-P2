@@ -8,6 +8,8 @@ public class Hydre : Boss
     [SerializeField] private List<GameObject> laserTarget = new List<GameObject>();
     
     [HideInInspector] public List<GameObject> laserObject = new List<GameObject>();
+
+    [SerializeField] private GameObject laserHolder;
     
     [SerializeField] GameObject laserPrefab;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -42,6 +44,21 @@ public class Hydre : Boss
             }
         }
     }
+    
+    protected override void Walk(Vector2 player_pos)
+    {
+        base.Walk(player_pos);
+
+        if (transform.position.x - player_pos.x < 0)
+        {
+            laserHolder.transform.rotation = Quaternion.Euler(0, 180f, 0);
+        }
+        else
+        {
+            laserHolder.transform.rotation = Quaternion.Euler(0, 0, 0);
+        }
+    }
+    
     //print("HYDRE: lasers.Count : " + lasers.Length + " lasersTarget.Count : " + laserTarget.Count + " i : " + i);
     void GetTarget()
     {

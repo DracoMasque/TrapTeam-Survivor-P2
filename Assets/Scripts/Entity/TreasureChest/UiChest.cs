@@ -22,10 +22,12 @@ public class UiChest : MonoBehaviour
     public void EnableChest()
     {
         levelupPanel.gameObject.SetActive(true);
+        
         equipement = GetComponent<RandomDrop>().GetRandomDrop().GetComponent<Equipement>();
         levelupPanel.nameText.text = equipement.name;
         levelupPanel.descriptionText.text = equipement.description;
         levelupPanel.imagePoint.GetComponent<Image>().sprite = equipement.imageLevelUp;
+        
         Time.timeScale = 0;
     }
 

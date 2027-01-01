@@ -49,7 +49,7 @@ public abstract class Boss : MonoBehaviour
         }
     }
     
-    private void Walk(Vector2 player_pos)
+    protected virtual void Walk(Vector2 player_pos)
     {
         if (Vector2.Distance(player_pos, transform.position) >= distanceToPlayer)
         {
@@ -64,14 +64,7 @@ public abstract class Boss : MonoBehaviour
             
         }
 
-        if (transform.position.x - player_pos.x > 0)
-        {
-            transform.Rotate(0f, 180f, 0f);
-        }
-        else
-        {
-            transform.Rotate(0f, 0f, 0f);
-        }
+        spriteRenderer.flipX = (transform.position.x - player_pos.x > 0);
     }
     
     private void AttackFinished()

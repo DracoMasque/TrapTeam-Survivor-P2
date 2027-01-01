@@ -147,6 +147,7 @@ public class Controlleur : MonoBehaviour
   
     public void Move(InputAction.CallbackContext cxt)
     {
+        print("walking");
         moveInput = cxt.ReadValue<Vector2>();
         if (moveInput != Vector2.zero) oldMoveInput = moveInput;
         playerSprite.flipX = moveInput.x >= 0;
