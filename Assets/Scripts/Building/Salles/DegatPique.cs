@@ -14,6 +14,8 @@ public class DegatPique : MonoBehaviour
     private SpriteRenderer selfSprite;
     public delegate void FiringDelegate();
     public FiringDelegate OnHurt;
+
+    public AudioSource sdPique;
     
     void Start()
     {
@@ -67,6 +69,7 @@ public class DegatPique : MonoBehaviour
     public void one()
     {
         selfSprite.sprite = sprites[0];
+        sdPique.Play();
     }
     void two()
     {
